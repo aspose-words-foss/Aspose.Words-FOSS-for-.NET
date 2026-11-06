@@ -96,7 +96,7 @@ namespace Aspose.Words
         /// </summary>
         public void EnsureMinimum()
         {
-            // WORDSNET-897 A table cannot be a last element in a body.
+            // FIX 897 - A table cannot be a last element in a body.
             WordUtil.EnsureNonEmptyStory(this);
         }
     }

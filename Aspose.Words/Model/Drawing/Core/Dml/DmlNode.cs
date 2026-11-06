@@ -55,7 +55,7 @@ namespace Aspose.Words.Drawing.Core.Dml
             mShape.SetShapeAttrInternal(ShapeAttr.Width, validWidth);
             mShape.SetShapeAttrInternal(ShapeAttr.GraphicFrameExtWidth, (double)ConvertUtilCore.PointToEmu(validWidth));
 
-            // WORDSNET-16239 Convert to EMUs only if shape is not in group.
+            // FIX 16239. Convert to EMUs only if shape is not in group.
             if (Dml.IsTopLevel)
                 validWidth = ConvertUtilCore.PointToEmu(validWidth);
 
@@ -68,7 +68,7 @@ namespace Aspose.Words.Drawing.Core.Dml
             mShape.SetShapeAttrInternal(ShapeAttr.Height, validHeight);
             mShape.SetShapeAttrInternal(ShapeAttr.GraphicFrameExtHeight, (double)ConvertUtilCore.PointToEmu(validHeight));
 
-            // WORDSNET-16239 Convert to EMUs only if shape is not in group.
+            // FIX 16239. Convert to EMUs only if shape is not in group.
             if (Dml.IsTopLevel)
                 validHeight = ConvertUtilCore.PointToEmu(validHeight);
 
@@ -617,7 +617,7 @@ namespace Aspose.Words.Drawing.Core.Dml
         {
             get
             {
-                // WORDSNET-16976 Take "Hidden" value from non-visual properties for nested shapes.
+                // FIX 16976 - Take "Hidden" value from non-visual properties for nested shapes.
                 if (!mShape.IsTopLevel && (NonVisualPr != null) && (NonVisualPr.NvDrawingProperties != null))
                         return NonVisualPr.NvDrawingProperties.Hidden;
 
@@ -797,7 +797,7 @@ namespace Aspose.Words.Drawing.Core.Dml
                         DmlCnvPrShape nvPr = (mNonVisualPr != null) && (mNonVisualPr.CNvProperties != null) ?
                             NonVisualPr.CNvProperties as DmlCnvPrShape : null;
 
-                        // WORDSNET-17530 Take in account “txBox” attribute of the "cNvSpPr", while determining DML textbox.
+                        // FIX 17530 - Take in account “txBox” attribute of the "cNvSpPr", while determining DML textbox.
                         shapeType = (nvPr != null) && nvPr.TextBox ? ShapeType.TextBox : shapeType;
                     }
 

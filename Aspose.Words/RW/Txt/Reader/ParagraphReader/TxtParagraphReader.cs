@@ -81,7 +81,7 @@ namespace Aspose.Words.RW.Txt.Reader
 
             string textLine = mStreamReader.ReadLine();
 
-            // WORDSNET-22891 Implemented TXT loading progress notification.
+            // FIX 22891. Implemented TXT loading progress notification.
             if (progressProcessor != null)
                 progressProcessor.Execute(mStreamReader.BaseStream);
 

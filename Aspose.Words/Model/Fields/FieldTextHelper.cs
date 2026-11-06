@@ -11,7 +11,7 @@ namespace Aspose.Words.Fields
     /// <summary>
     /// Provides a set of utility BIDI-aware methods to process text within the Field engine.
     /// </summary>
-    internal class FieldTextHelper : IBidiParagraphCharDataModifier
+    internal class FieldTextHelper
     {
         /// <summary>
         /// Ctor.
@@ -22,8 +22,7 @@ namespace Aspose.Words.Fields
         }
 
         /// <summary>
-        /// Writes BIDI text to the given document builder properly basing on <see cref="IBidiParagraphLevelOverride"/>
-        /// instance provided by the given field.
+        /// Writes BIDI text to the given document builder properly basing on the result direction provided by the given field.
         /// </summary>
         internal static void WriteTextBidiAware(Field field, DocumentBuilder builder, string text)
         {
@@ -39,8 +38,7 @@ namespace Aspose.Words.Fields
         }
 
         /// <summary>
-        /// Writes BIDI text to the given document builder properly basing on <see cref="IBidiParagraphLevelOverride"/>
-        /// instance provided by the given field.
+        /// Writes BIDI text to the given document builder properly basing on the result direction provided by the given field.
         /// </summary>
         internal static void WriteTextBidiAware(Field field, DocumentBuilder builder, FieldFormattingResult result)
         {
@@ -57,7 +55,7 @@ namespace Aspose.Words.Fields
 
         /// <summary>
         /// Writes BIDI text to the given document builder properly. If the specified field is null, uses the specified
-        /// BIDI embedding. Otherwise, uses <see cref="IBidiParagraphLevelOverride"/> instance provided by the given field.
+        /// BIDI embedding. Otherwise, uses the result direction provided by the given field.
         /// </summary>
         private static void WriteTextBidiAware(Field field, DocumentBuilder builder, string text, bool isRtlEmbedding)
         {
@@ -73,19 +71,44 @@ namespace Aspose.Words.Fields
         private static void WriteBidiText(Field field, DocumentBuilder builder, string text, bool isRtlEmbedding)
         {
             // Write BIDI-compatible text runs and paragraphs.
-            IBidiParagraphLevelOverride levelOverride = (field != null)
-                ? field.GetBidiParagraphLevelOverride()
-                : ConstantBidiParagraphLevelOverride.GetInstance(isRtlEmbedding);
+            bool isRtlParagraph = (field != null)
+                ? field.IsRtlResultParagraph()
+                : isRtlEmbedding;
 
-            IList<BidiParagraph> bidiParagraphs = BidiParagraph.SplitStringToParagraphs(text, levelOverride, gInstance);
             DocumentBuilderAdapter adapter = CreateDocumentBuilderAdapter(builder);
 
-            foreach (BidiParagraph bidiParagraph in bidiParagraphs)
+            // Every paragraph separator of the text starts a new paragraph. CR followed by LF is one separator.
+            int paragraphStart = 0;
+            int i = 0;
+            while (i < text.Length)
             {
-                AppendBidiParagraphRuns(bidiParagraph, builder.Document, adapter, adapter);
-                if (StringUtil.HasChars(bidiParagraph.ParagraphSeparator))
-                    builder.InsertParagraph();
+                if (!IsParagraphSeparator(text[i]))
+                {
+                    ++i;
+                    continue;
+                }
+
+                AppendBidiRuns(text.Substring(paragraphStart, i - paragraphStart), isRtlParagraph, builder.Document, adapter,
+                    adapter);
+                builder.InsertParagraph();
+
+                if ((text[i] == ControlChar.ParagraphBreakChar) && (i + 1 < text.Length) && (text[i + 1] == ControlChar.LineFeedChar))
+                    ++i;
+                ++i;
+                paragraphStart = i;
             }
+
+            if (paragraphStart < text.Length)
+                AppendBidiRuns(text.Substring(paragraphStart), isRtlParagraph, builder.Document, adapter, adapter);
+        }
+
+        /// <summary>
+        /// Returns a value indicating whether the specified character separates paragraphs in terms of the Unicode
+        /// bidirectional algorithm.
+        /// </summary>
+        private static bool IsParagraphSeparator(char c)
+        {
+            return UnicodeCharacterDataResolver.GetBidiCharacterType(c) == BidiCharacterType.B;
         }
 
         /// <summary>
@@ -195,14 +218,16 @@ namespace Aspose.Words.Fields
             IFieldRunPrProvider runPrProvider,
             bool isRtlEmbedding)
         {
-            if (BidiParagraph.IsMultiParagraphString(text))
-                throw new ArgumentException("A single-line text was expected.", "text");
+            foreach (char c in text)
+            {
+                if (IsParagraphSeparator(c))
+                    throw new ArgumentException("A single-line text was expected.", "text");
+            }
 
             if (document.FieldOptions.IsBidiTextSupportedOnUpdate)
             {
                 // Build and append BIDI-compatible text runs.
-                BidiParagraph bidiParagraph = new BidiParagraph(text, Convert.ToInt32(isRtlEmbedding), gInstance);
-                AppendBidiParagraphRuns(bidiParagraph, document, runAppender, runPrProvider);
+                AppendBidiRuns(text, isRtlEmbedding, document, runAppender, runPrProvider);
             }
             else
             {
@@ -212,15 +237,16 @@ namespace Aspose.Words.Fields
         }
 
         /// <summary>
-        /// Appends runs of the specified <see cref="BidiParagraph"/> to the given <see cref="IRunAppender"/>.
+        /// Splits the specified single-paragraph text into BIDI runs and appends them to the given <see cref="IRunAppender"/>.
         /// </summary>
-        private static void AppendBidiParagraphRuns(
-            BidiParagraph bidiParagraph,
+        private static void AppendBidiRuns(
+            string text,
+            bool isRtlParagraph,
             Document document,
             IRunAppender runAppender,
             IFieldRunPrProvider runPrProvider)
         {
-            foreach (BidiRun bidiRun in bidiParagraph.BidiRuns)
+            foreach (BidiRun bidiRun in BidiAlgorithm.ApplyToFieldResult(text, isRtlParagraph))
             {
                 if (!StringUtil.HasChars(bidiRun.Text))
                     continue;
@@ -237,28 +263,6 @@ namespace Aspose.Words.Fields
 
                 Run run = new Run(document, bidiRun.Text, runPr);
                 runAppender.Append(run);
-            }
-        }
-
-        void IBidiParagraphCharDataModifier.Modify(BidiParagraph paragraph, BidiCharData[] textData)
-        {
-            // Change BidiCharData items to produce MS-Word-like BIDI field result.
-            int embeddingLevel = paragraph.EmbeddingLevel;
-            foreach (BidiCharData bidiChar in textData)
-            {
-                switch (bidiChar.CharType)
-                {
-                    case BidiCharacterType.AN:
-                    case BidiCharacterType.EN:
-                        // It seems like MS Word sets an embedding level for every numeric character equal to the previous
-                        // character's embedding level or to the paragraph's embedding level in case of the first character,
-                        // although it breaks clause 3.3.5 of unicode BIDI algorithm (see http://www.unicode.org/reports/tr9/).
-                        bidiChar.EmbLevel = embeddingLevel;
-                        break;
-                    default:
-                        embeddingLevel = bidiChar.EmbLevel;
-                        break;
-                }
             }
         }
 
@@ -387,10 +391,5 @@ namespace Aspose.Words.Fields
 
             private readonly DocumentBuilder mBuilder;
         }
-
-        /// <summary>
-        /// The singleton instance of the class.
-        /// </summary>
-        private static readonly FieldTextHelper gInstance = new FieldTextHelper();
     }
 }

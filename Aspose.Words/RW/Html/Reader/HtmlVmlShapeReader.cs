@@ -67,7 +67,7 @@ namespace Aspose.Words.RW.Html.Reader
             }
             catch
             {
-                // WORDSNET-14901, WORDSNET-13555 Ignore invalid VML.
+                //WORDSNET-14901, WORDSNET-13555 Ignore invalid VML.
                 if (mBuilder.Document.WarningCallback != null)
                 {
                     mBuilder.Document.WarningCallback.Warning(new WarningInfo(WarningType.DataLoss, WarningSource.Html,

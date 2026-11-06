@@ -65,7 +65,7 @@ namespace Aspose.Words.Drawing.Core
         /// </summary>
         private static byte[] LoadImageBytesCore(string fileName, DocumentBase doc)
         {
-            // WORDSNET-9480 The problem occurred because ImageData.ToByteArray method throws when it cannot read an image bytes.
+            // FIX 9480 - The problem occurred because ImageData.ToByteArray method throws when it cannot read an image bytes.
             // Made code resilient. No-image is returned in case of some problems.
             byte[] imageBytes = null;
             try

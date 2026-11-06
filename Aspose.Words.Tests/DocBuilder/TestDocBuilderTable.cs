@@ -289,7 +289,7 @@ namespace Aspose.Words.Tests.DocBuilder
         }
 
         /// <summary>
-        /// WORDSNET-8866 Word 2003 eats 100% of CPU and hangs during opening document produced by Aspose.Words.
+        /// Defect 8866 (fixed) - Word 2003 eats 100% of CPU and hangs during opening document produced by Aspose.Words.
         /// </summary>
         [Test]
         public void TestVerticalMergeInLastRow()
@@ -722,7 +722,7 @@ namespace Aspose.Words.Tests.DocBuilder
         }
 
         /// <summary>
-        /// WORDSNET-905 Generated document hangs up in Word 2000.
+        /// Defect 905 (fixed) - Generated document hangs up in Word 2000.
         /// The problem was caused by first cell in a row being merged to previous.
         /// </summary>
         [Test]
@@ -1463,7 +1463,7 @@ namespace Aspose.Words.Tests.DocBuilder
         }
 
         /// <summary>
-        /// Helper method, relates to WORDSNET-9040
+        /// Helper method, relates to WORDSNET-9040.
         /// </summary>
         private static void WriteFaultTableTOC(DocumentBuilder docBuilder, Document doc)
         {
@@ -1544,7 +1544,7 @@ namespace Aspose.Words.Tests.DocBuilder
         }
 
         /// <summary>
-        /// Helper method, relates to WORDSNET-19483
+        /// Helper method, relates to WORDSNET-19483.
         /// </summary>
         private static void CheckFont(int fontSize, int paraBreakFontSize, bool bold, DocumentBuilder builder)
         {

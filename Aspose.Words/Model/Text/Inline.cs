@@ -187,7 +187,7 @@ namespace Aspose.Words
                     ? RunPr.ComplexNameOther.Resolve(theme)
                     : RunPr.NameOther;
 
-                // WORDSNET-22241 Saving the Checkbox SDT with the symbolic font.
+                // FIX 22241. Saving the Checkbox SDT with the symbolic font.
                 if (ParentNode != null)
                 {
                     // WORDSNET-27559 Do not write character as symbol inside PlainText SDT.
@@ -200,12 +200,12 @@ namespace Aspose.Words
                         return true;
                 }
 
-                // WORDSNET-17859 This character excluded from common SYM processing and should be written as symbol.
-                // WORDSNET-19401 The font shouldn't be the theme font.
+                // FIX 17859. This character excluded from common SYM processing and should be written as symbol.
+                // FIX 19401. The font shouldn't be the theme font.
                 if ((text.Length > 0) && (text[0] == 0xA0) && FontUtil.IsSymbolic(fontNameOther))
                     return true;
 
-                // WORDSNET-23237 Write SYM if font is symbolic only.
+                // FIX 23237. Write SYM if font is symbolic only.
                 if (!Run.IsSymbolicCharacter(text) || !FontUtil.IsSymbolic(fontNameOther))
                     return false;
 

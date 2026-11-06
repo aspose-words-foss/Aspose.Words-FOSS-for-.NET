@@ -21,7 +21,7 @@ namespace Aspose.Words.RW.Html.Css
 
             if (positionDeclaration.Value.Equals(CssValue.Absolute))
             {
-                // WORDSNET-9459 Image is placed incorrectly when imported from HTML.
+                // FIX 9459 - Image is placed incorrectly when imported from HTML.
                 // To understand the following code please see how absolute positioned shapes are saved to HTML
                 // in HtmlStyleWriter.AddFloatingStyle method.
                 shape.WrapType = WrapType.None;
@@ -47,7 +47,7 @@ namespace Aspose.Words.RW.Html.Css
                     shape.ZOrder = zOrder;
                 }
 
-                // WORDSNET-10125 CSS 2.1 specification says that if the element has 'position: absolute', the containing block
+                // FIX 10125 - CSS 2.1 specification says that if the element has 'position: absolute', the containing block
                 // is established by the nearest ancestor with a 'position' of 'absolute', 'relative' or 'fixed'.
                 // If there is no such ancestor, the containing block is the initial containing block.
                 // Here (for simplicity now) we act like the only ancestor that meets the criteria is the initial containing block.

@@ -243,12 +243,12 @@ namespace Aspose.Fonts.TrueType
             this.sTypoDescender = reader.ReadInt16();
             this.sTypoLineGap = reader.ReadInt16();
 
-            // WORDSNET-9896 Spec says that these values are unsigned and GDI+ returns them as unsigned too.
+            // FIX 9896: Spec says that these values are unsigned and GDI+ returns them as unsigned too.
             // Despite that MW seems to read them as signed. Do the same for now.
             this.usWinAscent = reader.ReadInt16();
             this.usWinDescent = reader.ReadInt16();
 
-            // WORDSNET-15710 Seems that MW and Windows consider the font invalid when usWinAscent + usWinDescent = 0.
+            // FIX 15710: Seems that MW and Windows consider the font invalid when usWinAscent + usWinDescent = 0.
             if (usWinAscent + usWinDescent == 0)
                 throw new InvalidOperationException("Invalid font metrics.");
 
@@ -335,7 +335,7 @@ namespace Aspose.Fonts.TrueType
 
         internal void FixVersionCompatibility()
         {
-            // WORDSNET-10817 fsSelection bits 7-9 are allowed only in version 4.
+            // FIX 10817 - fsSelection bits 7-9 are allowed only in version 4.
             if ((fsSelection & ~FsSelectionVersion0Mask) != 0)
             {
                 if (version <= 1)

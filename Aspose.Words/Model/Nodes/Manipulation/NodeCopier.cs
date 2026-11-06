@@ -237,7 +237,7 @@ namespace Aspose.Words
 
         /// <summary>
         /// Copies (clones and inserts) nodes from a source range to some point in the document, replacing fields with the field results.
-        /// WORDSNET-6913 Preserves field codes of FWR-fields if their removal is not forced.
+        /// FIX 6913: Preserves field codes of FWR-fields if their removal is not forced.
         /// </summary>
         /// <param name="sourceRange">A node range to copy nodes from.</param>
         /// <param name="referenceNode">A node in the document before which the cloned nodes will be inserted.</param>
@@ -294,7 +294,7 @@ namespace Aspose.Words
 
         /// <summary>
         /// Copies (clones and inserts) nodes from a source range to some point in the document, replacing fields with the field results.
-        /// WORDSNET-6913 Preserves field codes of FWR-fields if their removal is not forced.
+        /// FIX 6913: Preserves field codes of FWR-fields if their removal is not forced.
         /// </summary>
         /// <param name="sourceRange">A node range to copy nodes from.</param>
         /// <param name="referenceNode">A node in the document before which the cloned nodes will be inserted.</param>
@@ -765,7 +765,7 @@ namespace Aspose.Words
 
             mBuilder.MoveTo(mReferenceNode);
 
-            // WORDSNET-16519 Workaround. The DocumentBuilder.InsertParagraph loses ParagraphBreakRunPr.
+            // WORDSNET-16519: Workaround. The DocumentBuilder.InsertParagraph loses ParagraphBreakRunPr.
             RunPr currentParaBreakPr = mBuilder.CurrentParagraph.ParagraphBreakRunPr.Clone();
             mBuilder.InsertParagraph();
             mBuilder.CurrentParagraph.ParagraphBreakRunPr = currentParaBreakPr;
@@ -956,7 +956,7 @@ namespace Aspose.Words
         {
             while ((referenceNode != null) && (referenceNode.NodeLevel != sourceNode.NodeLevel))
             {
-                // WORDSNET-24236 Place SDT ranges to appropriate parent.
+                // FIX 24236. Place SDT ranges to appropriate parent.
                 if ((sourceNode.NodeLevel == NodeLevel.Other) && referenceNode.ParentNode.CanInsert(sourceNode))
                     return referenceNode;
 

@@ -47,7 +47,6 @@
 		<Reference Include="..\packages\Aspose.JavaAttributes\lib\net2.0\Aspose.JavaAttributes.dll" />
 		<Reference Include="..\packages\BouncyCastle.1.7.0\lib\Net20\BouncyCastle.Crypto.dll" />
 		<Reference Include="System" />
-		<Reference Include="System.Data" />
 		<Reference Include="System.Drawing" />
 		<Reference Include="System.Xml" />
 	</ItemGroup>
@@ -66,7 +65,6 @@
 		<Compile Include="System\Collections\TestDictionaryEntry.cs" />
 		<Compile Include="System\Collections\TestGenericCollection.cs" />
 		<Compile Include="System\Collections\TestDictionaryGeneric.cs" />
-		<Compile Include="System\Collections\TestLinkedListGeneric.cs" />
 		<Compile Include="System\Collections\TestOutRefGenerics.cs" />
 		<Compile Include="System\Collections\TestComparableGenerics.cs" />
 		<Compile Include="System\Collections\TestListGeneric.cs" />
@@ -75,12 +73,9 @@
 		<Compile Include="System\Collections\TestQueueGenerics.cs" />
 		<Compile Include="System\Collections\TestSortedListGenerics.cs" />
 		<Compile Include="System\Collections\TestSortedListIterator.cs" />
-		<Compile Include="System\Data\DataSetWriter.cs" />
-		<Compile Include="System\Data\TestDataTableReader.cs" />
 		<Compile Include="System\Drawing\TestFont.cs" />
 		<Compile Include="System\Drawing\TestKnownColor.cs" />
 		<Compile Include="System\Drawing\TestPointF.cs" />
-		<Compile Include="System\Globalization\TestCalendar.cs" />
 		<Compile Include="System\Globalization\TestCultureInfo.cs" />
 		<Compile Include="System\Globalization\TestDateTimeFormatInfo.cs" />
 		<Compile Include="System\IO\TestFileStream.cs" />
@@ -114,11 +109,6 @@
 		<Compile Include="System\TestArray.cs" />
 		<Compile Include="System\TestChar.cs" />
 		<Compile Include="System\TestConvert.cs" />
-		<Compile Include="System\Data\TestDataColumn.cs" />
-		<Compile Include="System\Data\TestDataSet.cs" />
-		<Compile Include="System\Data\TestDataSetConstraints.cs" />
-		<Compile Include="System\Data\TestDataSetDiffgram.cs" />
-		<Compile Include="System\Data\TestDataSetReadSchema.cs" />
 		<Compile Include="System\TestDateTime.cs" />
 		<Compile Include="System\TestDateTimeFormatter.cs" />
 		<Compile Include="System\TestDateTimeParse.cs" />

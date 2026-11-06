@@ -21,7 +21,7 @@ namespace Aspose.Words.Replacing
     /// Maybe later can make a public class.
     /// </summary>
     /// <dev>
-    /// This is legacy find/replace algorithm, we had to return it after customer complained. See WORDSNET-20007
+    /// This is legacy find/replace algorithm, we had to return it after customer complained. See WORDSNET-20007.
     /// </dev>
     internal class FindReplaceLegacy
     {
@@ -290,7 +290,7 @@ namespace Aspose.Words.Replacing
             {
                 if (!mIsForward)
                 {
-                    // WORDSNET-9902 Should rebuild indexes after document tree was changed.
+                    // FIX 9902. Should rebuild indexes after document tree was changed.
                     nodeIndexer.Update();
                 }
                 else

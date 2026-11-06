@@ -262,7 +262,7 @@ namespace Aspose.TestFx
         }
 
         /// <summary>
-        /// WORDSNET-21914 Enable PDF validation on CI server.
+        /// WORDSNET-21914: Enable PDF validation on CI server.
         /// Indicates whether the config is loaded from %USERPROFILE%\Aspose folder (global for all test assemblies)
         /// or from current test assembly output folder (unique for any test assembly).
         /// </summary>

@@ -2,7 +2,6 @@
 // 07/04/2004 by Roman Korchagin
 
 using System;
-using System.Data;
 using Aspose.Common;
 using Aspose.TestFx;
 using Aspose.Words.Fields;
@@ -279,7 +278,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// WORDSNET-1014 Aspose.Words does not show formfield name if the enclosing bookmark is deleted.
+        /// Defect 1014 (fixed) - Aspose.Words does not show formfield name if the enclosing bookmark is deleted.
         /// </summary>
         [Test]
         [TestCaseSource("DefaultTestScenarios")]
@@ -299,7 +298,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-3564 Text inserted by FormField.SetTextInputValue does not have an expected formatting.
+        /// Defect 3564 (fixed) - Text inserted by FormField.SetTextInputValue does not have an expected formatting.
         /// </summary>
         [Test]
         [TestCaseSource("DefaultTestScenarios")]
@@ -344,7 +343,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-6137 “NullReferenceException” occurs during Saving Document.
+        /// Defect 6137 (fixed) - “NullReferenceException” occurs during Saving Document.
         /// The error occurred because a form field spans several paragraphs and the last paragraph containing FieldEnd
         /// is deleted by the user. I made it resilient to avoid throwing. But we still write an incomplete field for the time being.
         /// </summary>

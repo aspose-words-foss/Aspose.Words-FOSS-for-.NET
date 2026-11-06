@@ -74,7 +74,7 @@ namespace Aspose.Words.TableLayout
                 case NodeType.Run:
                 {
                     Run run = (Run)node;
-                    // WORDSJAVA-862/864: Fetch font only once per Run and pass it to
+                    // FIX WORDSJAVA-862/864: Fetch font only once per Run and pass it to
                     // all child method calls. Fetching font and it's attributes is very expensive
                     // operation: this fix raised performance up to 2 times on IBM performance tests.
                     DrFont font = GetDrawingFont(run.Font, run.FetchDocumentOrGlossaryMain());
@@ -88,7 +88,7 @@ namespace Aspose.Words.TableLayout
                 {
                     ShapeBase shape = (ShapeBase)node;
 
-                    // WORDSNET-16273 Take in attention shapes with "Square" wrap type.
+                    // FIX 16273 - Take in attention shapes with "Square" wrap type.
                     if (shape.IsInline || ((shape.WrapType == WrapType.Square) && (shape.WrapSide == WrapSide.Both)))
                     {
                         width.Min = System.Math.Max(width.Min, shape.Width);

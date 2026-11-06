@@ -234,7 +234,7 @@ namespace Aspose.Words.RW.Dml.Reader
         {
             DmlConnection connection  = new DmlConnection();
 
-            // WORDSNET-23908 Identifiers of shape connectors have "unsignedInt" type.
+            // FIX 23908. Identifiers of shape connectors have "unsignedInt" type.
             connection.Id = reader.ReadUIntAttribute("id", 0);
             connection.Index = reader.ReadUIntAttribute("idx", 0);
 

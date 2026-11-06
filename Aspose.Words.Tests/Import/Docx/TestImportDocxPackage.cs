@@ -66,7 +66,7 @@ namespace Aspose.Words.Tests.Import.Docx
         }
 
         /// <summary>
-        /// WORDSNET-6582 "FileCorruptedException" occurs when try to open DOCX zipped by Java-Util-Zip-Classes.
+        /// Defect 6582 (fixed) - "FileCorruptedException" occurs when try to open DOCX zipped by Java-Util-Zip-Classes.
         /// The problem occurred because paths to parts are separated by back-slash.
         /// Fixed by replacing back-slash with slash during loading OPC package.
         /// </summary>

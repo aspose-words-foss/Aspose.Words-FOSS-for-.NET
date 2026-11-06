@@ -167,20 +167,13 @@ namespace Aspose.Words.Lists
         /// <summary>
         /// Finds the terminal list definition in the chain of referencing.
         /// When ListDef is a reference the list levels should be accessed through
-        /// the referenced ListDef. WORDSNET-13530.
+        /// the referenced ListDef. See #13530.
         /// Maybe we can also refactor <see cref="IsListStyleDefinition" /> and <see cref="IsListStyleReference" />
         /// using this method but in the current implementation they both require Style != null.
         /// </summary>
         internal ListDef GetTerminalListDef()
         {
-            // WORDSNET-17658 Restored recursion.
-            if (IsListStyleReference)
-                return Style.List.ListDef.GetTerminalListDef();
-
-            // WORDSNET-20030 Return NoList when ListLevels is empty.
-            return (Levels.Count > 0)
-                ? this
-                : mDocument.Styles.GetByIstd(StyleIndex.NoList, false).List.ListDef;
+            return GetTerminalListDef(new HashSetGeneric<int>());
         }
 
         /// <summary>
@@ -208,6 +201,30 @@ namespace Aspose.Words.Lists
             }
 
             return revision;
+        }
+
+
+        /// <summary>
+        /// Finds the terminal list definition with circular reference guard.
+        /// </summary>
+        private ListDef GetTerminalListDef(HashSetGeneric<int>listDefs)
+        {
+            listDefs.Add(ListDefId);
+
+            // WORDSNET-17658 Restored recursion.
+            if (IsListStyleReference)
+            {
+                // WORDSNET-29114 Check for circular reference.
+                if (listDefs.Contains(Style.List.ListDef.ListDefId))
+                    return Style.List.ListDef;
+
+                return Style.List.ListDef.GetTerminalListDef(listDefs);
+            }
+
+            // WORDSNET-20030 Return NoList when ListLevels is empty.
+            return (Levels.Count > 0)
+                ? this
+                : mDocument.Styles.GetByIstd(StyleIndex.NoList, false).List.ListDef;
         }
 
         /// <summary>
@@ -261,7 +278,7 @@ namespace Aspose.Words.Lists
         /// <summary>
         /// Defines levels in this list. This provides direct access to "raw" data defined for list definition.
         /// You normally want to use this when loading/saving to MS Word formats, but for other purposes,
-        /// such as rendering see <see cref="GetTerminalListDef"/>.
+        /// such as rendering see <see cref="GetTerminalListDef()"/>.
         /// </summary>
         internal ListLevelCollection Levels
         {
@@ -307,7 +324,7 @@ namespace Aspose.Words.Lists
             {
                 mListStyleIstd = value;
 
-                // WORDSNET-1098 Version 3.7 creates documents that crash Word2002.
+                // FIX 1098 - Version 3.7 creates documents that crash Word2002.
                 // We should never write StyleIndex.Nil as this crashes MS Word 2002.
                 if (mListStyleIstd == StyleIndex.Nil)
                     mListStyleIstd = StyleIndex.NoList;

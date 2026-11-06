@@ -44,7 +44,7 @@ namespace Aspose.Words.Lists
         }
         
         /// <summary>
-        /// WORDSNET-14420 Corrects (adds or removes) the number of levels in this collection to match the specified list type.
+        /// FIX 14420 Corrects (adds or removes) the number of levels in this collection to match the specified list type.
         /// </summary>
         internal void FixUpLevelCount(ListType listType, DocumentBase doc)
         {
@@ -95,7 +95,7 @@ namespace Aspose.Words.Lists
         /// </summary>
         internal ListLevel FetchListLevel(int level)
         {
-            // WORDSNET-23784 Should check the collection is not empty for resilience. 
+            // FIX 23784. Should check the collection is not empty for resilience. 
             return (Count == 0) ? null : this[CorrectLevel(level)];
         }
 

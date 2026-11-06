@@ -1919,7 +1919,7 @@ namespace Aspose.Words.Tests.Export
         }
 
         /// <summary>
-        /// Relates to WORDSNET-20165
+        /// Relates to WORDSNET-20165.
         /// Tests that leading whitespace characters does not wrap into InlineCode delimiters
         /// when they are already formatted as InlineCode.
         /// </summary>
@@ -1943,7 +1943,7 @@ namespace Aspose.Words.Tests.Export
         }
 
         /// <summary>
-        /// Relates to WORDSNET-20165
+        /// Relates to WORDSNET-20165.
         /// Tests that leading whitespace characters formatted as InlineCode
         /// with more than one delimiter is exported correctly.
         /// </summary>
@@ -1958,7 +1958,7 @@ namespace Aspose.Words.Tests.Export
         }
 
         /// <summary>
-        /// Relates to WORDSNET-20165
+        /// Relates to WORDSNET-20165.
         /// Tests that emphases in the middle of the text are moved correctly out of whitespace characters
         /// to make a correct flanking type.
         /// </summary>
@@ -1975,7 +1975,7 @@ namespace Aspose.Words.Tests.Export
 
 
         /// <summary>
-        /// Relates to WORDSNET-20165
+        /// Relates to WORDSNET-20165.
         /// Tests that if character of text is InlineCode delimiter and it is adjacent to InlineCode delimiters,
         /// then this character should be escaped with space.
         /// </summary>
@@ -2008,7 +2008,7 @@ namespace Aspose.Words.Tests.Export
         }
 
         /// <summary>
-        /// Relates to WORDSNET-20393
+        /// Relates to WORDSNET-20393.
         /// Tests complex tables nesting.
         /// </summary>
         [Test]
@@ -2180,7 +2180,7 @@ namespace Aspose.Words.Tests.Export
         }
 
         /// <summary>
-        /// Related to WORDSNET-20879
+        /// Related to WORDSNET-20879.
         /// Checks for an exception when saving a stream without the specified ImagesFolder.
         /// </summary>
         [Test]
@@ -2375,7 +2375,7 @@ namespace Aspose.Words.Tests.Export
 
 
         /// <summary>
-        /// Relates to WORDSNET-24968
+        /// Relates to WORDSNET-24968.
         /// Tests the export of superscript and subscript emphasis.
         /// </summary>
         [Test]
@@ -2607,7 +2607,7 @@ namespace Aspose.Words.Tests.Export
             // unavailable without the image-processing subsystem. Verify the save/open round-trip completes
             // without crashing instead of asserting the resulting image DPI.
             doc = TestUtil.SaveOpen(doc, @"ExportMarkdown\Test27675.md", so, false);
-            Assert.That(doc, Is.Not.Null);
+            Assert.That(doc, IsNot.Null());
         }
 
         /// <summary>
@@ -2635,7 +2635,7 @@ namespace Aspose.Words.Tests.Export
             // FOSS: the default image DPI can only be verified by decoding/re-encoding the image, which is
             // unavailable without the image-processing subsystem. Verify the round-trip completes.
             doc = TestUtil.SaveOpen(doc, @"ExportMarkdown\Test27675_Default", UnifiedScenario.Md2Md | UnifiedScenario.NoGold);
-            Assert.That(doc, Is.Not.Null);
+            Assert.That(doc, IsNot.Null());
         }
 
         /// <summary>

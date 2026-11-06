@@ -42,7 +42,7 @@ namespace Aspose.Words.Fonts
         {
             lock (mSyncRoot)
             {
-                // WORDSNET-26980 Use font embedded into assembly resource as the last-resort font.
+                // FIX 26980: Use font embedded into assembly resource as the last-resort font.
                 if (mLastResortFont == null)
                 {
                     mLastResortFont = FontUtil.LoadLastResortFontFromResources();

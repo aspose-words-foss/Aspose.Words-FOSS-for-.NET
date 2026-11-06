@@ -65,7 +65,7 @@ namespace Aspose.Words.Lists
                 listId = finalListId;
 
             List list = para.Document.Lists.GetListByListId(listId);
-            // WORDSNET-13576 Do not number paragraphs referred to not existent list.
+            // FIX 13576. Do not number paragraphs referred to not existent list.
             if (list == null)
                 listLabelAction = ListLabelAction.Clear;
 
@@ -76,7 +76,7 @@ namespace Aspose.Words.Lists
 
                 ListNumberState state = generator.GetNextListNumberState(list, listLevel);
 
-                // WORDSNET-5554 Set LocaleId to be able to determine correct LocalizedOrdinalSuffix.
+                // FIX 5554. Set LocaleId to be able to determine correct LocalizedOrdinalSuffix.
                 state.LocaleId = para.ParagraphBreakFont.LocaleId;
 
                 if (listLabelAction == ListLabelAction.UpdateAndSet)
@@ -171,7 +171,7 @@ namespace Aspose.Words.Lists
                 {
                     case NodeType.BookmarkStart:
                     case NodeType.BookmarkEnd:
-                    // WORDSNET-25064 Skip editable range nodes as well.
+                    // FIX 25064. Skip editable range nodes as well.
                     case NodeType.EditableRangeStart:
                     case NodeType.EditableRangeEnd:
                     {
@@ -213,7 +213,7 @@ namespace Aspose.Words.Lists
             if (para.IsInCell)
                 return true;
 
-            // WORDSNET-13523 MS Word displays list label for PageBreakChar,
+            // FIX 13523. MS Word displays list label for PageBreakChar,
             // if following compatibility option is set.
             if (para.Document.DocPr.CompatibilityOptions.SplitPgBreakAndParaMark)
                 return true;
@@ -374,17 +374,17 @@ namespace Aspose.Words.Lists
             {
                 char c = levelPr.NumberFormat[i];
 
-                // WORDSNET-14314 MS Word does not show non-printable characters in list label
+                // FIX 14314. MS Word does not show non-printable characters in list label
                 // in fixed file formats. Some of them are characters from Unicode category 'Format'.
                 //
-                // WORDSJAVA-1908 '-' is acceptable symbol
+                // WORDSJAVA-1908. '-' is acceptable symbol
                 if (char.GetUnicodeCategory(c) == UnicodeCategory.Format && c != '\u00AD')
                     continue;
 
                 if (ListLevel.IsLevelNumberValid(c))
                 {
-                    // WORDSNET-12589 Avoid to build label if NumberStyle is None.
-                    // WORDSNET-17863 Check NumberStyle of list level of current placeholder instead of NumberStyle of list
+                    // FIX 12589. Avoid to build label if NumberStyle is None.
+                    // FIX 17863. Check NumberStyle of list level of current placeholder instead of NumberStyle of list
                     // level of current paragraph. In addition, Word ignores bulleted list levels in placeholders.
                     // See [MS-OI29500], 2.1.285: If the numFmt is bullet, Word will use the literal text in lvlText,
                     // ignoring %x syntax in lvlText.
@@ -448,7 +448,7 @@ namespace Aspose.Words.Lists
                 numberStyle = NumberStyle.Arabic;
             }
 
-            // WORDSNET-5554 We should take state.LocaleId into consideration, to handle language depended OrdinalSuffix.
+            // FIX 5554. We should take state.LocaleId into consideration, to handle language depended OrdinalSuffix.
             return NumberConverter.NumberToLocalizedString(number, numberStyle, levelPrOfLabel.CustomNumberStyle, true, state.LocaleId);
         }
 

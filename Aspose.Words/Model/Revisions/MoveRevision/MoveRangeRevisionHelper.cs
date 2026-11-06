@@ -395,7 +395,7 @@ namespace Aspose.Words.Revisions
         /// MS Word may nest the last SDT of a move range into the first SDT on accepting revisions. This is
         /// an additional flag for <see cref="IsLastSdtNestedInFirst"/> for a case when the first and the last
         /// SDTs become inline level on accepting revisions.
-        /// See the cases 2 (not nested) and 8 (nested) of WORDSNET-15250
+        /// See the cases 2 (not nested) and 8 (nested) of WORDSNET-15250.
         /// </summary>
         internal bool CanNestInlineSdts
         {

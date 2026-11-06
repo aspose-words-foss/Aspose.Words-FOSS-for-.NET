@@ -47,7 +47,7 @@ namespace Aspose.Words.Tests
             if (index == 0)
             {
                 // Just inject a "ThreadAbortException" on the thread and do not wait while it will be interrupted.
-#if NETFRAMEWORK
+#if NETFRAMEWORK || JAVA
                 // Thread.Abort is only supported in legacy .NET Framework (3.5, 4.6.x).
                 // In modern .NET and .NET Standard, this call throws PlatformNotSupportedException.
                 docLoadThread.Abort();
@@ -82,7 +82,7 @@ namespace Aspose.Words.Tests
             }
             catch (ThreadAbortException)
             {
-#if NETFRAMEWORK
+#if NETFRAMEWORK || JAVA
                 // ResetAbort is only available and functional in legacy .NET Framework.
                 // It prevents the exception from being re-thrown at the end of the catch block.
                 Thread.ResetAbort();

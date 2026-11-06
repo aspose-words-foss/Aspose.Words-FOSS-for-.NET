@@ -110,7 +110,7 @@ namespace Aspose.Words.RW.Factories
             // CustomTextReader.Contains checks whether prefix of the stream contains given value.
             // Uses a part of the stream which is already read to internal buffer of the reader but
             // not more than 512 characters (it is enough for now but can be extended to 1024 if such document will be find out)
-            // WORDSNET-25454 Check also PDF trailers.
+            // FIX 25454. Check also PDF trailers.
             if (textReader.ContainsBinary(gPdfHeader) && HasPdfTrailer(textReader.Stream))
             {
                 if (fileFormatInfo != null)
@@ -177,7 +177,7 @@ namespace Aspose.Words.RW.Factories
                 return false;
             }
 
-            // WORDSNET-4800 XLS or PPT files are recognized as DOC. We have to read a bit into the structured
+            // FIX 4800 XLS or PPT files are recognized as DOC. We have to read a bit into the structured
             // storage to understand whether this is a Word document.
             if (fileSystem.ContainsInRootStorage("\x0006DataSpaces") ||
                 (fileSystem.ContainsInRootStorage("EncryptedPackage") && fileSystem.ContainsInRootStorage("EncryptionInfo")))
@@ -218,7 +218,7 @@ namespace Aspose.Words.RW.Factories
 
                 mFileFormatInfo.SetIsEncrypted(fib.fEncrypted);
 
-                // WORDSNET-17672 Check if document is digitally signed.
+                // FIX 17672 Check if document is digitally signed.
                 // As far as I understood presence of those streams indicates that document is signed.
                 bool isXmlDsig = fileSystem.ContainsInRootStorage("_xmlsignatures");
                 bool isCryptoApi = fileSystem.ContainsInRootStorage("_signatures");
@@ -285,7 +285,7 @@ namespace Aspose.Words.RW.Factories
                 // Safe try to get zip reader.
                 zipReader = GetPalZipReader(mTextReader);
             }
-            // WORDSNET-16557 Word generates "file corrupted error" if source file is zip but it has corrupted content.
+            // FIX 16557 - Word generates "file corrupted error" if source file is zip but it has corrupted content.
             catch (ZipException ex)
             {
                 throw new FileCorruptedException(ex);
@@ -304,7 +304,7 @@ namespace Aspose.Words.RW.Factories
                 {
                     // This code loops through all zip entries, it can be improved if really needed, but leave till later.
 
-                    // WORDSNET-8722 Compare ignoring case because seen "mimetype" in upper case when ODT document created by Windows 7 WordPad.
+                    // FIX 8722 Compare ignoring case because seen "mimetype" in upper case when ODT document created by Windows 7 WordPad.
 
                     // OOXML
                     if (StringUtil.EqualsIgnoreCase(zipReader.EntryFileName, "[Content_Types].xml"))
@@ -466,7 +466,7 @@ namespace Aspose.Words.RW.Factories
                 return true;
             }
 
-            // WORDSNET-23492 Check known image formats explicitly to filter out.
+            // FIX 23492. Check known image formats explicitly to filter out.
             FileFormat fileFormat = ImageUtil.GetImageType(mTextReader.Stream);
             if (fileFormat != FileFormat.Unknown)
                 return false;

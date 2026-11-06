@@ -127,7 +127,7 @@ namespace Aspose.Words.RW.Html.Reader
                     mTextIsVisuallyOrdered,
                     true);
 
-                // WORDSNET-13311 All text after STRONG tag contained in PRE tag becomes bold in output documents.
+                // FIX 13311 - All text after STRONG tag contained in PRE tag becomes bold in output documents.
                 RunPr oldRunPr = mBuilder.GetRunPrCopy();
                 // Write reordered runs with corresponding font properties.
                 foreach (BidiRun bidiRun in bidiRuns)

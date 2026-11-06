@@ -17,7 +17,7 @@ namespace Aspose.Words
     /// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-watermark/">Working with Watermark</a> documentation article.</para>
     /// </summary>
     /// <dev>
-    /// WORDSNET-4879 This class has been added to working with a watermark.
+    /// FIX 4879. This class has been added to working with a watermark.
     /// </dev>
     public sealed class Watermark
     {
@@ -299,7 +299,7 @@ namespace Aspose.Words
             watermark.WrapType = WrapType.None;
             watermark.VerticalAlignment = VerticalAlignment.Center;
             watermark.HorizontalAlignment = HorizontalAlignment.Center;
-            // WORDSNET-24431 MS Word sets this property for a watermark, otherwise the watermark is drawn over
+            // FIX 24431. MS Word sets this property for a watermark, otherwise the watermark is drawn over
             // header/footer text.
             watermark.BehindText = true;
         }

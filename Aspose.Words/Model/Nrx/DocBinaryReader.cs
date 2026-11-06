@@ -28,7 +28,7 @@ namespace Aspose.Words.Nrx
             {
                 int length = reader.ReadUInt16() * 2;
 
-                // WORDSNET-5512 Resilience from reading invalid strings.
+                // FIX 5512. Resilience from reading invalid strings.
                 if (!StreamUtil.HasEnoughBytesToRead(reader, length))
                     length = 0;
 

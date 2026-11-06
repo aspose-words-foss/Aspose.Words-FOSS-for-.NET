@@ -275,7 +275,7 @@ namespace Aspose.Words.Tests.Unified
             }
             else
             {
-                // WORDSNET-7853 LegacyDataFiledSeparator should be semicolon otherwise Word for Mac fails mail merge.
+                // FIX 7853 LegacyDataFiledSeparator should be semicolon otherwise Word for Mac fails mail merge.
                 Assert.That(mmSettings.LegacyDataFieldSeparator, Is.EqualTo(MailMergeLegacySeparator.Semicolon));
                 Assert.That(mmSettings.LegacyDataRowSeparator, Is.EqualTo(MailMergeLegacySeparator.Enter));
                 Assert.That(mmSettings.LegacyHeaderFieldSeparator, Is.EqualTo(MailMergeLegacySeparator.Tab));

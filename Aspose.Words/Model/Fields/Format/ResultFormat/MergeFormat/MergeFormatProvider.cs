@@ -19,9 +19,9 @@ namespace Aspose.Words.Fields
             {
                 if (node.NodeType == NodeType.Run)
                 {
-                    // WORDSNET-4384 Skip merge field opening bracket as it might be in different
+                    // FIX 4384 - Skip merge field opening bracket as it might be in different
                     // formatting from what the user wants (especially when using embedded fonts).
-                    // WORDSNET-4384 Cancelled, as this is the way MS Word does it.
+                    // FIX 4384 - Cancelled, as this is the way MS Word does it.
                     return (Inline)node;
                 }
             }
@@ -43,7 +43,7 @@ namespace Aspose.Words.Fields
             {
                 mField.EnsureSeparator(true);
 
-                // WORDSNET-11595 The INCLUDEPICTURE field applies MERGEFORMAT switch in own way.
+                // FIX 11595 - The INCLUDEPICTURE field applies MERGEFORMAT switch in own way.
                 if (FieldUtil.IsImageFieldResult(mField.Type))
                     return new ImageResultFieldMergeFormatApplier(mField.OldResultNodes);
 

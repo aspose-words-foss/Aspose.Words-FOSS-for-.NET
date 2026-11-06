@@ -72,7 +72,7 @@ namespace Aspose.Words.Drawing.Core.Dml.Fills
 
             set
             {
-                // WORDSNET-16359 Set opacity for appropriate blip instead of fill color.
+                // FIX 16359 - Set opacity for appropriate blip instead of fill color.
                 DmlAlphaModulateFixedEffect alphaFixedEffect = GetAlphaFixedEffect();
 
                 if (alphaFixedEffect == null)

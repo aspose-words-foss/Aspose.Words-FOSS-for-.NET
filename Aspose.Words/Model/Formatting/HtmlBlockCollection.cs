@@ -17,7 +17,7 @@ namespace Aspose.Words
     {
         internal void Add(HtmlBlock htmlBlock)
         {
-            // WORDSNET-11139 Ignore items with duplicate ids.
+            // FIX 11139. Ignore items with duplicate ids.
             if (mBlocks[htmlBlock.Id] != null)
                 return;
 

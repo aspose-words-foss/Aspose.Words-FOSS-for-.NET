@@ -1,7 +1,7 @@
 ﻿// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
 // 02/08/2010 by Roman Korchagin
 
-#if NETFRAMEWORK
+#if NETFRAMEWORK || JAVA
 using System;
 using System.Drawing;
 using System.Drawing.Drawing2D;
@@ -125,8 +125,8 @@ namespace Aspose.Images.Pal
         {
             Bitmap = bitmap;
 
-            // WORDSNET-6728 Conversation was moved here from SaveJpeg method.
-            // WORDSNET-23947 MS Word seems to convert CMYK bitmaps to RGB when writing to PDF so we do the same.
+            // FIX 6728 Conversation was moved here from SaveJpeg method.
+            // FIX 23947 MS Word seems to convert CMYK bitmaps to RGB when writing to PDF so we do the same.
             if (IsCmykPixelFormat())
                 ConvertTo24BppRgb(null);
 
@@ -334,7 +334,7 @@ namespace Aspose.Images.Pal
             }
             else
             {
-                // WORDSNET-12001 MONO. Add image resolution to PNG data manually. (Mono doesn't do it.)
+                // FIX 12001 MONO. Add image resolution to PNG data manually. (Mono doesn't do it.)
                 Stream tmp = new MemoryStream();
                 SavePngCore(Bitmap, tmp);
                 ImageUtil.SavePngResolution(tmp, stream, HorizontalResolution, VerticalResolution);
@@ -381,7 +381,7 @@ namespace Aspose.Images.Pal
             {
                 encoderParams.Param[0] = new EncoderParameter(System.Drawing.Imaging.Encoder.Quality, jpegQuality);
 
-                // WORDSNET-17404
+                // FIX 17404
                 // Sometimes an exception occurs:
                 // System.Runtime.InteropServices.ExternalException: A generic error occurred in GDI+.
                 // It occurs, for example, when the image was loaded from a stream and the stream has already been
@@ -788,7 +788,7 @@ namespace Aspose.Images.Pal
 
                 // This image format is supported by MS Word 97, just save in this format.
                 case FileFormat.Png:
-                // WORDSNET-3702 "There is not enough memory or disk space to display or print the picture".
+                // FIX 3702 - "There is not enough memory or disk space to display or print the picture".
                 // RK We used to store BMP images as BMP (DIB) in a word document, but it seems MS Word
                 // fails on some DIB formats (on all 32bit DIBs etc). MS Word itself converts BMP to PNG
                 // when you insert a BMP. Therefore, we now do the same.

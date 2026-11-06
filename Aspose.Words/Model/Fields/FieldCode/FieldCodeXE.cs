@@ -13,7 +13,7 @@ namespace Aspose.Words.Fields
         /// </summary>
         internal FieldCodeXE(FieldXE field)
         {
-            // WORDSNET-22419 NullReferenceException occurs during UpdateFields.
+            // FIX 22419 - NullReferenceException occurs during UpdateFields.
             TextRange = field.TextRange;
             Text = field.Text;
             IsBold = field.IsBold;

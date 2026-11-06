@@ -228,7 +228,7 @@ namespace Aspose.OpcPackaging
         /// </summary>
         private StringToStringDictionary ReadContentTypes()
         {
-            // WORDSNET-15883 and 17236. Content type has to be detected case insensitively.
+            // FIX 15883 and 17236. Content type has to be detected case insensitively.
             StringToStringDictionary contentTypes = new StringToStringDictionary(false);
 
             OpcPackagePart part = FetchPartByName(ContentTypesPartName);
@@ -341,7 +341,7 @@ namespace Aspose.OpcPackaging
 
         private static string ZipNameToPartName(string zipName)
         {
-            // WORDSNET-6582 The problem occurred because paths to parts are separated by back-slash.
+            // FIX 6582 - The problem occurred because paths to parts are separated by back-slash.
             // Fixed by replacing back-slash with slash during loading OPC package.
             return "/" + zipName.Replace(@"\", @"/");
         }

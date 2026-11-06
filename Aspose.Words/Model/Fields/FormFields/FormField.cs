@@ -73,7 +73,7 @@ namespace Aspose.Words.Fields
         /// Sets run attribute.
         /// </summary>
         /// <remarks>
-        /// WORDSNET-522 We re-declare the <see cref="IRunAttrSource.SetRunAttr"/> method to provide the ability
+        /// FIX 522. We re-declare the <see cref="IRunAttrSource.SetRunAttr"/> method to provide the ability
         /// to set the same properties for the FormField, as well as for all field value Inlines.
         /// </remarks>
         void IRunAttrSource.SetRunAttr(int key, object value)
@@ -269,7 +269,7 @@ namespace Aspose.Words.Fields
         /// Copies the properties from the old field value <see cref="Inline"/> to the <see cref="FormField"/> and to the all field value Inlines.
         /// </summary>
         /// <remarks>
-        /// WORDSNET-522 We need to copy the properties from the old field value <see cref="Inline"/> to the <see cref="FormField"/>
+        /// FIX 522. We need to copy the properties from the old field value <see cref="Inline"/> to the <see cref="FormField"/>
         /// and to the new field value Inlines, because the old field value Inlines was excluded from the node tree.
         /// </remarks>
         private void CopyPropertiesToFormField(Inline oldFieldValueInline)
@@ -426,13 +426,13 @@ namespace Aspose.Words.Fields
                 {
                     case FieldType.FieldFormTextInput:
                     {
-                        // WORDSNET-522 We need to remember the old field value first Inline, because it will be excluded
+                        // FIX 522. We need to remember the old field value first Inline, because it will be excluded
                         // from the node tree and the new field value Inlines will be inserted.
                         Inline oldFieldValueFirstInline = FieldValueFirstInline;
 
                         Field.Result = value ?? TextInputDefault;
 
-                        // WORDSNET-522 We need to copy the properties from the old field value first Inline
+                        // FIX 522. We need to copy the properties from the old field value first Inline
                         // to the FormField and to the new field value Inlines.
                         if (oldFieldValueFirstInline != null)
                             CopyPropertiesToFormField(oldFieldValueFirstInline);

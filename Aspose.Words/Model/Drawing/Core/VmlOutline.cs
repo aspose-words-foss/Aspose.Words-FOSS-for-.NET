@@ -18,7 +18,7 @@ namespace Aspose.Words.Drawing.Core
 
         public bool On
         {
-            // WORDSNET-8402 There're 2 similar attributes in VML. GeometryLineOK (strokeok in VML) attribute overrides all other
+            // FIX 8402. There're 2 similar attributes in VML. GeometryLineOK (strokeok in VML) attribute overrides all other
             // stroke attributes in the parent or Stroke element.
             // Actually, according to MS Word behavior, GeometryLineOK property enables or disables effect of Stroked property.
             get { return (bool)FetchAttr(ShapeAttr.LineOn) && (bool)FetchAttr(ShapeAttr.GeometryLineOK); }

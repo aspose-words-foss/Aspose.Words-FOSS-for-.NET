@@ -410,7 +410,7 @@ namespace Aspose.JavaMs.Tests.System.Xml
             string value = reader.Value;
             // \r in the attribute value is replaced by a space due the normalization.
             // Normalization is always true in java reader because of Xml standard.
-            // WORDSJAVA-1069 Tab inside a list number in TOC are converted to space.
+            // FIX WORDSJAVA-1069: Tab inside a list number in TOC are converted to space.
             // Now we disable normalization according to .NET behaviour.
             Assert.That("& < > \r.", Is.EqualTo(value));
 

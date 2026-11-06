@@ -117,7 +117,7 @@ namespace Aspose.Words
 
                 int startOffset = Start.Offset;
                 result = run.SplitBefore(startOffset);
-                // WORDSNET-8573 Reset the length cached in the DocumentPosition instance to prevent NodeRangePosition.IsEof failure.
+                // FIX Jira 8573: Reset the length cached in the DocumentPosition instance to prevent NodeRangePosition.IsEof failure.
                 Start.ResetLength();
                 Start.MoveNodeStart();
 
@@ -134,7 +134,7 @@ namespace Aspose.Words
             {
                 Run run = (Run)End.Node;
                 run.SplitAfter(End.Offset);
-                // WORDSNET-8573 Reset the length cached in the DocumentPosition instance to prevent NodeRangePosition.IsEof failure.
+                // FIX Jira 8573: Reset the length cached in the DocumentPosition instance to prevent NodeRangePosition.IsEof failure.
                 End.ResetLength();
                 End.MoveNodeEnd();
             }

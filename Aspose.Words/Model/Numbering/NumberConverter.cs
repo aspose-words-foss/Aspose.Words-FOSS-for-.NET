@@ -59,7 +59,7 @@ namespace Aspose.Words
             // then language should be obtained from the custom style string itself.
             if ((numberStyleCore == NumberStyleCore.LowercaseLetter) || (numberStyleCore == NumberStyleCore.UppercaseLetter))
             {
-                // WORDSNET-23954 Determine language by custom style only when the custom style is defined.
+                // FIX 23954. Determine language by custom style only when the custom style is defined.
                 // Also, Word replaces all locales except of SwedishSweden (and this is quite strange) with EnglishUs locale
                 // when retrieves localized string for list label. Probably, there are some other locales for which it does
                 // the same, but I found only Swedish for a moment.

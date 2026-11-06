@@ -97,7 +97,7 @@ namespace Aspose.Words.RW.Docx.Reader
             if (themeOverridePart == null)
                 return null;
 
-            // WORDSNET-21265 Clone theme override part to avoid duplicated references to the same part (i.e. stream).
+            // FIX 21265. Clone theme override part to avoid duplicated references to the same part (i.e. stream).
             DocxXmlReader themeXmlReader = new DocxXmlReader(themeOverridePart.Clone(), reader.LoadOptions.WarningCallback, WarningSource.DrawingML, reader.ComplianceInfo);
             reader.PushPartReader(themeXmlReader);
 
@@ -139,7 +139,7 @@ namespace Aspose.Words.RW.Docx.Reader
             }
             else
             {
-                // WORDSNET-24536 Skip parts which has "NULL" target in relations.
+                // FIX 24536. Skip parts which has "NULL" target in relations.
                 reader.Warn(WarningType.DataLoss,
                     WarningSource.Docx,
                     string.Format(WarningStrings.ThemePartMissing, partName));

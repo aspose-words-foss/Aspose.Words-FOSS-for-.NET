@@ -6,7 +6,6 @@
 
 using System;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using Aspose.Collections;
 
 namespace Aspose.Drawing
@@ -88,17 +87,41 @@ namespace Aspose.Drawing
         /// <summary>
         /// Gets the array of points of the specified rectangle rotated by the specified angle in degrees.
         /// </summary>
+        /// <remarks>
+        /// The rectangle is rotated about its center; with the y axis pointing down, a positive angle turns it clockwise.
+        /// Multiples of 90 degrees use exact sines and cosines, so that such rotations only swap and mirror coordinates
+        /// relative to the center (and a full turn returns the points unchanged).
+        /// </remarks>
         public static PointF[] GetRotatedRectanglePoints(RectangleF rect, float angle)
         {
-            // Prepare the transformation matrix.
-            DrMatrix transformer = new DrMatrix();
-            transformer.RotateAt(angle, GetCenterPoint(rect), MatrixOrder.Prepend);
+            double sin;
+            double cos;
+            double quadrantAngle = angle % 90.0;
+            if (quadrantAngle == 0)
+            {
+                int quadrant = (int)(angle / 90.0) % 4;
+                if (quadrant < 0)
+                    quadrant += 4;
 
-            // Convert the rectangle into points array.
+                sin = (quadrant == 1) ? 1 : ((quadrant == 3) ? -1 : 0);
+                cos = (quadrant == 0) ? 1 : ((quadrant == 2) ? -1 : 0);
+            }
+            else
+            {
+                double radians = angle * Math.PI / 180.0;
+                sin = Math.Sin(radians);
+                cos = Math.Cos(radians);
+            }
+
+            PointF center = GetCenterPoint(rect);
             PointF[] rectPoints = GetRectPoints(rect);
-
-            // Rotate the rectangle.
-            transformer.TransformPoints(rectPoints);
+            for (int i = 0; i < rectPoints.Length; i++)
+            {
+                // Subtract in double: there the difference of two floats of comparable magnitude is exact.
+                double dx = (double)rectPoints[i].X - center.X;
+                double dy = (double)rectPoints[i].Y - center.Y;
+                rectPoints[i] = new PointF((float)(center.X + dx * cos - dy * sin), (float)(center.Y + dx * sin + dy * cos));
+            }
 
             return rectPoints;
         }

@@ -209,13 +209,13 @@ namespace Aspose.Words
                     ProcessFieldCodeStart();
                     break;
                 case NodeType.FieldSeparator:
-                    // WORDSNET-8937 Do not unlock an invisible field result.
+                    // FIX 8937. Do not unlock an invisible field result.
                     if (!FieldUtil.IsFieldResultInvisible((FieldSeparator)CurrentNode))
                         ProcessFieldCodeEnd();
                     break;
                 case NodeType.FieldEnd:
                     // If the field has separator, the output was already unlocked.
-                    // WORDSNET-8937 Unlock an invisible field result here.
+                    // FIX 8937. Unlock an invisible field result here.
                     FieldEnd fieldEnd = (FieldEnd)CurrentNode;
                     if (!fieldEnd.HasSeparator || FieldUtil.IsFieldResultInvisible(fieldEnd))
                         ProcessFieldCodeEnd();

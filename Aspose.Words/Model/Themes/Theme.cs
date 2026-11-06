@@ -26,7 +26,7 @@ namespace Aspose.Words.Themes
     /// At the moment this is just a crude hack to preserve themes during DOCX to DOCX roundtrip,
     /// but later should be worked into a more appropriate object.
     ///
-    /// WORDSNET-10513 Limited support for theme handling was implemented.
+    /// WORDSNET-10513. Limited support for theme handling was implemented.
     /// If customer changes one of theme part then theme is rewritten with new values.
     /// If theme is unchanged during roundtrip then it is written raw as before.
     /// </dev>
@@ -556,7 +556,7 @@ namespace Aspose.Words.Themes
                     return "Mong";
                 case LanguageOnly.Vietnamese:
                     return "Viet";
-                // WORDSNET-17652 Determine script for "Hindi" language to get correct theme font name.
+                // FIX 17652 - Determine script for "Hindi" language to get correct theme font name.
                 case LanguageOnly.Hindi:
                     return "Deva";
                 default:

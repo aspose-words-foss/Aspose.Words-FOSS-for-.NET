@@ -167,7 +167,7 @@ namespace Aspose.Words.Lists
         {
             get
             {
-                // WORDSNET-21552 Return "final" value when selected revised version of a document.
+                // FIX 21552. Return "final" value when selected revised version of a document.
                 Document doc = mLists.Document as Document;
                 if ((doc != null) && (doc.RevisionsView == RevisionsView.Final))
                     return ListLevelNumberFinal;

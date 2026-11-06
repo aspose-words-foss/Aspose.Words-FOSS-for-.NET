@@ -417,7 +417,7 @@ namespace Aspose.Words
         /// </summary>
         internal int GetNextFreeIstd()
         {
-            // WORDSNET-1389 Too many styles created results in an invalid document that hangs MS Word.
+            // FIX 1389 - Too many styles created results in an invalid document that hangs MS Word.
             if (!HasFreeIstd())
             {
                 throw new InvalidOperationException("There are too many styles in the document.");
@@ -890,7 +890,7 @@ namespace Aspose.Words
             {
                 foreach (string alias in aliases)
                 {
-                    // WORDSNET-19960 Avoid Normal style name for other than Normal style.
+                    // FIX 19960 Avoid Normal style name for other than Normal style.
                     if ((alias == NormalStyleName) && (style.StyleIdentifier != StyleIdentifier.Normal))
                         continue;
 
@@ -1056,7 +1056,7 @@ namespace Aspose.Words
             if ((dstStyle.HasRevisions) && (dstStyle.Document is Document))
                 ((Document)dstStyle.Document).Revisions.AddStyleRevisions(dstStyle);
 
-            // WORDSNET-20704 We should calculate styles difference at the very end,
+            // FIX 20704. We should calculate styles difference at the very end,
             // after all related staff has been imported already.
             Document srcDoc = style.Document as Document;
             if ((srcDoc != null) && !srcDoc.Styles.IsBuiltinStylesTemplate)
@@ -1101,18 +1101,18 @@ namespace Aspose.Words
             ParaPr expParaPr = srcStyle.GetExpandedParaPr(expandFlags);
             ParaPr baseExpParaPr = dstStyle.GetExpandedParaPr(expandFlags | ParaPrExpandFlags.NoDirectFormatting);
 
-            // WORDSNET-20704 When we expand destination style with flag 'NoDirectFormatting',
+            // FIX 20704. When we expand destination style with flag 'NoDirectFormatting',
             // the corresponding direct list properties are not expanded as well.
             // So, expand them over the destination attributes forcibly.
-            // WORDSNET-21615 When style has numbered style reference, the corresponding referenced style might
+            // FIX 21615. When style has numbered style reference, the corresponding referenced style might
             // been not set to the style at this point yet. As we need just appropriate list level formatting to be
             // expanded and it should not be changed during import in any case, we can take it from the source style.
             if (srcStyle.ParaPr.ListId != 0)
                 srcStyle.Document.Lists.ExpandDirectList(srcStyle.ParaPr, baseExpParaPr);
 
-            // WORDSNET-23910 Don't collapse attributes that were present in direct formatting of source style
+            // FIX 23910. Don't collapse attributes that were present in direct formatting of source style
             // to not (possible) lose them. This is behavior by design in KeepDifferentStyles mode.
-            // WORDSNET-23461 Also don't collapse attributes when 'ForceCopyStyles' option is enabled, by design.
+            // FIX 23461. Also don't collapse attributes when 'ForceCopyStyles' option is enabled, by design.
             int[] keysToIgnore = (context != null) &&
                                  ((context.ImportFormatMode == ImportFormatMode.KeepDifferentStyles) ||
                                   context.ImportFormatOptions.ForceCopyStyles)
@@ -1124,7 +1124,7 @@ namespace Aspose.Words
             // TODO IN We store 'istd' in paragraph and run properties along with the storing
             // it in a separate field of Style. It would be nice to get rid of storing it in
             // attribute collections, but a lot of golds are failed. See also details in Style.SetIstd().
-            // WORDSNET-21296 It is possible that the style is not a list in the source document,
+            // FIX 21296. It is possible that the style is not a list in the source document,
             // but one of its basic styles is a list in the destination document. Because of this,
             // the style also becomes a list in the destination document. In this case we should
             // set this style explicitly not a list item.
@@ -1160,11 +1160,11 @@ namespace Aspose.Words
             {
                 RunPr baseRunPr = dstStyle.GetExpandedRunPr(expandFlags | RunPrExpandFlags.NoDirectFormatting);
 
-                // WORDSNET-17186 We should not apply Themes to a destination attributes
+                // FIX 17186. We should not apply Themes to a destination attributes
                 // even Themes are different to mimic Word behavior.
-                // WORDSNET-23910 Don't collapse attributes that were present in direct formatting of source style
+                // FIX 23910. Don't collapse attributes that were present in direct formatting of source style
                 // to not (possible) lose them. This is behavior by design in KeepDifferentStyles mode.
-                // WORDSNET-23461 Also don't collapse attributes when 'ForceCopyStyles' option is enabled, by design.
+                // FIX 23461. Also don't collapse attributes when 'ForceCopyStyles' option is enabled, by design.
                 int[] keysToIgnore = (context != null) &&
                                      ((context.ImportFormatMode == ImportFormatMode.KeepDifferentStyles) ||
                                       context.ImportFormatOptions.ForceCopyStyles)
@@ -1208,7 +1208,7 @@ namespace Aspose.Words
             TableStyle baseStyle = dstTableStyle.GetBaseStyle() as TableStyle;
             if (baseStyle != null)
             {
-                // WORDSNET-23910 Don't collapse attributes that were present in direct formatting of source style
+                // FIX 23910. Don't collapse attributes that were present in direct formatting of source style
                 // to not (possible) lose them. This is behavior by design in KeepDifferentStyles mode.
                 if ((context != null) && (context.ImportFormatMode == ImportFormatMode.KeepDifferentStyles))
                 {
@@ -1341,7 +1341,7 @@ namespace Aspose.Words
         /// </summary>
         internal Style GetByName(string name, bool isAllowAutoCreate)
         {
-            // WORDSNET-1431 Allow empty style name as a document in this defect has one.
+            // FIX 1431 - Allow empty style name as a document in this defect has one.
             ArgumentUtil.CheckNotNull(name, "name");
 
             Style style = (Style)mStylesByName[name];
@@ -1511,7 +1511,7 @@ namespace Aspose.Words
             if (srcStyle.Styles == this)
                 return srcStyle;
 
-            // WORDSNET-16135 Recurse to import base style.
+            // FIX 16135. Recurse to import base style.
             if (srcStyle.BasedOnIstd != StyleIndex.Nil)
             {
                 int dstBasedOnIstd = GetDstBasedOnIstd(srcStyle, context);
@@ -1550,7 +1550,7 @@ namespace Aspose.Words
         {
             if (srcStyle.BuiltIn)
             {
-                // WORDSNET-3658 For built in styles we must look by name if cannot find by style identifier
+                // FIX 3658 For built in styles we must look by name if cannot find by style identifier
                 // because a style with this name might still exist but with a different identifier.
                 Style dstStyle = GetBySti(srcStyle.StyleIdentifier, false);
                 if (dstStyle != null)
@@ -1657,7 +1657,7 @@ namespace Aspose.Words
 
                 // Otherwise, we should check first if there is equal style in this collection to reuse it.
                 Style dstStyleImported = ImportStyleKeepSourceFormatting(context, srcStyle);
-                // WORDSNET-21485 Don't search equal styles when 'KeepSourceNumbering' option is enabled
+                // FIX 21485. Don't search equal styles when 'KeepSourceNumbering' option is enabled
                 // in order to always use the imported style.
                 if (context.ImportFormatOptions.KeepSourceNumbering)
                     return dstStyleImported;
@@ -1673,7 +1673,7 @@ namespace Aspose.Words
                 // Replace imported style with existing style in cache.
                 context.ImportedIstds[srcStyle.Istd] = dstStyle.Istd;
 
-                // WORDSNET-17179 Update also linked style.
+                // FIX 17179. Update also linked style.
                 if (srcStyle.LinkedIstd != StyleIndex.Nil)
                     context.ImportedIstds[srcStyle.LinkedIstd] = dstStyle.LinkedIstd;
 
@@ -1690,7 +1690,7 @@ namespace Aspose.Words
         {
             if (srcStyle.BasedOnIstd != StyleIndex.Nil)
             {
-                // WORDSNET-16135 Set proper base style.
+                // FIX 16135. Set proper base style.
                 // Note, at this point all base styles should be already either imported or exist in destination collection.
                 int dstBasedOnIstd = GetDstBasedOnIstd(srcStyle, context);
                 Debug.Assert(dstBasedOnIstd != StyleIndex.Nil, string.Format("The base style for '{0}' must be already imported.", dstStyle.Name));
@@ -1881,7 +1881,7 @@ namespace Aspose.Words
             if (dstStyle == null)
                 return StyleIndex.Nil;
 
-            // WORDSNET-24640 Reset all related styles before copying.
+            // FIX 24640. Reset all related styles before copying.
             dstStyle.BasedOnIstd = StyleIndex.Nil;
             dstStyle.NextIstd = StyleIndex.Nil;
             dstStyle.LinkedIstd = StyleIndex.Nil;
@@ -1956,7 +1956,7 @@ namespace Aspose.Words
         {
             foreach (Style style in this)
             {
-                // WORDSNET-14587 When import with KeepDifferentStyles mode, we first import style to calculate
+                // FIX 14587. When import with KeepDifferentStyles mode, we first import style to calculate
                 // formatting difference and import related styles properly. Then we need to search for another equal style.
                 // So, skip this style itself.
                 if (ReferenceEquals(style, srcStyle))
@@ -1984,7 +1984,7 @@ namespace Aspose.Words
 
             // Word resets base style to one of the 'TableNormal', 'Normal', 'DefaultParagraphFont',
             // depending on the style type.
-            // WORDSNET-15319 First of all we have to reset base style and only then do collapse in CopyStyleAttributes() below.
+            // FIX 15319. First of all we have to reset base style and only then do collapse in CopyStyleAttributes() below.
             Style srcBaseStyle = srcStyle.GetBaseStyle();
             if (srcBaseStyle != null)
             {
@@ -2135,7 +2135,7 @@ namespace Aspose.Words
                 dstStyles.mStylesByName[alias] = dstStyle;
 
             // Update aliases cache.
-            // WORDSNET-18574 Don't update cache if it does not exist.
+            // FIX 18574. Don't update cache if it does not exist.
             if (dstStyles.mStyleAliasesCache != null)
             {
                 if (srcStyle.Styles.mStyleAliasesCache.ContainsKey(srcStyle))
@@ -2166,7 +2166,7 @@ namespace Aspose.Words
         }
 
         /// <summary>
-        /// Checks if StyleIdentifier.BalloonText has zero size and corrects it. See WORDSNET-9442
+        /// Checks if StyleIdentifier.BalloonText has zero size and corrects it. See WORDSNET-9442.
         /// </summary>
         private void FixBalloonStyles()
         {

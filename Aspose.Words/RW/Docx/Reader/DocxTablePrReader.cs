@@ -45,7 +45,7 @@ namespace Aspose.Words.RW.Docx.Reader
 
             if (reader.LoadOptions.SkipFormatting)
             {
-                // WORDSNET-13301 Table layout type should be read to determine if merged cells should be combined.
+                // FIX 13301. Table layout type should be read to determine if merged cells should be combined.
                 // Otherwise, different text may be returned in the skip-formatting mode.
                 ReadTableLayoutIfExists(reader, tablePr);
                 return;
@@ -85,7 +85,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 }
             }
 
-            // WORDSNET-22587 When TableNormal is not default paragraph style and there is no style defined at the table,
+            // FIX 22587. When TableNormal is not default paragraph style and there is no style defined at the table,
             // Word applies default style to this table explicitly.
             if (!isStyle)
                 reader.ApplyDefaultStyle(tablePr, StyleType.Table);

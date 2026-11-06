@@ -318,7 +318,7 @@ namespace Aspose.Words
                 if (cursor == null)
                     return true;
 
-                // WORDSNET-19622 CrossStructureAnnotations must be ignored.
+                // FIX 19622. CrossStructureAnnotations must be ignored.
                 // Walk all nodes from the end of the paragraph backwards.
                 // If we have something other than CrossStructureAnnotation, it means we are not at the end of the paragraph.
                 Node node = CurrentParagraph.LastChild;

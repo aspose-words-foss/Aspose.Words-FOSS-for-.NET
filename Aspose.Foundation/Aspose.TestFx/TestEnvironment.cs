@@ -82,7 +82,11 @@ namespace Aspose.TestFx
 
         static TestEnvironment()
         {
+            string repositoryRoot = FindRepositoryRoot();
+
             gRoot = GetProp("dir.root", GetProjectParentPath());
+            if (string.IsNullOrEmpty(gRoot) && !string.IsNullOrEmpty(repositoryRoot))
+                gRoot = NormalizePath(GetParentDir(repositoryRoot));
 
             // Originally, the exception was thrown inside the GetProjectParentPath method in case if
             // the default AW project root path is not found. So for non-AW projects using this class, 
@@ -98,7 +102,7 @@ namespace Aspose.TestFx
             gJavaProject = GetDirectoryName(gDirWordsJava);
 
 
-            gDirAwnet = GetProp("dir.awnet", gRoot + "awnet\\");
+            gDirAwnet = GetProp("dir.awnet", GetDefaultProjectDir(gRoot, repositoryRoot));
             gDirCsporter = GetProp("dir.csporter", gRoot + "csporter\\");
 
             gDirAwcpp = GetProp("dir.awcpp", gRoot + "words-cpp\\");
@@ -147,13 +151,7 @@ namespace Aspose.TestFx
                 gWinFontsFolder = gUserHome + ".fonts";
             }
 
-            string ip =
-#if ANDROID
-                "192.168.1.64";
-#else
-                "192.168.0.105";
-#endif
-            gRemoteComparerIP = GetProp("remote_comparer_ip", ip);
+            gRemoteComparerIP = GetProp("remote_comparer_ip", "127.0.0.1");
 
             gRemoteComparerPort = GetProp("remote_comparer_port", "8092");
             gSharedOutRoot = GetProp("shared_out_root");
@@ -180,6 +178,72 @@ namespace Aspose.TestFx
                 return null;
 
             return assemblyPath.Substring(0, projectNamePos);
+        }
+
+        /// <summary>
+        /// Returns the root of the checkout: the first directory at or above the executing assembly that
+        /// holds the solution file, or else one that holds both TestData and TestGold. Returns null when
+        /// neither is found.
+        /// </summary>
+        /// <remarks>
+        /// <see cref="GetProjectParentPath"/> recognizes the checkout by an "aw" or "words" inside its
+        /// path, which only holds for the directory layout used inside Aspose. This is what answers for a
+        /// checkout of any name in any place.
+        /// </remarks>
+        [JavaThrows(false)]
+        private static string FindRepositoryRoot()
+        {
+            string dir = TestUtilPal.GetExecutingAssemblyPath();
+
+            for (int i = 0; i < 16 && !string.IsNullOrEmpty(dir); i++)
+            {
+                if (IsProjectDir(dir))
+                    return AddPathSeparatorAtEnd(dir);
+
+                string parent = GetParentDir(dir);
+                if (string.IsNullOrEmpty(parent) || parent == dir)
+                    break;
+
+                dir = parent;
+            }
+
+            return null;
+        }
+
+        /// <summary>
+        /// Returns the directory the test documents are read from: the "awnet" directory beside the
+        /// checkout when that one holds them, and the checkout itself otherwise.
+        /// </summary>
+        [JavaThrows(false)]
+        private static string GetDefaultProjectDir(string root, string repositoryRoot)
+        {
+            string beside = NormalizePath(root + "awnet\\");
+            if (IsProjectDir(beside) || string.IsNullOrEmpty(repositoryRoot))
+                return beside;
+
+            return repositoryRoot;
+        }
+
+        /// <summary>
+        /// Tells whether the given directory is a checkout of this project: it holds the solution file,
+        /// or it holds both test document trees. Existing is not enough — a run that wrote its output to
+        /// a guessed location leaves a directory behind that holds neither.
+        /// </summary>
+        [JavaThrows(false)]
+        private static bool IsProjectDir(string dir)
+        {
+            return File.Exists(Path.Combine(dir, "Aspose.Words.sln")) ||
+                   (Directory.Exists(Path.Combine(dir, "TestData")) && Directory.Exists(Path.Combine(dir, "TestGold")));
+        }
+
+        /// <summary>
+        /// Returns the parent of the given directory with a path separator at the end, or null at the top.
+        /// </summary>
+        [JavaThrows(false)]
+        private static string GetParentDir(string dir)
+        {
+            string parent = Path.GetDirectoryName(RemoveLastPathSeparator(dir));
+            return string.IsNullOrEmpty(parent) ? null : AddPathSeparatorAtEnd(parent);
         }
 
         [JavaThrows(false)]

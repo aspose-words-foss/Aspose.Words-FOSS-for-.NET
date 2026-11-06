@@ -44,7 +44,7 @@ namespace Aspose.Words.Tests.Import.Docx
         {
             Document doc = TestUtil.OpenSaveOpen(@"ImportDocx\Embedded\TestEmbeddedExcelOoxml.docx");
             // We use golds here because we unhide the workbook and the resulting ZIP on Java is different.
-            // WORDSNET-14899 MSW hides workbook when it inserted as icon (DrawAspect="Icon"). Current DOCX
+            // WORDSNET-14899: MSW hides workbook when it inserted as icon (DrawAspect="Icon"). Current DOCX
             // contains shapes with DrawAspect="Content", so unhide of workbooks for Excel OOXML packages
             // will be skipped.
             CheckOoxmlObjectByGold(doc, 0, DocxContentType.Xlsx);
@@ -56,7 +56,7 @@ namespace Aspose.Words.Tests.Import.Docx
         }
 
         /// <summary>
-        /// This test is a pert of the fix concerned with WORDSNET-14899
+        /// This test is a pert of the fix concerned with WORDSNET-14899.
         /// Checks that workbook with DrawAspect="Icon" will be unhidden after saving to file.
         /// </summary>
         [Test]
@@ -165,7 +165,7 @@ namespace Aspose.Words.Tests.Import.Docx
             CheckOleObjectBySize(doc, 4, "Package", ".txt", 5);
 
 
-            // WORDSNET-9995 XLS workbook is hidden in Excel when extracted from an OLE object.
+            // FIX 9995 XLS workbook is hidden in Excel when extracted from an OLE object.
             string xlsFile = TestUtil.GetInTestOutPath(@"ImportDocx\Embedded\TestEmbeddedExcelOle Out.docx 0 Out.xls");
             FileSystem fs = new FileSystem(xlsFile);
             MemoryStream workbook = fs.Root.GetStreamSafe("Workbook");
@@ -212,7 +212,7 @@ namespace Aspose.Words.Tests.Import.Docx
         }
 
         /// <summary>
-        /// WORDSNET-12589 Extracted .xlsx file is not valid.
+        /// Defect 12589 (fixed) - Extracted .xlsx file is not valid.
         /// The XLSX file is wrapped into a structured storage inside a DOC file. If saved as a structured storage,
         /// it cannot be opened in Excel. Added code to unwrap it before saving.
         /// </summary>

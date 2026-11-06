@@ -52,7 +52,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Tests the opening and saving of a file with text with a zero-width outline. See WORDSNET-17103
+        /// Tests the opening and saving of a file with text with a zero-width outline. See WORDSNET-17103.
         /// </summary>
         [Test]
         public void TestTextEffectsOutlineZeroWidth()

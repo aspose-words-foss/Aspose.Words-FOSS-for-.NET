@@ -578,6 +578,14 @@ namespace Aspose.Words.Drawing.Charts.Core
         }
 
         /// <summary>
+        /// Indicates whether the chart is a Doughnut chart.
+        /// </summary>
+        internal bool IsDoughnutChart
+        {
+            get { return ChartType == DmlChartType.DoughnutChart; }
+        }
+
+        /// <summary>
         /// Indicates whether the chart is <see cref=" DmlChartType.ScatterChart"/>
         /// or <see cref=" DmlChartType.BubbleChart"/>.
         /// </summary>

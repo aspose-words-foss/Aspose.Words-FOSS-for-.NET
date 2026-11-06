@@ -354,7 +354,7 @@ namespace Aspose.Words.Tables
             if (!TablePr.IsSameFloatingPositioning(rhs.TablePr))
                 return false;
 
-            // WORDSNET-21068 Do not compare floating of paragraphs in nested tables.
+            // FIX 21068. Do not compare floating of paragraphs in nested tables.
             if (!(TablePr.IsFloating || ParentTable.IsNested))
             {
                 Cell cell1 = FirstCell;

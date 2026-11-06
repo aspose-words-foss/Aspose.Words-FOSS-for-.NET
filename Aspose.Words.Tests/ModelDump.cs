@@ -3239,7 +3239,7 @@ namespace Aspose.Words.Tests
                         // Then collect texts in StringBuilder if properties are equal.
                         // Empty StringBuilder means that it is first join in the sequence.
 
-                        // WORDSNET-4544 We should expand all property of runPrs before comparison runPrs.
+                        // FIX 4544. We should expand all property of runPrs before comparison runPrs.
                         RunPr expPrevRunPr = new RunPr();
                         // AM. This is workaround to get global defaults. I don't want to make defaults internal for a while.
                         expPrevRunPr.ExpandTo(expPrevRunPr, true);

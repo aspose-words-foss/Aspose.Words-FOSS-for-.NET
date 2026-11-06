@@ -17,7 +17,7 @@ namespace Aspose.Words.RW.Ole
             mClassName = objectHeader.ClassName;
 
             uint nativeDataSize = reader.ReadUInt32();
-            // WORDSNET-18063 Resilience against invalid size.
+            // FIX 18063. Resilience against invalid size.
             nativeDataSize = System.Math.Min(nativeDataSize, (uint)(reader.BaseStream.Length - reader.BaseStream.Position));
 
             mNativeData = reader.ReadBytes((int)nativeDataSize);

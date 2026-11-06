@@ -3,6 +3,7 @@
 
 using System.Collections.Generic;
 using System.Text;
+using Aspose.Collections;
 using Aspose.Drawing;
 using Aspose.JavaAttributes;
 using Aspose.Words.Drawing;
@@ -200,7 +201,7 @@ namespace Aspose.Words
         {
             get
             {
-                // WORDSNET-11447 IsInCell is true, but ParentCell is null when its child is cloned.
+                // WORDSNET-11447: IsInCell is true, but ParentCell is null when its child is cloned.
                 return (ParentCell != null) ? ParentCell.ParentRow : null;
             }
         }
@@ -209,7 +210,7 @@ namespace Aspose.Words
         {
             get
             {
-                // WORDSNET-11447 IsInCell is true, but ParentRow is null when its child is cloned.
+                // WORDSNET-11447: IsInCell is true, but ParentRow is null when its child is cloned.
                 return (ParentRow != null) ? ParentRow.ParentTable : null;
             }
         }
@@ -424,7 +425,7 @@ namespace Aspose.Words
             }
         }
 
-        // WORDSNET-7485
+        // FIX 7485
         internal void CloneListLabelStringAndValueIfNeeded(Paragraph other)
         {
             if ((other.ListLabel.LabelFragments != null) && (other.ListLabel.NumberState != null))
@@ -610,7 +611,7 @@ namespace Aspose.Words
             // Check if direct formatting defines either different listId or different list level.
             if ((dstParaPr.ListId != srcParaPr.ListId) || (dstParaPr.ListLevel != srcParaPr.ListLevel))
             {
-                // WORDSNET-11291 If srcPara has no list level defined we should inherit it from parent style.
+                // FIX 11291. If srcPara has no list level defined we should inherit it from parent style.
                 // Here I use the fact that we already have parent style expanded into dstParaPr and
                 // don't need to calculate it once again.
                 ParaPr newParaPr = srcParaPr;
@@ -646,7 +647,7 @@ namespace Aspose.Words
                 if (!srcParaPr.Contains(ParaAttr.LeftIndent))
                     dstParaPr.LeftIndent = 0;
 
-                // WORDSNET-21040 LeftIndentUnits and FirstLineIndentUnits should be also handled here.
+                // FIX 21040. LeftIndentUnits and FirstLineIndentUnits should be also handled here.
                 // Note, we need to remove only inherited values and
                 // return zero, if global defaults were requested.
                 if (!srcParaPr.Contains(ParaAttr.LeftIndentUnits))
@@ -667,7 +668,7 @@ namespace Aspose.Words
                 }
             }
 
-            // WORDSNET-7115 It seems that Word ignores floating attributes for textboxes.
+            // FIX 7115. It seems that Word ignores floating attributes for textboxes.
             if (IsInShape)
                 dstParaPr.RemoveFloatingAttrs();
 
@@ -715,6 +716,11 @@ namespace Aspose.Words
                 {
                     // Remove direct formatting. The inherited value will be used instead.
                     mParaPr.RemoveAt(i);
+                }
+                else if(value is IExpandableAttr)
+                {
+                    // Collapse direct and inherited formatting. This is needed for complex values like tab stop collections.
+                    ((IExpandableAttr)value).Collapse((IExpandableAttr)inheritedReferenceValue);
                 }
             }
         }
@@ -840,7 +846,7 @@ namespace Aspose.Words
         /// </summary>
         internal override bool CanInsert(Node newChild)
         {
-            // WORDSNET-22783, 23418. Not allowing textboxes and line shapes to be child to textboxes.
+            // FIX 22783, 23418. Not allowing textboxes and line shapes to be child to textboxes.
             Shape childShape = newChild as Shape;
             if ((childShape != null) &&
                 (childShape.IsTextBox || (childShape.ShapeType == ShapeType.Line)))
@@ -923,9 +929,9 @@ namespace Aspose.Words
             {
                 object listId = mParaPr.GetDirectAttr(ParaAttr.ListId, view);
 
-                // WORDSNET-18137 (related to 1545) - Microsoft Word seems to be resetting to zero indents for a paragraph
+                // FIX 18137 (related to 1545) - Microsoft Word seems to be resetting to zero indents for a paragraph
                 // that has bulleting explicitly turned off, but formatted with a style that has bullets.)
-                // WORDSNET-21040 Note, the reason of such behavior is actually not related to bullets,
+                // FIX 21040. Note, the reason of such behavior is actually not related to bullets,
                 // but rather just relates to the fact that listId explicitly set to zero.
                 // This is a special case in Word described in 17.9.18 numId
                 // (Numbering Definition Instance Reference) of ISO29500-1.
@@ -1350,7 +1356,7 @@ namespace Aspose.Words
                     prevRunPrExp = null;
                 }
 
-                // WORDSNET-20358 Join runs within StructuredDocumentTag.
+                // FIX 20358. Join runs within StructuredDocumentTag.
                 if (curNode.NodeType == NodeType.StructuredDocumentTag)
                 {
                     StructuredDocumentTag sdt = (StructuredDocumentTag)curNode;
@@ -1456,7 +1462,7 @@ namespace Aspose.Words
             CharacterCategory charCategoryA = runA.Font.GetCharacterCategory();
             CharacterCategory charCategoryB = runB.Font.GetCharacterCategory();
 
-            List<int> keysToIgnore = new List<int>();
+            IntList keysToIgnore = new IntList();
 
             foreach (int attr in Run.KeysToIgnoreInComparisonOnJoinAll)
             {

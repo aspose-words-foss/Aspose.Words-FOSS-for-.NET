@@ -277,7 +277,7 @@ namespace Aspose.Words.RW.Nrx.Reader
             if (mCurContainer.NodeType != expectedNodeType)
                 throw new InvalidOperationException(string.Format("End of node is out of sync. Expected {0} but got {1}.", expectedNodeType, mCurContainer.NodeType));
 
-            // WORDSNET-19626 the problem occurred because we lost inline content at the end of the document
+            // FIX 19626 - the problem occurred because we lost inline content at the end of the document
             // if inline content is direct child of body.
             // Fixed by adding this content to the last paragraph of Body once we finished reading Body.
             if ((mCurContainer.NodeType == NodeType.Body) &&
@@ -330,7 +330,7 @@ namespace Aspose.Words.RW.Nrx.Reader
             }
             else
             {
-                // WORDSNET-16477 If the node is a bookmark that is displaced by a previous SDT, move it to real position
+                // FIX 16477. If the node is a bookmark that is displaced by a previous SDT, move it to real position
                 // inside the SDT in disabled block bookmarks mode.
                 if (!InsertAnnotationDisplacedByPreviousSdt(node))
                     mPendingCrossStructureAnnotations.Add(node);
@@ -476,7 +476,7 @@ namespace Aspose.Words.RW.Nrx.Reader
             if (story == null)
                 return;
 
-            // WORDSNET-22783 Flush only inlines that can be inserted into current paragraph.
+            // FIX 22783. Flush only inlines that can be inserted into current paragraph.
             for (int i = 0; i < mPendingInlines.Count; /* updated within loop */)
             {
                 Node node = mPendingInlines[i].Inline;
@@ -544,7 +544,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                 Paragraph paragraph = new Paragraph(existingHeaderFooter.Document);
                 paragraph.ParaPr[ParaAttr.Istd] = section.Document.Styles.GetBySti(StyleIdentifier.Normal, true).Istd;
 
-                // WORDSNET-24181 Insert empty paragraph before a first child (not a paragraph due to it may be null).
+                // FIX 24181. Insert empty paragraph before a first child (not a paragraph due to it may be null).
                 existingHeaderFooter.InsertBefore(paragraph, existingHeaderFooter.FirstChild);
 
                 // Insert nodes of current HeaderFooter, before nodes of the exiting HeaderFooter of the same type.
@@ -1083,7 +1083,7 @@ namespace Aspose.Words.RW.Nrx.Reader
             if (hasIndentation || styles.Contains(StyleIdentifier.TableNormal))
                 return;
 
-            // WORDSNET-23747 Update table left indentation from cell padding.
+            // FIX 23747. Update table left indentation from cell padding.
             int leftPadding = (int)((ICellAttrSource)cell).FetchCellAttr(CellAttr.LeftPadding);
             if (leftPadding > 0)
                table.LeftIndent = ConvertUtilCore.TwipToPoint(leftPadding);

@@ -37,7 +37,7 @@ namespace Aspose.Words.Nrx
             }
             else
             {
-                // WORDSNET-4502 A string is longer than maximum that can be encoded by a byte. Let's truncate.
+                // FIX 4502. A string is longer than maximum that can be encoded by a byte. Let's truncate.
                 const int Max1252StringLength = 0xff;
                 int length = (byte)System.Math.Min(value.Length, Max1252StringLength);
                 writer.Write((byte)length);

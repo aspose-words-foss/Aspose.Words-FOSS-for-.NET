@@ -206,8 +206,6 @@ namespace Aspose.Words.RW.Ole
         {
             Debug.Assert(progId != null);
             Debug.Assert(clsId != null);
-            Debug.Assert((!StringUtil.HasChars(iconName) || OleUtil.IcoFileLibrary.ContainsKey(iconName)),
-                "The 'iconName' argument should be empty or already registered with OleUtil.IcoFileLibrary.");
 
             OleRegistryInfo oleInfo = new OleRegistryInfo(fileExt, clsId, progId, userType, iconName, type);
             gOleInfos.Add(oleInfo);

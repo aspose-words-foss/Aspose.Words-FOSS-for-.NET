@@ -88,7 +88,7 @@ namespace Aspose.Words.RW.Html.Reader
             mCommonBorderResolver.CollectTable(table, mCssStyleTracker.ElementDeclarations);
             mIsRtlTable = mCssStyleTracker.IsBlockRtl();
 
-            // WORDSNET-954 InsertHtml sometimes does not stop marking paragraphs as list members.
+            // FIX 954 - InsertHtml sometimes does not stop marking paragraphs as list members.
             // Table always starts with a new paragraph in MS Word, reset paragraph and list formatting.
             mBuilder.ParagraphFormat.ClearFormatting();
 
@@ -176,18 +176,18 @@ namespace Aspose.Words.RW.Html.Reader
         private void SetInsideBorders(Row row)
         {
             Debug.Assert(row != null);
+
             TablePr rowTablePr = row.TablePr;
-            if ((mInsideHorizontalCssBorder != null) &&
-                (mInsideHorizontalCssBorder.IsVisible || mInsideHorizontalCssBorder.IsAwBorder))
+            rowTablePr.Remove(TableAttr.BorderHorizontal);
+            rowTablePr.Remove(TableAttr.BorderVertical);
+
+            if ((mInsideHorizontalCssBorder != null) && mInsideHorizontalCssBorder.IsVisibleOrAwBorder)
             {
-                rowTablePr.SetAttr(TableAttr.BorderHorizontal, new Border());
-                mInsideHorizontalCssBorder.ToModelBorder(rowTablePr.BorderHorizontal);
+                mInsideHorizontalCssBorder.ToModelBorder(rowTablePr, TableAttr.BorderHorizontal);
             }
-            if ((mInsideVerticalCssBorder != null) &&
-                (mInsideVerticalCssBorder.IsVisible || mInsideVerticalCssBorder.IsAwBorder))
+            if ((mInsideVerticalCssBorder != null) && mInsideVerticalCssBorder.IsVisibleOrAwBorder)
             {
-                rowTablePr.SetAttr(TableAttr.BorderVertical, new Border());
-                mInsideVerticalCssBorder.ToModelBorder(rowTablePr.BorderVertical);
+                mInsideVerticalCssBorder.ToModelBorder(rowTablePr, TableAttr.BorderVertical);
             }
         }
 
@@ -236,7 +236,7 @@ namespace Aspose.Words.RW.Html.Reader
                 if (string.Equals(allowBreakAcrossPagesValue, "avoid", StringComparison.OrdinalIgnoreCase))
                     row.RowFormat.AllowBreakAcrossPages = false;
 
-                // WORDSNET-10504 Enable "Repeat as the header row at the top of each page" option when importing HTML thead rows.
+                // FIX 10504 - Enable "Repeat as the header row at the top of each page" option when importing HTML thead rows.
                 if (mCurrentHtmlRowCanBeTableHeader)
                 {
                     if (mCurrentHtmlRow.RowGroup.IsThead)
@@ -350,12 +350,12 @@ namespace Aspose.Words.RW.Html.Reader
                         // that contains border properties from the TD element selector declaration block if they exist
                         // there.
                         mCssStyleTracker.PushElement(new HtmlElementNode("td"), false);
-                        Border defaultTopBorder = new Border();
-                        CssBorder.CreateBorder(mCssStyleTracker.ElementDeclarations, BorderType.Top, true)
-                            .ToModelBorder(defaultTopBorder);
-                        Border defaultBottomBorder = new Border();
-                        CssBorder.CreateBorder(mCssStyleTracker.ElementDeclarations, BorderType.Bottom, true)
-                            .ToModelBorder(defaultBottomBorder);
+                        Border defaultTopBorder =
+                            CssBorder.CreateBorder(mCssStyleTracker.ElementDeclarations, BorderType.Top, true)
+                            .ToModelBorder();
+                        Border defaultBottomBorder =
+                            CssBorder.CreateBorder(mCssStyleTracker.ElementDeclarations, BorderType.Bottom, true)
+                            .ToModelBorder();
                         mCssStyleTracker.PopElement();
 
                         CopyBorders(
@@ -505,7 +505,7 @@ namespace Aspose.Words.RW.Html.Reader
 
                 Border sourceBorder = source.CellPr[borderKey] as Border;
 
-                // WORDSNET-28238 - 'borders: none' is not always processed correctly in table cells,
+                // WORDSNET-28238 'borders: none' is not always processed correctly in table cells,
                 // so we should skip empty borders here.
                 if (sourceBorder == null)
                     continue;
@@ -522,12 +522,10 @@ namespace Aspose.Words.RW.Html.Reader
                     Border defaultBorder = (borderType == BorderType.Top)
                         ? defaultTopBorder
                         : defaultBottomBorder;
-                    if (defaultBorder.IsVisible && !defaultBorder.IsNil)
+                    if ((defaultBorder != null) && !defaultBorder.IsNil && defaultBorder.IsVisible)
                     {
-                        Border newBorder = new Border(
-                            defaultBorder.LineStyle,
-                            defaultBorder.RawLineWidth,
-                            defaultBorder.ColorInternal);
+                        Border newBorder = new Border();
+                        newBorder.CopyFrom(defaultBorder);
                         destination.CellPr.SetAttr(borderKey, newBorder);
                     }
                 }
@@ -572,8 +570,8 @@ namespace Aspose.Words.RW.Html.Reader
             Debug.Assert(cell != null);
 
             CssBoxBorders appliedBorders = mHtmlTable.IsBorderCollapsed
-                ? ApplyCollapsedBordersToCell(cell, cell.ColumnIndex, rowIndex, colSpan, rowSpan)
-                : ApplySeparateBordersToCell(cell.CellFormat.Borders);
+                ? ApplyCollapsedBordersToCell(cell.CellPr, cell.ColumnIndex, rowIndex, colSpan, rowSpan)
+                : ApplySeparateBordersToCell(cell.CellPr);
 
             foreach (CssDeclaration declaration in mCssStyleTracker.ElementDeclarations)
             {
@@ -707,36 +705,24 @@ namespace Aspose.Words.RW.Html.Reader
         /// <summary>
         /// Applies CSS separate border styles to model cell borders.
         /// </summary>
-        private CssBoxBorders ApplySeparateBordersToCell(BorderCollection cellBorders)
+        private CssBoxBorders ApplySeparateBordersToCell(CellPr cellPr)
         {
             CssBoxBorders cssBorders = (mCurrentHtmlCell.CssBorders != null)
                 ? mCurrentHtmlCell.CssBorders
                 : CssBoxBorders.CreateBorders(mCssStyleTracker.ElementDeclarations, true);
-
-            if (cssBorders.Top.IsVisible || cssBorders.Top.IsAwBorder)
-                cssBorders.Top.ToModelBorder(cellBorders.Top);
-            if (cssBorders.Bottom.IsVisible || cssBorders.Bottom.IsAwBorder)
-                cssBorders.Bottom.ToModelBorder(cellBorders.Bottom);
-
-            // When importing Rtl direction table into the AW model the left and the right
-            // cell borders are switched.
-            if (cssBorders.Left.IsVisible || cssBorders.Left.IsAwBorder)
-            {
-                cssBorders.Left.ToModelBorder(mIsRtlTable ? cellBorders.Right : cellBorders.Left);
-            }
-
-            if (cssBorders.Right.IsVisible || cssBorders.Right.IsAwBorder)
-            {
-                cssBorders.Right.ToModelBorder(mIsRtlTable ? cellBorders.Left : cellBorders.Right);
-            }
-
+            cssBorders.ToModelBorders(cellPr, mIsRtlTable);
             return cssBorders;
         }
 
         /// <summary>
         /// Applies CSS collapsed borders to a model cell.
         /// </summary>
-        private CssBoxBorders ApplyCollapsedBordersToCell(Cell cell, int cellIndex, int rowIndex, int colSpan, int rowSpan)
+        private CssBoxBorders ApplyCollapsedBordersToCell(
+            CellPr cellPr,
+            int cellIndex,
+            int rowIndex,
+            int colSpan,
+            int rowSpan)
         {
             CssBoxBorders cellBorders = (mCurrentHtmlCell.CssBorders != null)
                 ? mCurrentHtmlCell.CssBorders
@@ -746,10 +732,12 @@ namespace Aspose.Words.RW.Html.Reader
             // and they should not participate in the border conflict resolution.
             if (rowIndex < 0)
             {
-                cellBorders.ToModelBorders(cell.CellFormat.Borders);
+                cellBorders.ToModelBorders(cellPr, mIsRtlTable);
             }
             else
             {
+                cellPr.RemoveBorders();
+
                 BorderType[] borderTypes = new BorderType[]
                 {
                     BorderType.Top,
@@ -763,8 +751,7 @@ namespace Aspose.Words.RW.Html.Reader
                 {
                     CssBorder winnerBorder = GetWinnerBorder(borderType, cellIndex, rowIndex, colSpan, rowSpan);
 
-                    // When importing Rtl direction table into the AW model the left and the right
-                    // cell borders are switched.
+                    // When importing Rtl direction table into the AW model the left and the right cell borders are switched.
                     BorderType rtlAwareBorderType = borderType;
                     if (mIsRtlTable)
                     {
@@ -778,11 +765,9 @@ namespace Aspose.Words.RW.Html.Reader
                         }
                     }
 
-                    Border modelBorder = cell.CellFormat.Borders[rtlAwareBorderType];
-
-                    if (winnerBorder.IsVisible || winnerBorder.IsAwBorder)
+                    if (winnerBorder.IsVisibleOrAwBorder)
                     {
-                        winnerBorder.ToModelBorder(modelBorder);
+                        winnerBorder.ToModelBorder(cellPr, BorderTypeToCellAttr(rtlAwareBorderType));
                         appliedBorders[appliedBorderIndex] = winnerBorder;
                     }
                     else
@@ -795,9 +780,7 @@ namespace Aspose.Words.RW.Html.Reader
                                 ((rowIndex != 0) || (rtlAwareBorderType != BorderType.Top)) &&
                                 ((rowIndex != (mHtmlTable.RowCount - 1)) || (rtlAwareBorderType != BorderType.Bottom)))
                         {
-
-                            winnerBorder.ToModelBorder(modelBorder);
-                            modelBorder.IsNil = true;
+                            cellPr.SetAttr(BorderTypeToCellAttr(rtlAwareBorderType), Border.CreateNilBorder());
                         }
                     }
 
@@ -1007,16 +990,9 @@ namespace Aspose.Words.RW.Html.Reader
             int lastTableRowIndex = table.Rows.Count - bottomCaptionCount - 1;
             for (int i = firstTableRowIndex; i <= lastTableRowIndex; ++i)
             {
-                BorderCollection rowBorders = table.Rows[i].RowFormat.Borders;
+                TablePr rowTablePr = table.Rows[i].TablePr;
                 CssBoxBorders htmlTableBorders = mHtmlTable.CssBorders;
-                if (htmlTableBorders.Top.IsVisible || htmlTableBorders.Top.IsAwBorder)
-                    htmlTableBorders.Top.ToModelBorder(rowBorders.Top);
-                if (htmlTableBorders.Right.IsVisible || htmlTableBorders.Right.IsAwBorder)
-                    htmlTableBorders.Right.ToModelBorder(rowBorders.Right);
-                if (htmlTableBorders.Bottom.IsVisible || htmlTableBorders.Bottom.IsAwBorder)
-                    htmlTableBorders.Bottom.ToModelBorder(rowBorders.Bottom);
-                if (htmlTableBorders.Left.IsVisible || htmlTableBorders.Left.IsAwBorder)
-                    htmlTableBorders.Left.ToModelBorder(rowBorders.Left);
+                htmlTableBorders.ToModelBorders(rowTablePr, mIsRtlTable);
             }
         }
 
@@ -1250,6 +1226,23 @@ namespace Aspose.Words.RW.Html.Reader
                 {
                     table.LeftIndent = leftIndent;
                 }
+            }
+        }
+
+        private static int BorderTypeToCellAttr(BorderType borderType)
+        {
+            switch (borderType)
+            {
+                case BorderType.Top:
+                    return CellAttr.BorderTop;
+                case BorderType.Right:
+                    return CellAttr.BorderRight;
+                case BorderType.Bottom:
+                    return CellAttr.BorderBottom;
+                case BorderType.Left:
+                    return CellAttr.BorderLeft;
+                default:
+                    throw new InvalidOperationException("Unexpected border type value.");
             }
         }
 

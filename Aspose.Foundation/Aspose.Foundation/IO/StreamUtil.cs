@@ -158,7 +158,7 @@ namespace Aspose.IO
                 throw new ArgumentNullException("srcStream");
 
 #if JAVA
-            // WORDSJAVA-2279 Proved that Java's System.arraycopy is faster on small arrays copying.
+            // WORDSJAVA-2279. Proved that Java's System.arraycopy is faster on small arrays copying.
             // But we haven't tested it on .NET so we have to make this solution Java-only at the moment.
             if (srcStream is MemoryStream && srcStream.Length < 2e+6)
                 return ((MemoryStream)srcStream).ToArray();

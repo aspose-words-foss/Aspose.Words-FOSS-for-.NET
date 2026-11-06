@@ -30,7 +30,7 @@ namespace Aspose.Words.RW.Nrx.Reader
 
             if (reader.LoadOptions.SkipFormatting)
             {
-                // WORDSNET-13301 Text of second and later cells of a merged cell range in fixed table layout was included
+                // FIX 13301. Text of second and later cells of a merged cell range in fixed table layout was included
                 // in extracted text, although it should not be displayed.
                 ReadHMergeOnly(xmlReader, cellPr);
                 return;
@@ -51,7 +51,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                         break;
                     case "gridSpan":
                     {
-                        // WORDSNET-22961 In accordance with [MS-OI29500] Word treats a gridSpan of 0 the same as a grid span of 1.
+                        // FIX 22961. In accordance with [MS-OI29500] Word treats a gridSpan of 0 the same as a grid span of 1.
                         int gridSpan = xmlReader.ReadIntVal();
                         cellPr.SetAttr(CellAttr.Sys_CellSpan, (gridSpan == 0) ? 1 : gridSpan);
                         break;
@@ -113,12 +113,12 @@ namespace Aspose.Words.RW.Nrx.Reader
                         break;
                     }
                     case "tblHeader":
-                        // WORDSNET-19201 Implement reading of the 'tblHeader' element from
+                        // FIX 19201. Implement reading of the 'tblHeader' element from
                         // table cell properties level.
                         reader.GlobalRowPr.SetAttr(TableAttr.HeadingFormat, xmlReader.ReadBoolVal());
                         break;
                     case "tcPr":
-                        // WORDSNET-22773 Implemented reading of a nested 'tcPr' element from a parent 'tcPr'.
+                        // FIX 22773. Implemented reading of a nested 'tcPr' element from a parent 'tcPr'.
                         Read(reader, cellPr);
                         break;
                     default:
@@ -128,7 +128,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                 }
             }
 
-            // WORDSNET-14978 Allow preferred width for first cell in merge only and ignore rest.
+            // FIX 14978. Allow preferred width for first cell in merge only and ignore rest.
             if(cellPr.HorizontalMerge == CellMerge.Previous)
                 cellPr.Remove(CellAttr.PreferredWidth);
         }

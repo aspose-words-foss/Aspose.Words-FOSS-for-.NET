@@ -91,7 +91,7 @@ namespace Aspose.Words.Fields.Expressions
                 {
                     mExpressionContext.NextChar();
 
-                    // WORDSNET-5301 Conditional field is "< =" instead of "<=" in expression.
+                    // FIX 5301: Conditional field is "< =" instead of "<=" in expression.
                     if (mExpressionContext.IsEof)
                         return null;
                 }
@@ -313,7 +313,7 @@ namespace Aspose.Words.Fields.Expressions
             Function functionItem = ParseFunction(operand);
             if (functionItem != null)
             {
-                // WORDSNET-13860 Whitespace between function name and opening parenthesis.
+                // FIX 13860 Whitespace between function name and opening parenthesis.
                 mExpressionContext.SkipWhitespace();
 
                 if ((!mExpressionContext.IsEof) && (mExpressionContext.CurrentChar == '('))

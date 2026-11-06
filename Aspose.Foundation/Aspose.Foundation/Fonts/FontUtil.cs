@@ -49,7 +49,7 @@ namespace Aspose.Fonts
         /// </summary>
         public static bool IsSymbolic(string fontName)
         {
-            // WORDSNET-20983 Despite 'Segoe UI Symbol' font contains 'Symbol' in its name,
+            // FIX 20983. Despite 'Segoe UI Symbol' font contains 'Symbol' in its name,
             // Word does not consider it as a symbolic font.
             // WORDSNET-26687 Similar issue with 'Noto Sans Symbols' font.
             if (fontName.Equals("Segoe UI Symbol", StringComparison.OrdinalIgnoreCase))

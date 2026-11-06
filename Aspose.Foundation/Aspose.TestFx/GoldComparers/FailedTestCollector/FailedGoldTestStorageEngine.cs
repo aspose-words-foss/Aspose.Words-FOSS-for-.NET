@@ -17,7 +17,7 @@ namespace Aspose.TestFx.GoldComparers.FailedTestCollector
     /// Helps to process failed gold tests.
     /// </summary>
     /// <remarks>
-    /// We need the gold tests postprocessing feature for CI (Jenkins). Please see WORDSNET-7572
+    /// We need the gold tests postprocessing feature for CI (Jenkins). Please see WORDSNET-7572.
     /// It's a part of the mechanism which allows CI users to see CI gold test problems.
     /// Note: This class is also used in Aspose.Foundation\Tools\GoldDiffViewer\GoldDiffViewer.csproj project.
     /// </remarks>

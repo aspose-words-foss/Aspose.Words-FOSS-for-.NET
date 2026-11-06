@@ -1,7 +1,7 @@
 ﻿// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
 // 16/02/2021 by Mikhail Nepreteamov
 
-using Aspose.Collections.Generic;
+using System.Collections.Generic;
 using Aspose.Words.RW.Markdown.Reader;
 
 namespace Aspose.Words.RW.Markdown
@@ -86,7 +86,7 @@ namespace Aspose.Words.RW.Markdown
         /// Resolves this FootnoteReference by binding it with the first occurred in a specified collection
         /// of FootnoteDefinitions with the same Reference.
         /// </summary>
-        internal void Resolve(HashSetGeneric<FootnoteDefinitionBlock> footnoteDefinitionBlocks)
+        internal void Resolve(List<FootnoteDefinitionBlock> footnoteDefinitionBlocks)
         {
             Debug.Assert(footnoteDefinitionBlocks != null);
 

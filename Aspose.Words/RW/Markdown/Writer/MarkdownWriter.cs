@@ -145,7 +145,7 @@ namespace Aspose.Words.RW.Markdown.Writer
             if (ParagraphWriter.HtmlSyntaxRequired)
                 mHtmlSyntaxConsumers++;
 
-            // WORDSNET-24544 A new option is introduced. When it is enabled, we should write
+            // FIX 24544. A new option is introduced. When it is enabled, we should write
             // list labels as raw text.
             if (SaveOptions.ListExportMode == MarkdownListExportMode.PlainText)
             {
@@ -171,7 +171,7 @@ namespace Aspose.Words.RW.Markdown.Writer
             // Write closing emphases for a very last run.
             ParagraphWriter.OnRun(null);
 
-            // WORDSNET-24544 Remove dummy run we created in VisitParagraphStart().
+            // FIX 24544. Remove dummy run we created in VisitParagraphStart().
             if ((SaveOptions.ListExportMode == MarkdownListExportMode.PlainText) && HasNonEmptyListLabel(paragraph))
                 paragraph.RemoveChild(paragraph.FirstRun);
 
@@ -200,7 +200,7 @@ namespace Aspose.Words.RW.Markdown.Writer
         /// </summary>
         public override VisitorAction VisitRun(Run run)
         {
-            // WORDSNET-24585 Don't write hidden runs.
+            // FIX 24585. Don't write hidden runs.
             if (InlineHelper.FetchAttr(run, FontAttr.Hidden) == AttrBoolEx.True)
                 return VisitorAction.Continue;
 
@@ -275,7 +275,8 @@ namespace Aspose.Words.RW.Markdown.Writer
             if ((shape.HorizontalRule != null) && shape.HorizontalRule.On)
                 AppendText(HorizontalRule);
             else if (ImageWriter.OnShape(shape))
-                // WORDSNET-24969 We don't need to escape characters (* and _) for ImageWriter, as there is either file name, or base64 image data.
+                //FIX 24969. We don't need to escape characters (* and _) for ImageWriter,
+                //as there is either file name, or base64 image data.
                 AppendText(ImageWriter.Text, false);
 
             return VisitorAction.Continue;
@@ -558,7 +559,7 @@ namespace Aspose.Words.RW.Markdown.Writer
             {
                 if (mImageWriter == null)
                 {
-                    // WORDSNET-24219 Set FileName in automatic mode when saving into FileStream.
+                    // FIX 24219. Set FileName in automatic mode when saving into FileStream.
                     string fileName = SaveInfo.FileName;
                     if ((fileName == null) && (SaveInfo.Stream is FileStream))
                         fileName = ((FileStream)(SaveInfo.Stream)).Name;

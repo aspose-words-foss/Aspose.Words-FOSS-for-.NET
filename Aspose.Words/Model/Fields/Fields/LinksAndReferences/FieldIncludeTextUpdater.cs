@@ -390,7 +390,7 @@ namespace Aspose.Words.Fields
 
         private string GetSourceFileName()
         {
-            // WORDSNET-11245 if SourceFullName parameter contains fields we should not normalize text in field argument
+            // WORDSNET-11245: if SourceFullName parameter contains fields we should not normalize text in field argument
             FieldArgument argument = mField.FieldCodeCache.GetArgument(mFieldCode.SourceFullNameArgumentIndex);
             if (argument == null || !argument.ContainsChildFields())
                 return mFieldCode.SourceFullName;

@@ -77,7 +77,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                 }
             }
 
-            // WORDSNET-6774 We should create FieldEnd when all properties FieldEnd are read.
+            // FIX 6774 We should create FieldEnd when all properties FieldEnd are read.
             FieldEnd fieldEnd = isFieldEnd
                 ? ReadFieldEnd(reader, runPr)
                 : null;
@@ -178,7 +178,7 @@ namespace Aspose.Words.RW.Nrx.Reader
             if (xmlReader.FieldNodesStack.Peek() is FieldSeparator)
                 field.Separator = (FieldSeparator)xmlReader.FieldNodesStack.Pop();
 
-            // WORDSNET-7690 The document contains corrupted field (without FieldStart).
+            // AN FIX 7690 - The document contains corrupted field (without FieldStart).
             // We should ignore such fields as MS Word does.
             if (xmlReader.FieldNodesStack.Count == 0)
             {
@@ -280,7 +280,7 @@ namespace Aspose.Words.RW.Nrx.Reader
             Shape shape;
             Node nodeAfterSeparator = field.Separator.NextSibling;
 
-            // WORDSNET-19296 Invalid INCLUDEPICTURE field.
+            // FIX 19296. Invalid INCLUDEPICTURE field.
             // This case is similar to FieldEnd occurred.
             NodeType nodeType = (nodeAfterSeparator != null)
                 ? nodeAfterSeparator.NodeType
@@ -298,7 +298,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                 {
                     Debug.Assert(nodeAfterSeparator != null);
 
-                    // WORDSNET-1325 We got group shape followed by shape. Strange, but happens.
+                    // FIX 1325 We got group shape followed by shape. Strange, but happens.
                     // Actually, used in the document as an image map. Not sure if this is what MS Word does.
                     shape = (Shape)nodeAfterSeparator.NextSibling;
                     break;
@@ -318,7 +318,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                 {
                     Debug.Assert(nodeAfterSeparator != null);
 
-                    // RESILIENCY WORDSNET-3119 Bookmark start is inside the field result, just before the shape node.
+                    // RESILIENCY FIX 3119 - Bookmark start is inside the field result, just before the shape node.
                     shape = (Shape)nodeAfterSeparator.NextSiblingOfType(NodeType.Shape);
                     // We also move the bookmark start out of the field to be before the field.
                     BookmarkStart bmkStart = (BookmarkStart)nodeAfterSeparator;
@@ -336,13 +336,13 @@ namespace Aspose.Words.RW.Nrx.Reader
 
             Debug.Assert(shape != null);
 
-            // RESILIENCY WORDSNET-3119 All images included with an INCLUDEPICTURE field are supposed to be inline,
+            // RESILIENCY FIX 3119 All images included with an INCLUDEPICTURE field are supposed to be inline,
             // but apparently in one document is not like this, we correct it.
-            // WORDSNET-11613 Don't do it for shapes behind text.
+            // FIX 11613. Don't do it for shapes behind text.
             if (!shape.BehindText)
                 shape.WrapType = WrapType.Inline;
 
-            // WORDSNET-1310 When an image is included inside an INCLUDEPICTURE field, its blip name type in Escher
+            // FIX 1310 When an image is included inside an INCLUDEPICTURE field, its blip name type in Escher
             // does not have the link flag set, therefore it is treated by the escher reader as non linked.
             // We have to correct it here.
             if (!shape.ImageData.IsLink)

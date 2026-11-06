@@ -82,7 +82,7 @@ namespace Aspose.Words.RW.Docx.Reader
                         break;
                     case "trPrChange":
                         // RK I'm not sure this is correct, but lets keep it for now.
-                        // WORDSNET-9223 When there is changes in row formatting (trPr), we should read trPrChange
+                        // FIX 9223 - When there is changes in row formatting (trPr), we should read trPrChange
                         // when we read tblPrChange instead, nodes after trPrChange can be ignored. This causes problems during opening
                         DocxAnnotationReader.ReadRowPrFormatRevision(reader, tablePr);
                         break;
@@ -115,7 +115,7 @@ namespace Aspose.Words.RW.Docx.Reader
                         hRule = NrxTableEnum.XmlToHeightRule(xmlReader.Value);
                         break;
                     case "val":
-                        // WORDSNET-8026 Word ignores value with leading space.
+                        // FIX 8026. Word ignores value with leading space.
                         // Limit fix to this element for a while.
                         if(!xmlReader.Value.StartsWith(" ", StringComparison.Ordinal))
                         {

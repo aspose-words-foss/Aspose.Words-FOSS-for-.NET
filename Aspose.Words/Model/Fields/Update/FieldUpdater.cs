@@ -590,7 +590,7 @@ namespace Aspose.Words.Fields
                 return true;
             }
 
-            // WORDSNET-5457 Do not update fields that MS Word does not update.
+            // FIX 5457 Do not update fields that MS Word does not update.
             return (IsUpdateInitiatedByLayout && !IsUpdatedWithLayoutInHeaderFooter(context));
         }
 
@@ -664,7 +664,7 @@ namespace Aspose.Words.Fields
             if (IgnoreFieldLocale(field))
                 return null;
 
-            // WORDSNET-4241 Use the culture specified in the first character of the field code.
+            // FIX 4241 - Use the culture specified in the first character of the field code.
             int languageId = field.LocaleId;
             if (languageId == RunPr.ProcessOrUserDefaultLanguageId)
                 return null;
@@ -999,7 +999,7 @@ namespace Aspose.Words.Fields
         {
             Debug.Assert(displayContext != null);
 
-            // WORDSNET-18421 This handles situation when a FWR field contains a FCL field.
+            // WORDSNET-18421: This handles situation when a FWR field contains a FCL field.
             FieldUpdateResults updateResults = UpdateField(field, displayContext, isTopmostField);
 
             return GetFieldDisplayResultCore(field, updateResults);
@@ -1011,7 +1011,7 @@ namespace Aspose.Words.Fields
             if (fakeResult != null)
                 return new FieldDisplayResult(fakeResult, FieldDisplayRangeType.FakeResult);
 
-            // WORDSNET-6779 Ignore field without separator that somehow reached this point.
+            // FIX 6779 Ignore field without separator that somehow reached this point.
             if (!field.HasSeparator)
                 return null;
 

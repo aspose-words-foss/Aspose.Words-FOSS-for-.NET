@@ -154,7 +154,7 @@ namespace Aspose.Words.Markup
         /// </summary>
         internal void RemoveSelfOnly(bool isUpdateDataBoundContent)
         {
-            // WORDSNET-13527 Update data bound content before removing this sdt.
+            // FIX 13527. Update data bound content before removing this sdt.
             if (isUpdateDataBoundContent)
                 XmlMapping.UpdateContent();
 
@@ -297,7 +297,7 @@ namespace Aspose.Words.Markup
 
             string stringValue = XmlMapping.GetValue();
 
-            // WORDSNET-20775 XmlMapping can be not null and not empty, but without related custom xml.
+            // FIX 20775. XmlMapping can be not null and not empty, but without related custom xml.
             // In this case we should skip it - impossible to update the non existing xml.
             if (stringValue == null)
                 return;
@@ -352,7 +352,7 @@ namespace Aspose.Words.Markup
         {
             get
             {
-                // WORDSNET-20475 Do not update data bound SDT in AlternateContent i.e outside of Document.
+                // FIX 20475. Do not update data bound SDT in AlternateContent i.e outside of Document.
                 Node doc = GetAncestor(NodeType.Document);
                 if (doc == null)
                     return false;
@@ -377,7 +377,7 @@ namespace Aspose.Words.Markup
                     if (InlineHelper.FetchAttr(run, FontAttr.Hidden) == AttrBoolEx.True)
                         continue;
 
-                    // WORDSNET-24644 Do not count text marked for deletion.
+                    // FIX 24644. Do not count text marked for deletion.
                     if(run.IsDeleteRevision)
                         continue;
 
@@ -1219,7 +1219,7 @@ namespace Aspose.Words.Markup
         {
             get
             {
-                // WORDSNET-15972 Provide ability to obtain document part gallery filter from "docPartObj" SDT.
+                // FIX 15972 - Provide ability to obtain document part gallery filter from "docPartObj" SDT.
                 ValidateUsage(IsSdtDocPart, ErrorBuildingBlockType);
                 return ((SdtDocPart)ControlProperties).BuildingBlockType;
             }
@@ -1592,7 +1592,7 @@ namespace Aspose.Words.Markup
         {
             Node lastChild = LastNonAnnotationChild;
 
-            // WORDSNET-18147 A rare case when a SDT content's last child is a specific table.
+            // FIX 18147. A rare case when a SDT content's last child is a specific table.
             if ((lastChild != null) && (lastChild.NodeType == NodeType.Table))
             {
                 Table table = (Table)lastChild;
@@ -1692,7 +1692,7 @@ namespace Aspose.Words.Markup
         {
             mContentsRunPr.SetAttr(key, value);
 
-            // WORDSNET-15602 Sets attribute for both RunPr collections - SDT and SDT Content.
+            // FIX 15602. Sets attribute for both RunPr collections - SDT and SDT Content.
             if (SdtType == SdtType.Checkbox)
             {
                 SetCheckboxRunAttr(key, value);

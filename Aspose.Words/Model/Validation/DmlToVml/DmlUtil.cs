@@ -60,13 +60,13 @@ namespace Aspose.Words.Validation.DmlToVml
             if (fallbackShape == null)
                 return false;
 
-            // WORDSNET-6729 We need to preserve run properties that were on the original DrawingML node, assign them onto the fallback VML shape.
+            // FIX 6729 - We need to preserve run properties that were on the original DrawingML node, assign them onto the fallback VML shape.
             fallbackShape.RunPr = dml.RunPr;
 
             // andrnosk: WORDSNET-9723 Mimic MS Word behavior and set drawingML z-order to fallback shape.
             fallbackShape.ZOrder = dml.ZOrder;
 
-            // WORDSNET-12083 Copy hyperlink from DML when it is replaced by Fallback.
+            // FIX 12083. Copy hyperlink from DML when it is replaced by Fallback.
             if (dml.HasHyperlink && !fallbackShape.HasHyperlink)
                 fallbackShape.HRef = dml.HRef;
 

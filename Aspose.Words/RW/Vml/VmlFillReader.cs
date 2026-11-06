@@ -27,7 +27,7 @@ namespace Aspose.Words.RW.Vml
                     case "id":  // r:id DOCX.
                     case "src": // WordML.
                     {
-                        // WORDSNET-22742 Some bindings are unavailable at the time the markup is parsed.
+                        // FIX 22742. Some bindings are unavailable at the time the markup is parsed.
                         // So memorize the fill source for deferred binding.
                         context.XmlReader.FillSourceMap[shape] = value;
                         break;
@@ -40,7 +40,7 @@ namespace Aspose.Words.RW.Vml
                         SetFixedAttribute(shape, ShapeAttr.FillOpacity, value);
                         break;
                     case "color":
-                        // WORDSNET-11137 Seems, MS Word reads this attribute, but does not write this again to fill element upon resaving.
+                        // FIX 11137. Seems, MS Word reads this attribute, but does not write this again to fill element upon resaving.
                         // Instead, it overrides 'fillcolor' attribute with this color.
                         shape.SetShapeAttrInternal(ShapeAttr.FillColor, VmlColor.VmlToColor(value));
                         break;

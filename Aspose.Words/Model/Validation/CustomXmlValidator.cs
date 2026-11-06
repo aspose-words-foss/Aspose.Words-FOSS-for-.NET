@@ -93,7 +93,7 @@ namespace Aspose.Words.Validation
         /// </summary>
         private void ValidateCustomXmlContent(Document doc)
         {
-            // WORDSNET-9970 Check, that specified XML is well formed (XML, which adheres to the XML standard). otherwise
+            // FIX 9970 - Check, that specified XML is well formed (XML, which adheres to the XML standard). otherwise
             // output document can not be opened by the Word.  
             for(int i = doc.CustomXmlParts.Count - 1; i >= 0; --i)
             {

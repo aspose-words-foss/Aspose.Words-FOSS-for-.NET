@@ -38,7 +38,7 @@ namespace Aspose.Words.RW.Nrx.Reader
             {
                 bool hasMoreChildren = xmlReader.ReadChild(tagName);
 
-                // WORDSNET-22087 Do not stop reading children when occurs child with same name as parent.
+                // FIX 22087. Do not stop reading children when occurs child with same name as parent.
                 // Hyperlink may contain nested "hlink"/"hyperlink" elements for WML/DOCX format.
                 if (!hasMoreChildren)
                 {

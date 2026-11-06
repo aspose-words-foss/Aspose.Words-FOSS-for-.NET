@@ -255,7 +255,7 @@ namespace Aspose.Words.Fields
         /// DOC format specification (see http://msdn.microsoft.com/en-us/library/dd907589(v=office.12).aspx) and
         /// RTF format specification (see http://msdn.microsoft.com/en-us/library/office/aa140301(v=office.12).aspx)
         /// the value of -1 can be surely used for this purpose.
-        /// WORDSNET-1767 ensures this (see <see cref="ListCollection.GetNextAvailableListDefId()"/>).
+        /// FIX 1767 ensures this (see <see cref="ListCollection.GetNextAvailableListDefId()"/>).
         /// </remarks>
         [CodePorting.Translator.Cs2Cpp.CppConstexpr]
         internal const int FieldNumListDefId = -1;

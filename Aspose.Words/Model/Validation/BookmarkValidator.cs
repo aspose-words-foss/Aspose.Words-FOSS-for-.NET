@@ -216,7 +216,7 @@ namespace Aspose.Words.Validation
             if (validatorItem.BookmarkStoryType != bookmarkEndStoryType)
                 return false;
 
-            // WORDSNET-19516 Special case for Comment type. Both start and end bookmark nodes must be inside one Comment node.
+            // FIX 19516. Special case for Comment type. Both start and end bookmark nodes must be inside one Comment node.
             if (bookmarkEndStoryType == StoryType.Comments)
             {
                 Comment endComment = (Comment)bookmarkEnd.GetAncestor(NodeType.Comment);

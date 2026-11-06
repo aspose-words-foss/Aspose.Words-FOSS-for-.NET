@@ -42,7 +42,7 @@ namespace Aspose.Words.Drawing
         /// <exception cref="InvalidOperationException">Throws if you attempt to save a linked object.</exception>
         /// <param name="stream">Where to save the object data.</param>
         /// <javaName>void save(java.io.OutputStream stream)</javaName>
-#if PLAIN_JAVA    // WORDSJAVA-25685 - Saving to OutputStream always writes to memory first
+#if PLAIN_JAVA    // WORDSJAVA-25685 Saving to OutputStream always writes to memory first
         //JAVA-added public wrapper for internalized member
         public void save(java.io.OutputStream stream) throws Exception
         {
@@ -359,7 +359,7 @@ namespace Aspose.Words.Drawing
             {
                 if (mOlePackageCache == null)
                 {
-                    // WORDSNET-15758 System.InvalidCastException is thrown while loading DOC file.
+                    // FIX 15758 - System.InvalidCastException is thrown while loading DOC file.
                     // Here EmbeddedObject may be OoxmlObject if OLE object isn't structured.
                     if ((ProgId == OleRegistryInfo.GetOlePackage().ProgId) && (EmbeddedObject is OleObject))
                     {
@@ -429,7 +429,7 @@ namespace Aspose.Words.Drawing
             {
                 SetAttrIfNotDefault(ShapeAttr.OleObject, value);
 
-                // WORDSNET-15616 Need to rebuild OlePackage after changing EmbeddedObject.
+                // FIX 15616 - Need to rebuild OlePackage after changing EmbeddedObject.
                 mOlePackageCache = null;
 
                 // We need to update the boolean OleIcon (DrawAspect) by getting data from the OLE object if possible

@@ -47,7 +47,7 @@ namespace Aspose.Words.RW.Txt.Reader
                 case ControlChar.CellChar:
                 case ControlChar.LineBreakChar:
                     return true;
-                // WORDSNET-23607 Allow 0x80 control char for Shift JIS encoding.
+                // FIX 23607. Allow 0x80 control char for Shift JIS encoding.
                 case (char)0x80:
                     return (codePage == CodePage.WindowsJapaneseShiftJis);
                 default:
@@ -146,7 +146,7 @@ namespace Aspose.Words.RW.Txt.Reader
             const double legalLettersRatio = 0.3;
             if ((totalCharsCount > 0) && ((double)letterAndDigitCount / totalCharsCount >= legalLettersRatio))
             {
-                // WORDSNET-7000 UnsupportedFileFormatException occurs when loading a TEXT file into DOM.
+                // FIX 7000 - UnsupportedFileFormatException occurs when loading a TEXT file into DOM.
                 // The problem occurs because of too strong criteria for text files detecting.
                 // This criterion is weightier now and all criteria are weaker.
                 txtConfidence += lettersRatioWeight;
@@ -187,9 +187,9 @@ namespace Aspose.Words.RW.Txt.Reader
             if (maxSequenceZeroCount > legalSequenceZeroCount)
                 txtConfidence -= 2;
 
-            // WORDSNET-7574 Incorrect encoding is used while loading TXT file.
+            // FIX 7574 - Incorrect encoding is used while loading TXT file.
             // Allow several non-printable characters in a text. (Let's believe that they are erroneous characters).
-            // WORDSNET-13777 Wrong detection of text file that contains non-printable characters.
+            // FIX 13777 - Wrong detection of text file that contains non-printable characters.
             const int nonPrintableCharMaxCount = 2;
             if (nonPrintableCharCount > nonPrintableCharMaxCount)
                 txtConfidence -= 100 * nonPrintableCharCount / totalCharsCount;

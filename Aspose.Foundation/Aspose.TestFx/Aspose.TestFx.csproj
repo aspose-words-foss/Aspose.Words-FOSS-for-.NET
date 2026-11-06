@@ -55,7 +55,6 @@
 	</ItemGroup>
 	<ItemGroup Condition="'$(TargetFramework)' == 'net462'">
 		<Reference Include="System" />
-		<Reference Include="System.Data" />
 		<Reference Include="System.Drawing" />
 		<Reference Include="System.Management" />
 		<Reference Include="System.Windows.Forms" />
@@ -130,7 +129,6 @@
 		<Compile Include="GoldComparers\PackagePartComparisonInfo.cs" />
 		<Compile Include="GoldComparers\PackagePartComparisonInfoCollection.cs" />
 		<Compile Include="GoldComparers\PackageWhatFile.cs" />
-		<Compile Include="Pal\DBNullDataSet.cs" />
 		<Compile Include="SingleThreadTestGroup.cs" />
 		<Compile Include="TestFixtureSetUpAttribute.cs" />
 		<Compile Include="TestFixtureTearDownAttribute.cs" />
@@ -139,7 +137,6 @@
 		<Compile Include="TestFxUtil.cs" />
 		<Compile Include="Pal\TestUtilPal.cs" />
 		<Compile Include="Public\TestZipUtil.cs" />
-		<Compile Include="TestTableUtil.cs" />
 	</ItemGroup>
 	<ItemGroup>
 		<Content Include="0ReadMe.txt" />

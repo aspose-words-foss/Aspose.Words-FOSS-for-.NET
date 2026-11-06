@@ -211,7 +211,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Additional test for WORDSNET-15143
+        /// Additional test for WORDSNET-15143.
         /// </summary>
         [Test]
         public void TestJira15146()
@@ -319,7 +319,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to  WORDSNET-21183
+        /// Relates to  WORDSNET-21183.
         /// Tests changing non-theme font name to the themed one and vice versa by applying theme font 'None'.
         /// </summary>
         [Test]
@@ -338,7 +338,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to  WORDSNET-21183
+        /// Relates to  WORDSNET-21183.
         /// Checks changing non-theme font name to themed one and vice versa by applying some simple font name.
         /// </summary>
         [Test]
@@ -357,7 +357,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to  WORDSNET-21183
+        /// Relates to  WORDSNET-21183.
         /// Tests changing non-theme color to the theme color and vice versa by applying theme font color 'None'.
         /// </summary>
         [Test]
@@ -386,7 +386,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to  WORDSNET-21183
+        /// Relates to  WORDSNET-21183.
         /// Tests changing non-theme color to the theme color and vice versa by applying some simple color.
         /// </summary>
         [Test]
@@ -415,7 +415,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to  WORDSNET-21183
+        /// Relates to  WORDSNET-21183.
         /// Tests various combinations of TintAndShade.
         /// </summary>
         [TestCase (0.4)]
@@ -443,7 +443,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to  WORDSNET-21183
+        /// Relates to  WORDSNET-21183.
         /// Tests that exception is thrown when applying value to TintAndShade out of [-1, 1] range.
         /// </summary>
         [Test, ExpectedException(typeof(ArgumentOutOfRangeException))]
@@ -457,7 +457,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to  WORDSNET-21183
+        /// Relates to  WORDSNET-21183.
         /// Tests that exception is thrown when applying value to TintAndShade for non-theme font color.
         /// </summary>
         [Test, ExpectedException(typeof(InvalidOperationException))]
@@ -495,7 +495,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-24441
+        /// Relates to WORDSNET-24441.
         /// Tests the public API of ThemeColor and TintAndShade properties in Border.
         /// Paragraph border case.
         /// </summary>
@@ -520,7 +520,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-24441
+        /// Relates to WORDSNET-24441.
         /// Tests the public API of ThemeColor and TintAndShade properties in Border.
         /// Text border case.
         /// </summary>
@@ -542,7 +542,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-24441
+        /// Relates to WORDSNET-24441.
         /// Tests the public API of ThemeColor and TintAndShade properties in Border.
         /// Table border case.
         /// </summary>
@@ -569,7 +569,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to  WORDSNET-24441
+        /// Relates to  WORDSNET-24441.
         /// Tests the public API of ThemeColor and TintAndShade properties in Border.
         /// Cell border case.
         /// </summary>
@@ -596,7 +596,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to  WORDSNET-24441
+        /// Relates to  WORDSNET-24441.
         /// Tests that exception is thrown when applying value to TintAndShade out of [-1, 1] range.
         /// </summary>
         [Test, ExpectedException(typeof(ArgumentOutOfRangeException))]
@@ -610,7 +610,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to  WORDSNET-24441
+        /// Relates to  WORDSNET-24441.
         /// Tests that exception is thrown when applying value to TintAndShade for non-theme font color.
         /// </summary>
         [Test, ExpectedException(typeof(InvalidOperationException))]
@@ -660,7 +660,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-24456
+        /// Relates to WORDSNET-24456.
         /// Tests the public API of ForegroundThemeColor, BackgroundThemeColor, ForegroundTintAndShade
         /// and BackgroundTintAndShade properties in Shading.
         /// Text shading case.
@@ -688,7 +688,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-24456
+        /// Relates to WORDSNET-24456.
         /// Tests the public API of ForegroundThemeColor, BackgroundThemeColor, ForegroundTintAndShade
         /// and BackgroundTintAndShade properties in Shading.
         /// Table style shading case.
@@ -725,7 +725,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-24456
+        /// Relates to WORDSNET-24456.
         /// Tests the public API of ForegroundThemeColor, BackgroundThemeColor, ForegroundTintAndShade
         /// and BackgroundTintAndShade properties in Shading.
         /// Table cell shading case.
@@ -754,7 +754,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-24456
+        /// Relates to WORDSNET-24456.
         /// Tests that exception is thrown when applying value to ForegroundTintAndShade or BackgroundTintAndShade out of [-1, 1] range.
         /// </summary>
         [TestCase(true)]
@@ -774,7 +774,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-24456
+        /// Relates to WORDSNET-24456.
         /// Tests that exception is thrown when applying value to ForegroundTintAndShade or BackgroundTintAndShade for non-theme color.
         /// </summary>
         [TestCase(true)]

@@ -27,7 +27,7 @@ namespace Aspose.Words
             if (styleNormal != null)
             {
                 RunPrExpandFlags runPrExpandFlags = RunPrExpandFlags.Revised;
-                // WORDSNET-25741 As we do not collapse attributes in Merger mode,
+                // FIX 25741. As we do not collapse attributes in Merger mode,
                 // we don't need to expand global defaults.
                 if (!mContext.ImportFormatOptions.IsMerger)
                     runPrExpandFlags |= RunPrExpandFlags.GlobalDefaults;
@@ -53,7 +53,7 @@ namespace Aspose.Words
                 // WORDSNET-26869 As we do not collapse attributes in Merger mode, we don't need to expand global defaults.
                 context.SrcStyles.DefaultRunPr.ExpandTo(mExpNormalWithDefaults.RunPr, !mContext.ImportFormatOptions.IsMerger);
 
-                // WORDSNET-23865 Do not expand global defaults to avoid appearing text frame attributes in the direct formatting.
+                // FIX 23865 Do not expand global defaults to avoid appearing text frame attributes in the direct formatting.
                 context.SrcStyles.DefaultParaPr.ExpandTo(mExpNormalWithDefaults.ParaPr, false);
 
                 // The Normal style does not exist in a destination document, so it will be either imported from the source
@@ -205,7 +205,7 @@ namespace Aspose.Words
             RunPrExpandFlags expandFlags =  RunPrExpandFlags.NoChangeCommentSize;
             // Expand with global defaults to get rid of extra global default properties
             // on collapsing with destination Normal style.
-            // WORDSNET-25741 We do not collapse attributes in Merger mode.
+            // FIX 25741. We do not collapse attributes in Merger mode.
             if (!mContext.ImportFormatOptions.IsMerger)
                 expandFlags |= RunPrExpandFlags.GlobalDefaults;
 
@@ -235,14 +235,14 @@ namespace Aspose.Words
 
             mContext.ApplyThemeDifference(diffRunPr);
 
-            // WORDSNET-17186 We should not apply Themes to a destination Normal attributes
+            // FIX 17186. We should not apply Themes to a destination Normal attributes
             // even Themes are different to mimic Word behavior.
             RunPr dstNormalRunPr = GetNormalRunPr(expandFlags);
 
             // Mimic Word behavior and calculate difference with the destination Normal style.
             // It always will be Normal style, because after expanding source attributes,
             // Word removes style.
-            // WORDSNET-25741 If destination document has default value in some direct Normal attribute
+            // FIX 25741. If destination document has default value in some direct Normal attribute
             // and the same value is in corresponding direct attribute of the source Node and this Node
             // is inside a Table with some TableStyle that also has this attribute set, then this
             // attribute will be lost in destination document due to collapsing with Normal style,
@@ -298,7 +298,7 @@ namespace Aspose.Words
         /// </summary>
         private ParaPr GetParaPrDiff(Paragraph srcPara, bool isRevised)
         {
-            // WORDSNET-20066 Global defaults are excluded from the expanding.
+            // FIX 20066. Global defaults are excluded from the expanding.
             // The global default properties remain in the model, but so far there is no problem.
             ParaPrExpandFlags expandFlags = ParaPrExpandFlags.Normal;
 
@@ -328,7 +328,7 @@ namespace Aspose.Words
             // It always will be Normal style, because after expanding source attributes,
             // Word removes paragraph style.
             ParaPr dstNormalParaPr = GetNormalParaPr(expandFlags);
-            // WORDSNET-25741 We do not collapse in Merger, see details in GetRunPrDiff().
+            // FIX 25741. We do not collapse in Merger, see details in GetRunPrDiff().
             if (mContext.ImportFormatOptions.IsMerger)
             {
                 // WORDSNET-26603 We preserve some styles in Merger, so destination
@@ -346,7 +346,7 @@ namespace Aspose.Words
                 foreach (int key in dstNormalParaPr.GetKeys())
                     diffParaPr.SetAttrNoOverride(key, ParaPr.FetchDefaultAttr(key));
 
-                // WORDSNET-25832 Despite we expand Style into direct attributes, Word displays differently
+                // FIX 25832. Despite we expand Style into direct attributes, Word displays differently
                 // paragraphs depending on either the following styles are set explicitly, or not.
                 if (!IsNonRemovableMergerIstd(srcPara.ParaPr.Istd))
                 {
@@ -395,7 +395,7 @@ namespace Aspose.Words
             // Expand with global defaults to get rid of extra global default properties
             // on collapsing with destination Normal style.
             RunPrExpandFlags expandFlags = RunPrExpandFlags.DocumentDefaults | RunPrExpandFlags.NoChangeCommentSize;
-            // WORDSNET-25741 We do not collapse attributes in Merger mode.
+            // FIX 25741. We do not collapse attributes in Merger mode.
             if (!mContext.ImportFormatOptions.IsMerger)
                 expandFlags |= RunPrExpandFlags.GlobalDefaults;
 
@@ -414,14 +414,14 @@ namespace Aspose.Words
             if (mContext.IsThemeFontsDifferent)
                 Theme.Apply(mContext.SrcDoc.GetThemeInternal(), diffRunPr);
 
-            // WORDSNET-17186 We should not apply Themes to a destination Normal attributes
+            // FIX 17186. We should not apply Themes to a destination Normal attributes
             // even Themes are different to mimic Word behavior.
             RunPr dstNormalRunPr = GetNormalRunPr(expandFlags);
 
             // Mimic Word behavior and calculate difference with the destination Normal style.
             // It always will be Normal style, because after expanding source attributes,
             // Word removes style at the paragraph.
-            // WORDSNET-25741 We do not collapse in Merger, see details in GetRunPrDiff().
+            // FIX 25741. We do not collapse in Merger, see details in GetRunPrDiff().
             if (mContext.ImportFormatOptions.IsMerger)
             {
                 // WORDSNET-26603 We preserve some styles in Merger, so destination
@@ -560,9 +560,9 @@ namespace Aspose.Words
                     continue;
 
                 object normalVal = (normalAttrs != null) ? normalAttrs[key] : null;
-                // WORDSNET-19927 Process of removing equal attributes must consider compatibility
+                // FIX 19927. Process of removing equal attributes must consider compatibility
                 // setting "overrideTableStyleFontSizeAndJustification".
-                // WORDSNET-23366 Remove equal to table style attribute only when this attribute is not overriden by
+                // FIX 23366. Remove equal to table style attribute only when this attribute is not overriden by
                 // the Normal style (because paragraph style has obviously precedence over a table style in hierarchy).
                 if ((normalVal == null) ||
                     (isIgnoreNormalSizeAndJustification && IsIgnorableSizeAndJustification(key, normalVal)))

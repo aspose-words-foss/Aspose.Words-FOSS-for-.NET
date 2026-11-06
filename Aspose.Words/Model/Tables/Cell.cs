@@ -244,7 +244,7 @@ namespace Aspose.Words.Tables
         /// </summary>
         public void EnsureMinimum()
         {
-            // WORDSNET-3381 Last node in a cell cannot be a table, it must be a paragraph.
+            // FIX 3381 Last node in a cell cannot be a table, it must be a paragraph.
             WordUtil.EnsureNonEmptyStory(this);
         }
 
@@ -329,7 +329,7 @@ namespace Aspose.Words.Tables
             if (value != null)
                 return value;
 
-            // WORDSNET-1348, ParentRow could be null if the cell is not added to a row.
+            // FIX 1348, ParentRow could be null if the cell is not added to a row.
             if (ParentRow != null)
             {
                 // When requesting a cell border or padding, retrieve them from the table row.
@@ -388,7 +388,7 @@ namespace Aspose.Words.Tables
         /// </remarks>
         internal object GetInheritedCellAttr(int key)
         {
-            // WORDSNET-16039 For cloned rows ParentRow is not null, but ParentTable is null,
+            // FIX 16039. For cloned rows ParentRow is not null, but ParentTable is null,
             // if row not yet added to table. Therefore, need to check both.
             if ((ParentRow == null) || (ParentTable == null))
                 return null;

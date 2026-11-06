@@ -1,6 +1,6 @@
 ﻿// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
 // 24/05/2006 by Dmitry Vorobyev
-#if NETFRAMEWORK
+#if NETFRAMEWORK || JAVA
 using System;
 using System.Drawing;
 using System.Drawing.Imaging;

@@ -1,104 +1,77 @@
 ﻿// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
-// NBidi - a .Net implementation of the BIDI (Bi-Directional Text) algorithm.
-
-using System.Text;
 
 namespace Aspose.Bidi
 {
     /// <summary>
-    /// Run of Bidi text
+    /// A piece of text that the Unicode bidirectional algorithm resolved to one embedding level.
     /// </summary>
     public class BidiRun
     {
         public BidiRun(string text, int level)
-            : this(text, level, 0)
+            : this(text, level, 0, false)
         {
             // Empty constructor.
         }
 
-        public BidiRun(string text, int level, int sourceRunIndex)
+        /// <param name="text">The text of the run.</param>
+        /// <param name="level">The embedding level of the run. Odd levels are right-to-left.</param>
+        /// <param name="sourceRunIndex">The index of the <see cref="BidiSourceRun"/> the text comes from.</param>
+        /// <param name="requiresHebrewLocaleBi">See <see cref="RequiresHebrewLocaleBi"/>.</param>
+        public BidiRun(string text, int level, int sourceRunIndex, bool requiresHebrewLocaleBi)
         {
-            mRunLevel = level;
-            mRunText = text;
+            mText = text;
+            mLevel = level;
             mSourceRunIndex = sourceRunIndex;
+            mRequiresHebrewLocaleBi = requiresHebrewLocaleBi;
         }
 
+        /// <summary>
+        /// The text of the run.
+        /// </summary>
         public string Text
         {
-            get { return mRunText; }
+            get { return mText; }
         }
 
-        public bool Rtl
-        {
-            [CodePorting.Translator.Cs2Cpp.CppConstMethod]
-            get { return (mRunLevel % 2) != 0; }
-        }
-
+        /// <summary>
+        /// The embedding level of the run.
+        /// </summary>
         public int Level
         {
-            get { return mRunLevel; }
+            get { return mLevel; }
         }
 
+        /// <summary>
+        /// Indicates whether the run is right-to-left, that is, whether its embedding level is odd.
+        /// </summary>
+        public bool Rtl
+        {
+            get { return (mLevel % 2) != 0; }
+        }
+
+        /// <summary>
+        /// The index of the <see cref="BidiSourceRun"/> the text of the run comes from.
+        /// </summary>
         public int SourceRunIndex
         {
             get { return mSourceRunIndex; }
         }
 
-        public bool IsNumber
-        {
-            get { return mIsNumber; }
-            set { mIsNumber = value; }
-        }
-
-        public bool HasHebrewNumberSeparators
-        {
-            get { return mHasHebrewNumberSeparators; }
-            set { mHasHebrewNumberSeparators = value; }
-        }
-
+        /// <summary>
+        /// Indicates that the run is a right-to-left number that contains '+', '-' or '/'.
+        /// </summary>
+        /// <remarks>
+        /// MS Word treats these characters as parts of a number only in runs whose bidi language is Hebrew
+        /// (ISO/IEC 29500, Annex I, the 'lang' element), so such a run needs that language to keep the number together.
+        /// </remarks>
         public bool RequiresHebrewLocaleBi
         {
-            [CodePorting.Translator.Cs2Cpp.CppConstMethod]
-            get { return Rtl && mIsNumber && mHasHebrewNumberSeparators; }
+            get { return mRequiresHebrewLocaleBi; }
         }
 
-        public BidiCharacterType BidiCharacterType
-        {
-            get { return mBidiCharacterType; }
-            set { mBidiCharacterType = value; }
-        }
-
-#if DEBUG
-        public override string ToString()
-        {
-            StringBuilder sb = new StringBuilder();
-            string direction = (Rtl)
-                ? "RTL"
-                : "LTR";
-            sb.Append(direction);
-            sb.Append(": |");
-            sb.Append(mRunText);
-            sb.Append("|");
-
-            if (RequiresHebrewLocaleBi)
-            {
-                sb.Append(" - Hebrew");
-            }
-
-            return sb.ToString();
-        }
-#endif
-
-        private readonly string mRunText;
-
-        private readonly int mRunLevel;
-
+        private readonly string mText;
+        private readonly int mLevel;
         private readonly int mSourceRunIndex;
-
-        private bool mIsNumber;
-
-        private bool mHasHebrewNumberSeparators;
-
-        private BidiCharacterType mBidiCharacterType;
+        private readonly bool mRequiresHebrewLocaleBi;
     }
 }

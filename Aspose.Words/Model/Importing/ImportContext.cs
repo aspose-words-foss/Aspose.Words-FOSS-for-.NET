@@ -54,7 +54,7 @@ namespace Aspose.Words
             {
                 mImportFormatOptions = new ImportFormatOptions
                 {
-                    // WORDSNET-24169 Use "UseExistingLists" by default to avoid creating new lists and list definitions.
+                    // FIX 24169. Use "UseExistingLists" by default to avoid creating new lists and list definitions.
                     UseExistingLists = true
                 };
             }
@@ -115,7 +115,7 @@ namespace Aspose.Words
         /// </summary>
         internal bool CanReuseListDefId(int listDefId)
         {
-            // WORDSNET-17534 The new ImportFormatOptions.KeepSourceNumbering option is introduced.
+            // FIX 17534. The new ImportFormatOptions.KeepSourceNumbering option is introduced.
             return (!mImportFormatOptions.KeepSourceNumbering && (mNonReusableListDefId != listDefId));
         }
 

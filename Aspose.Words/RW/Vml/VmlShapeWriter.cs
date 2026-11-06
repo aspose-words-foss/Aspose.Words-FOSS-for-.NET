@@ -364,7 +364,7 @@ namespace Aspose.Words.RW.Vml
             {
                 // RK Shape has name. In this case it is written is VML shape id
                 // and the shape id from the model is written as VML shape spid.
-                // WORDSNET-11823 If shape is OLE control, despite this shape has name
+                // FIX 11823. If shape is OLE control, despite this shape has name
                 // MS Word writes shape id to correctly link shape with OLE control.
                 if (shape.IsOleControl)
                     vmlBuilder.WriteVmlAttribute("id", NrxXmlUtil.GetShapeId(shape));
@@ -385,11 +385,11 @@ namespace Aspose.Words.RW.Vml
                 vmlBuilder.WriteVmlAttribute("type", shapeTypeId);
             }
 
-            // WORDSNET-19028 We need write 'editas' if it present, the same as word.
+            // FIX-19028. We need write 'editas' if it present, the same as word.
             if (StringUtil.HasChars(diagramWriter.EditAs))
                 vmlBuilder.WriteVmlAttribute("editas", diagramWriter.EditAs);
 
-            // WORDSNET-16036 Write coordsize if only one dimension (width or height) is defined.
+            // FIX 16036. Write coordsize if only one dimension (width or height) is defined.
             if ((props[ShapeAttr.CoordSizeWidth] == null) && (props[ShapeAttr.CoordSizeHeight] != null))
                 props[ShapeAttr.CoordSizeWidth] = shape.CoordSizeWidth;
             else if ((props[ShapeAttr.CoordSizeWidth] != null) && (props[ShapeAttr.CoordSizeHeight] == null))

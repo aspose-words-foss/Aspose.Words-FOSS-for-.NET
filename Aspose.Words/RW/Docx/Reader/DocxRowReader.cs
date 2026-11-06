@@ -56,7 +56,7 @@ namespace Aspose.Words.RW.Docx.Reader
             ReadChildren(reader, rowPr);
             reader.FlushPendingParagraphs(row);
 
-            // WORDSNET-19201 Flush formatting collected outside 'tr' element.
+            // FIX 19201. Flush formatting collected outside 'tr' element.
             if (reader.GlobalRowPr.Count > 0)
             {
                 reader.GlobalRowPr.ExpandTo(rowPr);
@@ -96,7 +96,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 {
                     DocxReaderFactory.CellReader.Read(reader);
 
-                    // WORDSNET-24470 Flush pending paragraphs to a first occurred cell.
+                    // FIX 24470. Flush pending paragraphs to a first occurred cell.
                     if ((reader.CurContainer != null) && (reader.CurContainer.NodeType == NodeType.Row))
                         reader.FlushPendingParagraphs(((Row)reader.CurContainer).LastCell);
                     break;

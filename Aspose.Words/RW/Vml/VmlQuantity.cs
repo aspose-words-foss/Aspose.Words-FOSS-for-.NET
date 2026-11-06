@@ -142,7 +142,7 @@ namespace Aspose.Words.RW.Vml
                 case "mm":
                     return ConvertUtilCore.MmToPoint(mNumber);
                 case "cm":
-                    // WORDSNET-11683 The problem occurred because size of shape in the document is specified in cm units.
+                    // FIX 11683 - The problem occurred because size of shape in the document is specified in cm units.
                     return ConvertUtilCore.CmToPoint(mNumber);
                 default:
                     // If the unit is not known then just return numeric part.
@@ -168,7 +168,7 @@ namespace Aspose.Words.RW.Vml
         {
             Debug.Assert(IsDegrees, string.Format("'{0}' is not a valid degrees value.", mSource));
 
-            // WORDSNET-19749 Support the postfix "f".
+            // FIX 19749. Support the postfix "f".
             switch (mUnits)
             {
                 case "fd":

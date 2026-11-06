@@ -106,7 +106,7 @@ namespace Aspose.Words.RW.Nrx.Reader
 
             internal RevisionStackItem PopMoveFromRevision()
             {
-                // WORDSNET-17529 Ignore moveFromRangeEnd, when moveFromRangeStart element is missing.
+                // FIX 17529 - Ignore moveFromRangeEnd, when moveFromRangeStart element is missing.
                 if (mPendingMoveFromRevisions.Count == 0)
                     return null;
 

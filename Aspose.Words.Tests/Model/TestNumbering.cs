@@ -97,7 +97,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// WORDSNET-4628 <see cref="NumberStyle.ArabicFullWidth"/> numbering style was not supported.
+        /// Defect Jira 4628 (fixed) - <see cref="NumberStyle.ArabicFullWidth"/> numbering style was not supported.
         /// </summary>
         [Test]
         public void TestArabicFullWidthNumbering()
@@ -122,7 +122,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// WORDSNET-4628 <see cref="NumberStyle.Aiueo"/> numbering style was not supported.
+        /// FIX 4628 <see cref="NumberStyle.Aiueo"/> numbering style was not supported.
         /// WORDSNET-26576 <see cref="NumberStyle.AiueoHalfWidth"/> numbering style was not supported.
         /// </summary>
         [TestCase("TestAiueoNumbering",  false)]
@@ -144,7 +144,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// WORDSNET-4628 <see cref="NumberStyle.NumberInCircle"/> numbering style was not supported.
+        /// Defect Jira 4628 (fixed) - <see cref="NumberStyle.NumberInCircle"/> numbering style was not supported.
         /// </summary>
         [Test]
         public void TestNumberInCircleNumbering()
@@ -178,7 +178,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// WORDSNET-4628 <see cref="NumberStyle.Iroha"/> numbering style was not supported.
+        /// Defect Jira 4628 (fixed) - <see cref="NumberStyle.Iroha"/> numbering style was not supported.
         /// </summary>
         [Test]
         public void TestIrohaNumbering()
@@ -763,7 +763,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// WORDSNET-5914 IndexOutOfRangeException was thrown on saving Rtf or call of doc.UpdateListLabels.
+        /// Defect Jira 5914 (fixed) - IndexOutOfRangeException was thrown on saving Rtf or call of doc.UpdateListLabels.
         /// </summary>
         [Test]
         public void TestJira5914()
@@ -984,7 +984,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Relates to WORDSNET-10153 Tests that label is changed even if paragraph has no revisions.
+        /// Relates to WORDSNET-10153. Tests that label is changed even if paragraph has no revisions.
         /// </summary>
         [Test]
         public void TestJira10153B()
@@ -1002,7 +1002,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-10153 Tests that ListId is fetched properly.
+        /// Relates to WORDSNET-10153. Tests that ListId is fetched properly.
         /// </summary>
         [Test]
         public void TestJira10153C()
@@ -1018,7 +1018,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-10153 Tests various list revision cases.
+        /// Relates to WORDSNET-10153. Tests various list revision cases.
         /// </summary>
         [Test]
         public void TestJira10153D()
@@ -1037,7 +1037,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-10153 Tests that left indent is fetched properly.
+        /// Relates to WORDSNET-10153. Tests that left indent is fetched properly.
         /// </summary>
         [Test]
         public void TestJira10153E()
@@ -1052,7 +1052,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Relates to WORDSNET-10153 Tests bulleted list revision.
+        /// Relates to WORDSNET-10153. Tests bulleted list revision.
         /// </summary>
         [Test]
         public void TestJira9354()
@@ -1431,7 +1431,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Related with WORDSNET-22207
+        /// Related with WORDSNET-22207.
         /// Checks how starting number changes when next level of text line is less than previous.
         /// </summary>
         [Test]
@@ -1450,7 +1450,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Related with WORDSNET-22207
+        /// Related with WORDSNET-22207.
         /// Checks how starting number changes when next level of text line is more than previous for 2 units.
         /// </summary>
         [Test]
@@ -1468,7 +1468,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Related with WORDSNET-22207
+        /// Related with WORDSNET-22207.
         /// Checks how starting number changes when next level of text line is less than previous and
         /// then more than previous for 2 units.
         /// </summary>
@@ -1487,7 +1487,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Related with WORDSNET-22207
+        /// Related with WORDSNET-22207.
         /// Checks how starting number changes when next level of text line is equal to previous.
         /// </summary>
         [Test]
@@ -1505,7 +1505,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Related with WORDSNET-22207
+        /// Related with WORDSNET-22207.
         /// Checks that starting number for initial list level is changed when next line has less level than initial
         /// for this list.
         /// </summary>

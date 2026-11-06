@@ -278,7 +278,7 @@ namespace Aspose.Words
         {
             MakeZIndexDocxStyle(mZOrderListMain);
 
-            // WORDSNET-21517 Splitting the images in the headers and footers into two independent subgroups.
+            // FIX 21517. Splitting the images in the headers and footers into two independent subgroups.
             // The Z-ordering of the images is generated for each subgroup separately.
             MakeZIndexDocxStyle(mZOrderListHeader);
             MakeZIndexDocxStyle(mZOrderListFooter);
@@ -443,7 +443,7 @@ namespace Aspose.Words
         /// Indicates either there are any paragraphs with font effects in <see cref="Paragraph.ParagraphBreakRunPr"/>
         /// </summary>
         /// <remarks>
-        /// This feature available in LibreOffice only and is supported by AW per WORDSNET-17459
+        /// This feature available in LibreOffice only and is supported by AW per WORDSNET-17459.
         /// </remarks>
         internal bool HasParagraphGraphicsExtension { get; set; }
 

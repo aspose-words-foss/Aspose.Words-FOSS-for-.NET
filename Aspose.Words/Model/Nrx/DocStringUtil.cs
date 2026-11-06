@@ -38,7 +38,7 @@ namespace Aspose.Words.Nrx
 
         static DocStringUtil()
         {
-            // WORDSNET-20508 Incomplete surrogate character. Lets start with very simple replacement fallback. 
+            // FIX 20508. Incomplete surrogate character. Lets start with very simple replacement fallback. 
             gUnicodeEncoding = Encoding.GetEncoding(1200,//"Unicode" 
                 new EncoderReplacementFallBack(), new DecoderReplacementFallBack("\x01"));
         }

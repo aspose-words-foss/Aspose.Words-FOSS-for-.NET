@@ -145,7 +145,7 @@ namespace Aspose.Words.RW.Html.Reader.CommonBorder
 
             BordersInfo firstParaBorders = GetParaBorders(0);
 
-            // WORDSNET-19178 Do not apply the common border to an empty paragraph after multiple tables.
+            // FIX WORDNET-19178 - Do not apply the common border to an empty paragraph after multiple tables.
             // However, we should apply borders single empty paragraphs inside conatiners with borders.
             if (!firstParaBorders.IsVisible && ((firstPara.GetChildNodes(NodeType.Any, false).Count > 0) || !mIsMultipleTablesAdded))
             {

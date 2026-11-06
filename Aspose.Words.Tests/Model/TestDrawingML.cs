@@ -343,7 +343,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// WORDSNET-10837 Test Dml shape fill Color, Opacity and On properties.
+        /// WORDSNET- 10837 Test Dml shape fill Color, Opacity and On properties.
         /// </summary>
         [Test]
         public void TestDmlShapeFillColor()
@@ -1193,7 +1193,7 @@ namespace Aspose.Words.Tests.Model
             Assert.That(destShape.CanInsert(newShape), Is.False);
 
             // 5. Case when destination shape is nested canvas and new shape is graphic frame.
-            // AM. It seems that GroupShape can be child node of LockedCanvas. See WORDSNET-15844
+            // AM. It seems that GroupShape can be child node of LockedCanvas. See WORDSNET-15844.
             destShape.DmlNode = new DmlLockedCanvas(DmlNodeType.LockedCanvas);
             Assert.That(destShape.CanInsert(newShape), Is.True);
 
@@ -1394,7 +1394,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-16362
+        /// Relates to WORDSNET-16362.
         /// Checks how changes of the absolute sizes values are affected to relative sizes.
         /// </summary>
         [Test]
@@ -1442,7 +1442,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Related to WORDSNET-16976
+        /// Related to WORDSNET-16976.
         /// Issue with hidden property, which returns invalid value for nested shapes.
         /// </summary>
         [Test]
@@ -1462,7 +1462,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Relates to WORDSNET-13967
+        /// Relates to WORDSNET-13967.
         /// Checks, that shape constructor raises exception for SingleCornerSnipped shape type.
         /// </summary>
         [Test, ExpectedException(typeof(NotSupportedException), ExpectedMessage = "Cannot create shapes of this type.")]
@@ -1473,7 +1473,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Realted to  WORDSNET-17530
+        /// Realted to  WORDSNET-17530.
         /// Checks case when document contains textbox.
         /// </summary>
         [Test]
@@ -1512,7 +1512,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Related to WORDSNET-17672
+        /// Related to WORDSNET-17672.
         /// Checks sequence of child nodes of the graphic frame placed into the locked canvas.
         /// </summary>
         [Test]
@@ -1538,7 +1538,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Related with WORDSNET-21498
+        /// Related with WORDSNET-21498.
         /// The case when link is reset for a group.
         /// <see cref="DmlNvPrBase.NvDrawingProperties"/> is not changed at a this case.
         /// </summary>
@@ -1562,7 +1562,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Related with WORDSNET-21498
+        /// Related with WORDSNET-21498.
         /// The case when link is reset for a rectangle.
         /// <see cref="DmlNvPrBase.NvDrawingProperties"/> is not changed at a this case.
         /// </summary>
@@ -1585,7 +1585,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Relates to WORDSNET-21597
+        /// Relates to WORDSNET-21597.
         /// Tests whether Decorative is preserved during the roundtrip.
         /// </summary>
         // FOSS: only the OOXML roundtrip survives — Doc/Rtf/Wml load+save were removed.

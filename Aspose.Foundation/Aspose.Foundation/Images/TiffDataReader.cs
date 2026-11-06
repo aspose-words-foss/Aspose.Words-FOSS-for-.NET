@@ -81,7 +81,7 @@ namespace Aspose.Images
                 // Next 4 bytes is number of values.
                 uint numberOfValues = ReadTiffInt32(reader, isBigEndian);
 
-                // WORDSNET-20914 Skip empty tag reading.
+                // WORDSNET-20914. Skip empty tag reading.
                 if (numberOfValues == 0)
                     continue;
 
@@ -230,7 +230,7 @@ namespace Aspose.Images
             // Two LONGs: the first represents the numerator of a fraction; the second, the denominator.
             uint numerator = ReadTiffInt32(reader, isBigEndian);
             uint denominator = ReadTiffInt32(reader, isBigEndian);
-            // WORDSNET-11932 The problem occurred because denominator in the image is zero, so DivideByZeroException exception occurs.
+            // FIX 11932 - The problem occurred because denominator in the image is zero, so DivideByZeroException exception occurs.
             // Fixed by adding a condition to avoid dividing by zero.
             return denominator != 0 ? numerator / denominator : 0;
         }

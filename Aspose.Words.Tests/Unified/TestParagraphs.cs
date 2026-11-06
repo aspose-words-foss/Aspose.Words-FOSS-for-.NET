@@ -888,7 +888,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Relates to WORDSNET-7898 Going to collect here various attribute collections
+        /// Relates to WORDSNET-7898. Going to collect here various attribute collections
         /// to quickly test that ParaPr.IsFloating works correctly.
         /// </summary>
         [Test]
@@ -1022,7 +1022,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Relates to WORDSNET-10090
+        /// Relates to WORDSNET-10090.
         /// Tests how ParaPr.IsFloating works on various combination of frame attributes.
         /// </summary>
         [Test]
@@ -1081,7 +1081,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Relates to WORDSNET-10090
+        /// Relates to WORDSNET-10090.
         /// </summary>
         [Test]
         public void TestJira8883()
@@ -1127,7 +1127,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Relates to WORDSNET-12849 Checks that units conversion is correct for all paragraphs.
+        /// Relates to WORDSNET-12849. Checks that units conversion is correct for all paragraphs.
         /// </summary>
         [Test]
         public void TestJira12849A()
@@ -1202,7 +1202,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14123 Tests that textId and paraId is preserved for rows.
+        /// Relates to WORDSNET-14123. Tests that textId and paraId is preserved for rows.
         /// </summary>
         [Test]
         public void TestJira14123B()
@@ -1298,7 +1298,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-19752
+        /// Relates to WORDSNET-19752.
         /// Tests customer documents.
         /// </summary>
         [Test]

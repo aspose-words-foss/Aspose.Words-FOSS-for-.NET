@@ -50,7 +50,7 @@ namespace Aspose.Ss
         {
             mRoot = root;
         }
-
+        
         /// <summary>
         /// Ctor. Creates a new structured storage with an empty Root storage.
         /// </summary>
@@ -81,7 +81,7 @@ namespace Aspose.Ss
         }
 
         /// <summary>
-        /// Loads structured storage header, FAT and directory from a stream.
+        /// Loads structured storage header, FAT and directory from a stream. 
         /// Note this always reads from the stream start.
         /// </summary>
         private void Load(Stream stream)
@@ -100,7 +100,7 @@ namespace Aspose.Ss
         }
 
         /// <summary>
-        /// WORDSNET-9530 Resiliency against FAT that consists entirely of zeroes.
+        /// FIX 9530 Resiliency against FAT that consists entirely of zeroes.
         /// </summary>
         private void CheckZeroFat()
         {
@@ -149,7 +149,7 @@ namespace Aspose.Ss
         {
             using (MemoryStream memStream = new MemoryStream())
             {
-                // WORDSNET-21179 Use a temporary stream to be able to write to the NonSeekStream.
+                // FIX 21179. Use a temporary stream to be able to write to the NonSeekStream.
                 SaveCore(memStream);
                 memStream.Position = 0;
                 StreamUtil.CopyStream(memStream, stream);
@@ -194,11 +194,11 @@ namespace Aspose.Ss
             mHeader.SectDirStart = WriteStream(mDirEntries.ToMemoryStream(), true);
 
             mFat.Write();
-
+            
             //Finally write the header
             mFileSystemStream.Position = 0;
             mHeader.Write(new BinaryWriter(mFileSystemStream, Encoding.Unicode));
-
+            
             mFileSystemStream.Position = mFileSystemStream.Length;
         }
 
@@ -207,8 +207,8 @@ namespace Aspose.Ss
         /// Creates directory entries and updates fat.
         /// </summary>
         /// <param name="storage">Storage to write.</param>
-        /// <param name="storageEntry">Directory entry that corresponds to this storage.
-        /// Pass null to indicate root storage.</param>
+        /// <param name="storageEntry">Directory entry that corresponds to this storage. 
+        /// Pass null to indicate root storage.</param> 
         private void WriteStorage(MemoryStorage storage, DirEntry storageEntry)
         {
             //Create root storage when given a null directory entry.
@@ -217,7 +217,7 @@ namespace Aspose.Ss
                 storageEntry = new DirEntry("Root Entry", true, storage.Clsid);
                 mDirEntries.Add(storageEntry);
             }
-
+            
             //Set the pointer to the first child if there is at least one child.
             if (storage.Count > 0)
                 storageEntry.Child = (uint)mDirEntries.Count;
@@ -238,7 +238,7 @@ namespace Aspose.Ss
                     mDirEntries.Add(childEntry);
                     WriteStorage(itemMemoryStorage, childEntry);
                 }
-                else if (itemStream != null)
+                else if (itemStream != null) 
                 {
                     //Create a directory entry and write a child stream.
                     childEntry = new DirEntry(itemName, DirEntryType.Stream, itemStream.Length);
@@ -282,7 +282,7 @@ namespace Aspose.Ss
             //Update fat to include all sectors used by the stream.
             sectorCount = MathUtil.DivUp(srcStream.Length, sectorSize);
             //Start from 1 because first entry in the chain is known from the directory entry.
-            for (uint i = 1; i < sectorCount; i++)
+            for (uint i = 1; i < sectorCount; i++)    
                 fat.Add(sectStart + i);
             fat.Add(FatEntryType.EndOfChain);
 
@@ -305,7 +305,7 @@ namespace Aspose.Ss
         /// Reads all directory entries into a flat list.
         /// </summary>
         /// <remarks>
-        /// This is stored as a stream and it would be nice to read it using ReadStream,
+        /// This is stored as a stream and it would be nice to read it using ReadStream, 
         /// but I cannot since the length of this stream is not known.
         /// </remarks>
         private void ReadDirectory()
@@ -324,7 +324,7 @@ namespace Aspose.Ss
             while (sect != FatEntryType.EndOfChain)
             {
                 mFileSystemStream.Position = Sector.SectorToOffset(sect, true);
-
+                
                 for (int i = 0; i < DirEntriesPerSector; i++)
                     mDirEntries.Add(new DirEntry(reader));
 
@@ -352,8 +352,8 @@ namespace Aspose.Ss
         /// <param name="isForceFat">True to force reading from FAT. False to let the
         /// code decide whether to read from FAT or MiniFAT.</param>
         private MemoryStream ReadStream(
-            uint sectStart,
-            int streamLength,
+            uint sectStart, 
+            int streamLength, 
             int lengthToRead,
             bool isForceFat)
         {
@@ -373,7 +373,7 @@ namespace Aspose.Ss
                 if ((rootEntry.SectStart != DirEntry.NoStream) && (mMiniStream == null))
                     mMiniStream = ReadStream(rootEntry.SectStart, (int)rootEntry.Size, (int)rootEntry.Size, true);
 
-                // RK Resiliency. Reading from mini stream is requested, but mini fat or mini stream is
+                // RK Resiliency. Reading from mini stream is requested, but mini fat or mini stream is 
                 // missing, therefore return without reading.
                 if ((mHeader.MiniFatLength == 0) || (mMiniStream == null))
                 {
@@ -395,13 +395,13 @@ namespace Aspose.Ss
             //Walk the fat and read all sectors of the stream.
             uint sect = sectStart;
 
-            // WORDSNET-5326 Missed EndOfChain marker in FAT (FreeSect occurred instead) but it seems OK for Word so we should do the same.
+            // FIX 5326. Missed EndOfChain marker in FAT (FreeSect occurred instead) but it seems OK for Word so we should do the same.
             while ((sect != FatEntryType.EndOfChain) && (sect != FatEntryType.FreeSect))
             {
                 long newSrcPos = Sector.SectorToOffset(sect, isFat);
                 if (srcPos != newSrcPos)
                 {
-                    // WORDSNET-20574 Offset beyond the stream.
+                    // FIX 20574. Offset beyond the stream.
                     if (newSrcPos > srcStream.Length)
                         break;
 
@@ -423,8 +423,8 @@ namespace Aspose.Ss
                 // For example in defect 1049 there are 511 bytes instead of 512 at the end of the file.
                 if (bytesRead != bytesToRead)
                     Debug.WriteLine("The structured file is probably corrupt. Cannot read all data that was expected, but okay to continue.");
-
-                // WORDSNET-1049 penning document in Aspose.Words fails with 'Object reference not set to an instance of an object.' exception.
+                
+                // FIX 1049 - penning document in Aspose.Words fails with 'Object reference not set to an instance of an object.' exception.
                 // Used to add number of bytes read, but should add number of bytes that we intended to read.
                 // The file was shorter by 1 byte than expected.
                 dstPos += bytesToRead;
@@ -464,12 +464,12 @@ namespace Aspose.Ss
         }
 
         /// <summary>
-        /// Recursively reads content of all streams and storages into memory starting from the specified
+        /// Recursively reads content of all streams and storages into memory starting from the specified 
         /// directory entry.
         /// </summary>
         private void ReadData(DirEntry dirEntry, MemoryStorage parent)
         {
-            // WORDSNET-1045 Document hangs up Aspose.Words when opened.
+            // FIX 1045 - Document hangs up Aspose.Words when opened.
             // Lets allow reading structured storage files with circular references in the directory
             // because this is what MS Word allows to do.
             if (dirEntry.IsRead)
@@ -488,7 +488,7 @@ namespace Aspose.Ss
                 case DirEntryType.Storage:
                 {
                     MemoryStorage storage = new MemoryStorage(dirEntry.Clsid);
-                    // WORDSNET-11915 Prevent reading Root Entry more than once while reading corrupted files.
+                    // FIX 11915. Prevent reading Root Entry more than once while reading corrupted files.
                     if ((dirEntry.EntryType == DirEntryType.Root) && (mRoot == null))
                         mRoot = storage;
                     else
@@ -503,7 +503,7 @@ namespace Aspose.Ss
                 }
                 case DirEntryType.Stream:
                 {
-                    // WORDSNET-22534 Resilience for invalid entry.
+                    // FIX 22534. Resilience for invalid entry.
                     if((int)dirEntry.Size >= 0)
                         parent.Add(dirEntry.Name, ReadStream(dirEntry.SectStart, (int)dirEntry.Size, (int)dirEntry.Size, false));
                     break;

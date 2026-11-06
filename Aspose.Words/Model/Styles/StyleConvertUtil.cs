@@ -624,7 +624,7 @@ namespace Aspose.Words.Styles
             gStyleIdentifierMap.AddEntry("line number", (int)StyleIdentifier.LineNumber);
             gStyleIdentifierMap.AddEntry("page number", (int)StyleIdentifier.PageNumber);
             gStyleIdentifierMap.AddEntry("Placeholder Text", (int)StyleIdentifier.PlaceholderText);
-            // WORDSNET-21757 Added style used in MS Word 2019, Office 365.
+            // FIX 21757. Added style used in MS Word 2019, Office 365.
             gStyleIdentifierMap.AddEntry("Smart Link", (int)StyleIdentifier.SmartLink);
             gStyleIdentifierMap.AddEntry("Strong", (int)StyleIdentifier.Strong);
             gStyleIdentifierMap.AddEntry("Subtle Emphasis", (int)StyleIdentifier.SubtleEmphasis);

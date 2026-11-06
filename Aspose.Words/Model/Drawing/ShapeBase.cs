@@ -564,7 +564,7 @@ namespace Aspose.Words.Drawing
             set
             {
                 FillCore.ColorInternal = DrColor.FromNativeColor(value);
-                // WORDSNET-5726 Alpha equal to 255 means color is fully opaque.
+                // FIX 5726. Alpha equal to 255 means color is fully opaque.
                 // Hence, if it less then 255 we should convert it to the Opacity.
                 if (value.A < 255)
                     FillCore.Opacity = value.A / 255d;
@@ -589,7 +589,7 @@ namespace Aspose.Words.Drawing
             get { return FillCore.Opacity; }
             set
             {
-                // WORDSNET-12980 If color was not initialized yet, then let's initialize it
+                // FIX 12980. If color was not initialized yet, then let's initialize it
                 // with the new empty color, otherwise opacity will not be set
                 // (see DmlFill.Opacity for details).
                 // This case is related to DML shapes with "DmlNodeType.Picture" type. Such shapes already have picture
@@ -1586,7 +1586,7 @@ namespace Aspose.Words.Drawing
 
         internal override Node Clone(bool isCloneChildren, INodeCloningListener cloningListener)
         {
-#if CPLUSPLUS // WORDSCPP-628 Update fall-back parent just before cloning. in C++ source document from which shape was read might be "disposed" already and NullReferece exception occurs.
+#if CPLUSPLUS // FIX WORDSCPP-628 - Update fall-back parent just before cloning. in C++ source document from which shape was read might be "disposed" already and NullReferece exception occurs.
             UpdateFallBackParent();
 #endif
             ShapeBase lhs = (ShapeBase)base.Clone(isCloneChildren, cloningListener);
@@ -2401,7 +2401,7 @@ namespace Aspose.Words.Drawing
                 value = (compatVersion && !isWrapTopBottom && isTopLevelCell) ? 0 : value;
             }
 
-            // WORDSNET-9014 If shape is not inline, and value is less then 635 EMU (1 Twip) MS Word uses the zero value.
+            // FIX WORDSNET - 9014 - If shape is not inline, and value is less then 635 EMU (1 Twip) MS Word uses the zero value.
             // Checked for top and bottom values. Use the same logic for the left and right values.
             // This change in the right and left values does not affect the existing tests.
             return (value < ConvertUtilCore.PointsPerTwip) ? 0 : value;
@@ -2807,7 +2807,7 @@ namespace Aspose.Words.Drawing
         {
             get
             {
-                // WORDSNET-19771 We used to think that only Image and Ole shapes can have an image, but it appears
+                // FIX 19771 We used to think that only Image and Ole shapes can have an image, but it appears
                 // more shape types, for example rectangle can have an image. So I changed to include all shape types
                 // and exclude only well known ones that cannot have an image.
                 switch (ShapeType)
@@ -2972,7 +2972,7 @@ namespace Aspose.Words.Drawing
             set
             {
                 SetHeightLockAspectRatioSensitive(value, true);
-                // WORDSNET-16362 MSW automation resets relative height while absolute height value changing.
+                // FIX 16362 - MSW automation resets relative height while absolute height value changing.
                 ResetRelSizeValue(ShapeAttr.HeightPercent);
             }
         }
@@ -4032,7 +4032,7 @@ namespace Aspose.Words.Drawing
         /// Indicates that this shape's media can be rendered.
         /// </summary>
         /// <remarks>
-        /// WORDSNET-8002 It appears that DrawingML object can contain not only images
+        /// FIX 8002. It appears that DrawingML object can contain not only images
         /// but any media file such as QuickTime movie in the problematic file.
         /// Avoid to pass such DrawingML into layout engine.
         /// </remarks>

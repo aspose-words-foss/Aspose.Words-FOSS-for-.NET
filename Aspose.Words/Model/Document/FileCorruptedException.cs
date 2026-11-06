@@ -44,7 +44,7 @@ namespace Aspose.Words
         }
 #if !NET8_0_OR_GREATER
         /// <summary>
-        /// WORDSNET-24522 This constructor is needed for serialization.
+        /// FIX 24522. This constructor is needed for serialization.
         /// </summary>
         [JavaDelete("No exception serialization on Java.")]
         internal FileCorruptedException(SerializationInfo info, StreamingContext context)

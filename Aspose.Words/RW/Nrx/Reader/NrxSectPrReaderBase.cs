@@ -83,7 +83,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                         ReadCols(xmlReader, sectPr, complianceInfo);
                         break;
                     case "formProt":
-                        // WORDSNET-20831 SectAttr.Unlocked is true when the section is not protected with forms,
+                        // FIX 20831 - SectAttr.Unlocked is true when the section is not protected with forms,
                         // but formProt = 0 (false) when the section is not protected (see 2.6.6 in OOXML spec). 
                         // So the correct value of SectAttr.Unlocked should be !formProt.
                         sectPr.SetAttr(SectAttr.Unlocked, !xmlReader.ReadBoolVal());
@@ -136,17 +136,17 @@ namespace Aspose.Words.RW.Nrx.Reader
                     }
                     case "p":
                     {
-                        // WORDSNET-16627 Resilency. Paragraph is inside w:sectPr.
+                        // FIX 16627. Resilency. Paragraph is inside w:sectPr.
                         ResilentParaRead(reader);
                         break;
                     }
                     case "tbl":
                     {
-                        // WORDSNET-16627 Resilency. Table is inside w:sectPr.
+                        // FIX 16627. Resilency. Table is inside w:sectPr.
                         DocxTableReader.Read(reader);
                         break;
                     }
-                    // WORDSNET-19577 Added reading MultiplePagesType.
+                    // FIX 19577. Added reading MultiplePagesType.
                     case "bookFoldPrinting":
                     case "bookFoldRevPrinting":
                     case "mirrorMargins":

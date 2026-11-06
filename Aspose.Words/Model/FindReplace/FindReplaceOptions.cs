@@ -109,7 +109,7 @@ namespace Aspose.Words.Replacing
         /// Default value is <c>false</c>.
         /// </summary>
         /// <dev>
-        /// WORDSNET-19357 Added option.
+        /// FIX 19357. Added option.
         /// </dev>
         public bool UseLegacyOrder
         {

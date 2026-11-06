@@ -66,7 +66,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                         break;
                     case "annotation":
                     case "content":
-                       // WORDSNET-12224 Ignore 'annotation' elements while read EquationXML.
+                       // FIX 12224. Ignore 'annotation' elements while read EquationXML.
                         break;
                     default:
                         if (!ReadFormatSpecificAttribute(XmlReader.LocalName, rPr))

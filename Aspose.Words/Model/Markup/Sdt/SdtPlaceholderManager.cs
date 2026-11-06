@@ -61,8 +61,8 @@ namespace Aspose.Words.Markup
             if (tag.PlaceholderName != "")
                 placeholder = GetPlaceholderByName(tag);
 
-            // WORDSNET-15953 System.InvalidOperationException throws StructuredDocumentTag.PlaceholderName.
-            // If SdtPlaceholderManager doesn't contain placeholder then try to find it in GlossaryDocument
+            //// FIX 15953 - System.InvalidOperationException throws StructuredDocumentTag.PlaceholderName.
+            //// If SdtPlaceholderManager doesn't contain placeholder then try to find it in GlossaryDocument
             if (placeholder == null)
             {
                 foreach (BuildingBlock buildingBlock in Glossary.BuildingBlocks)

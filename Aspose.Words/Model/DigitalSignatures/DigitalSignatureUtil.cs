@@ -62,7 +62,7 @@ namespace Aspose.Words.DigitalSignatures
 
             SignStreams(srcStream, dstStream, certHolder, signOptions);
 
-            // WORDSJAVA-2079 internal MemoryStream should be flushed to public java.io.OutputStream.
+            // WORDSJAVA-2079: internal MemoryStream should be flushed to public java.io.OutputStream.
             dstStream.Flush();
         }
 
@@ -91,7 +91,7 @@ namespace Aspose.Words.DigitalSignatures
                 case LoadFormat.Dotm:
                     throw new NotSupportedException("FOSS");
 
-                // WORDSNET-25914 Added case for OTT format.
+                // FIX 25914. Added case for OTT format.
                 case LoadFormat.Ott:
                 case LoadFormat.Odt:
                     throw new NotSupportedException("FOSS");
@@ -277,8 +277,8 @@ namespace Aspose.Words.DigitalSignatures
                     break;
                 }
 
-                // WORDSNET-25043 Implemented signature removing in ODT.
-                // WORDSNET-25411 Added case for OTT.
+                // FIX 25043. Implemented signature removing in ODT.
+                // FIX 25411. Added case for OTT.
                 case LoadFormat.Odt:
                 case LoadFormat.Ott:
                     throw new NotSupportedException("FOSS");

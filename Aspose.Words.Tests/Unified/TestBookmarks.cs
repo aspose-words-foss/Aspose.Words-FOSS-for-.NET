@@ -332,7 +332,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-760 Setting Bookmark.Text property to string containing CRLF characters causes crash
+        /// Defect 760 (fixed) - Setting Bookmark.Text property to string containing CRLF characters causes crash
         /// </summary>
         [Test]
         [TestCaseSource("DefaultTestScenarios")]
@@ -381,7 +381,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-10653 System.ArgumentException occurs after appending one document to another.
+        /// Defect 10653 - System.ArgumentException occurs after appending one document to another.
         /// The problem occued because there are two bookmarks with the same name in different stories.
         /// Made code recilient.
         /// </summary>
@@ -513,7 +513,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Relates to WORDSNET-11024
+        /// Relates to WORDSNET-11024.
         /// Slightly complex case when main story has bookmark which is duplicated in DrawingML and AlternateContent.
         /// </summary>
         [Test]
@@ -852,7 +852,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-15347
+        /// Relates to WORDSNET-15347.
         /// Checks that missed BookmarkEnd throws an exception.
         /// </summary>
         [Test, ExpectedException(typeof(InvalidOperationException),
@@ -870,7 +870,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Relates to WORDSNET-16667 Checks that BookmarkCollection is updating in real-time.
+        /// Relates to WORDSNET-16667. Checks that BookmarkCollection is updating in real-time.
         /// </summary>
         [Test]
         public void TestJira16667()

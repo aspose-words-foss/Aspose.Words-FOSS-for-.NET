@@ -88,7 +88,7 @@ namespace Aspose.Words.Nrx
             if (color.IsEmpty)
                 return 0xff000000;
 
-            // WORDSNET-13087 fAuto MUST be 0 at least for shading. Otherwise Word shows error message and unable to load complete document.
+            // FIX 13087. fAuto MUST be 0 at least for shading. Otherwise Word shows error message and unable to load complete document.
             return (uint)(color.R | (color.G << 8) | (color.B << 16));
         }
 

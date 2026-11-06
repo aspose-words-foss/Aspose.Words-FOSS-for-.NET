@@ -164,11 +164,11 @@ namespace Aspose.Words.Lists
             bool isSameDocument = (Document == srcList.Document);
             if (isSameDocument || !isImport)
             {
-                // WORDSNET-14595 If we copy lists between different documents,
+                // FIX 14595. If we copy lists between different documents,
                 // then first try to use existing list with the same 'ListDefId'.
                 // These ids are random generated so chances they match
                 // for different styles are near zero.
-                // Additional information can be found in similar WORDSNET-4174
+                // Additional information can be found in similar WORDSNET-4174.
                 if (!isSameDocument)
                 {
                     newList = FindListWithEqualDefIdAndOverrides(srcList);
@@ -468,7 +468,7 @@ namespace Aspose.Words.Lists
 
             // We must override list definition with the same id, so remove existing one from the destination collection.
             int dstIdx = GetIndexOfListDefByListDefId(srcList.ListDefId);
-            // WORDSNET-17878 Skip removing of the list definition when it was imported previously from the source.
+            // FIX 17878 - Skip removing of the list definition when it was imported previously from the source.
             if ((dstIdx != -1) && !context.ImportedListDefIds.ContainsKey(srcList.ListDefId))
                 ListDefs.RemoveAt(dstIdx);
 
@@ -523,7 +523,7 @@ namespace Aspose.Words.Lists
         {
             Debug.Assert(context != null);
 
-            // WORDSNET-1462 System.ArgumentException during list import.
+            // FIX 1462 - System.ArgumentException during list import.
             // Paragraph style references a non-existing list, this was causing import of the last
             // list twice. Fixed to return 0 and therefore imported paragraph style becomes non list.
             List srcList = context.SrcLists.GetListByListId(srcListId);
@@ -543,7 +543,7 @@ namespace Aspose.Words.Lists
 
                 if (srcList.ListDef.IsListStyleDefinition && !context.IsImported(srcList.Style))
                 {
-                    // WORDSNET-11757 We must preserve IsListStyleDefinition on import - use dstStyle.List.ListDef.
+                    // FIX 11757. We must preserve IsListStyleDefinition on import - use dstStyle.List.ListDef.
                     dstList.ListDefId = dstStyle.List.ListDefId;
                     context.ImportedListDefIds[srcList.ListDefId] = dstList.ListDefId;
                     return dstList.ListId;
@@ -553,7 +553,7 @@ namespace Aspose.Words.Lists
             }
 
             // Perform per-level importing tasks.
-            // WORDSNET-26460 There is some problem when going through List.GetListLevels because it goes via "terminal list def",
+            // FIX 26460 There is some problem when going through List.GetListLevels because it goes via "terminal list def",
             // which goes into the list style and so on. I don't understand "terminal list def" fully so I think when importing
             // we need to deal with direct data, hence get the list, list def and list levels directly.
             ListLevelCollection srcLevels = srcList.ListDef.Levels;
@@ -586,12 +586,12 @@ namespace Aspose.Words.Lists
                 return false;
 
             List dstList;
-            // WORDSNET-4174 MS Word reuses lists with equal DefIds and equal Overrides.
+            // FIX 4174. MS Word reuses lists with equal DefIds and equal Overrides.
             if (context.CanReuseListDefId(srcList.ListDefId))
             {
                 dstList = FindListWithEqualDefIdAndOverrides(srcList);
 
-                // WORDSNET-15788 Mimic MSW and re-use only lists which initially were placed in the destination.
+                // FIX 15788 -  Mimic MSW and re-use only lists which initially were placed in the destination.
                 if ((dstList != null) && !context.ImportedListDefIds.ContainsValue(dstList.ListDefId))
                 {
                     context.ImportedListIds.Add(srcList.ListId, dstList.ListId);
@@ -647,7 +647,7 @@ namespace Aspose.Words.Lists
             Style srcLinkedStyle = srcLevel.LinkedStyle;
             if (srcLinkedStyle != null)
             {
-                // WORDSNET-RESILIENCY 3321 - A document seems to have a list linked to a character style.
+                // FIX RESILIENCY 3321 - A document seems to have a list linked to a character style.
                 // MS Word does not complain and show the style, but I think this is wrong.
                 // Added resiliency to avoid importing linked style if it is not a paragraph style.
                 Style dstLinkedStyle = srcLinkedStyle.Type == StyleType.Paragraph
@@ -922,7 +922,7 @@ namespace Aspose.Words.Lists
             }
             else
             {
-                // WORDSNET-1545, 625 - Microsoft Word seems to be using zero indent for a paragraph that
+                // FIX 1545, 625 - Microsoft Word seems to be using zero indent for a paragraph that
                 // is not bulleted, but formatted with a style that has bullets. We hack to mimic the same.
                 if (srcParaPr.IsExplicitlyNotListItem)
                 {

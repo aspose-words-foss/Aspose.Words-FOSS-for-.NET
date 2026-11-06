@@ -1,6 +1,12 @@
 ﻿// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
 // 25/08/2005 by Roman Korchagin
 
+// Parts of this file are derived, by Aspose, from .NET Framework code. Microsoft publishes that source
+// under the MIT License at https://github.com/microsoft/referencesource : mscorlib/system/collections/generic/arraysorthelper.cs
+//
+// Those parts: Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License, see THIRD-PARTY-NOTICES.md in the root of this repository.
+
 using System;
 using System.Diagnostics;
 using System.Text;

@@ -1,6 +1,7 @@
 ﻿// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
 // 16/02/2005 by Roman Korchagin
 
+using Aspose.Collections;
 using Aspose.Words.Tables;
 
 namespace Aspose.Words.RW.Celler
@@ -17,6 +18,7 @@ namespace Aspose.Words.RW.Celler
         {
             mCellPr = cellPr;
             mCellNode = cellNode;
+            mEffectiveBorders = new IntToObjDictionary<Border>();
         }
 
         /// <summary>
@@ -59,6 +61,16 @@ namespace Aspose.Words.RW.Celler
         internal static CellerCell CreatePadCell()
         {
             return new CellerCell(new CellPr(), null);
+        }
+
+        internal Border GetEffectiveBorder(int key)
+        {
+            return mEffectiveBorders[key];
+        }
+
+        internal void SetEffectiveBorder(int key, Border value)
+        {
+            mEffectiveBorders[key] = value;
         }
 
         internal CellPr CellPr
@@ -105,5 +117,16 @@ namespace Aspose.Words.RW.Celler
         private int mRowSpan = 1;
         private int mUnmergedRowSpan = 1;
         private readonly Cell mCellNode;
+
+        /// <summary>
+        /// Stores effective borders of the cell. 
+        /// </summary>
+        /// <remarks>
+        /// An effective border is either specified directly on the cell itself or is taken from the table style.
+        /// An effective border instance is always a direct instance, which means that its "is inherited" flag is not set.
+        /// 
+        /// This dictionary maps border <see cref="CellAttr"/> keys to <see cref="Border"/> instances.
+        /// </remarks>
+        private readonly IntToObjDictionary<Border> mEffectiveBorders;
     }
 }

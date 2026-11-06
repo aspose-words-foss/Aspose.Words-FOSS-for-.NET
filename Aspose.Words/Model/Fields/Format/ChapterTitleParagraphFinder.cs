@@ -161,7 +161,7 @@ namespace Aspose.Words.Fields
             if (paragraph.ListLabel.ListLevelFinal.ParaStyleIstd != istd)
                 return false;
 
-            // WORDSNET-11170
+            // FIX (WORDSNET-11170):
             // 7. List item should has numberstate. For example, in some cases numberstate can be null because paragraph contains only page break
             if (paragraph.ListLabel.NumberStateFinal == null)
                 return false;

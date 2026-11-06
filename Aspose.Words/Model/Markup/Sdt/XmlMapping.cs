@@ -260,7 +260,7 @@ namespace Aspose.Words.Markup
             if (!sdt.XmlMapping.IsValid)
                 return false;
 
-            // WORDSNET-16888 Break cyclic reference for nested SDT.
+            // FIX 16888 - Break cyclic reference for nested SDT.
             if (sdt.ParentNode.NodeType == NodeType.StructuredDocumentTag)
             {
                 StructuredDocumentTag parentSdt = (StructuredDocumentTag)sdt.ParentNode;
@@ -291,7 +291,7 @@ namespace Aspose.Words.Markup
                     {
                         case SdtType.PlainText:
                         {
-                            // WORDSNET-20331 Seems that Word does not update PlainText content
+                            // FIX 20331. Seems that Word does not update PlainText content
                             // if bound XmlNode has child XmlNode.
                             if (HasChildElementNode(xmlNodes[0]))
                                 return false;
@@ -338,7 +338,7 @@ namespace Aspose.Words.Markup
                             if (sdt.VisibleText != sdtDateDisplayValue)
                                 SdtContentHelper.SetDisplayText(sdt, sdtDateDisplayValue);
 
-                            // WORDSNET-24530 Method should return false only in a case of issues while updating.
+                            // FIX 24530. Method should return false only in a case of issues while updating.
                             return true;
                         }
                         case SdtType.Picture:
@@ -353,7 +353,7 @@ namespace Aspose.Words.Markup
                 }
                 else
                 {
-                    // WORDSNET-21979 Update SDT with the default content when mapped value is empty.
+                    // FIX 21979 Update SDT with the default content when mapped value is empty.
                     if (!sdt.IsShowingPlaceholderText)
                         SdtContentHelper.InsertDefaultContent(sdt, true);
 
@@ -381,13 +381,13 @@ namespace Aspose.Words.Markup
         /// </summary>
         private static bool AreSameVisibleContent(StructuredDocumentTag sdt, string newContent)
         {
-            // WORDSNET-21506 We shall not update sdtContent in case the displayed text for XMLMapping
+            // FIX 21506. We shall not update sdtContent in case the displayed text for XMLMapping
             // is identical to that for sdtContent.
             //
-            // WORDSNET-23777 Do not update not empty plain SDT neither with mapped content nor with placeholder
+            // FIX 23777. Do not update not empty plain SDT neither with mapped content nor with placeholder
             // when visible content equal to mapped content even if mapped content is empty.
             //
-            // WORDSNET-24529 Check for RichText as well.
+            // FIX 24529 Check for RichText as well.
             // WORDSNET-28344 Do not update SDT content if mapped content is the same as current SDT content for Dropdown control.
             if ((sdt.SdtType != SdtType.PlainText) && (sdt.SdtType != SdtType.RichText) && sdt.SdtType != SdtType.DropDownList)
                 return false;
@@ -425,12 +425,12 @@ namespace Aspose.Words.Markup
 
             if (StringUtil.ContainsOnlyWhitespaces(newContent))
             {
-                // WORDSNET-20690 If innerText is empty or whitespace only we will treat it as text.
+                // FIX 20690. If innerText is empty or whitespace only we will treat it as text.
                 lf = LoadFormat.Text;
             }
             else if (!newContent.Contains("<pkg:package"))
             {
-                // WORDSNET-20828 Seems that there can be FlatOpc document only, do fast check (code taken from our FileFormatDetector).
+                // FIX 20828. Seems that there can be FlatOpc document only, do fast check (code taken from our FileFormatDetector).
                 lf = LoadFormat.Text;
             }
             else
@@ -448,13 +448,13 @@ namespace Aspose.Words.Markup
             // See TestJira7286 for case with "Unknown" load format and plain text SDT.
             if ((lf == LoadFormat.Text) || ((lf == LoadFormat.Unknown) && (sdt.SdtType == SdtType.PlainText)))
             {
-                // WORDSNET-15134 Mimic MSW and remove CrLf for plain text SDT.
+                // FIX 15134 Mimic MSW and remove CrLf for plain text SDT.
                 // WORDSNET-26419 Word ignores \r as well.
                 newContent = (sdt.SdtType == SdtType.RichText) || sdt.Multiline
                     ? newContent
                     : newContent.Replace(ControlChar.CrLf, "").Replace(ControlChar.ParagraphBreak, "");
 
-                // WORDSNET-9830 MSW ignores these symbols.
+                // FIX 9830. MSW ignores these symbols.
                 newContent = newContent.Replace("_x000d_", "").Replace("_x000D_", "");
 
                 SdtContentHelper.SetDisplayText(sdt, newContent);
@@ -468,7 +468,7 @@ namespace Aspose.Words.Markup
                     return true;
                 }
 
-                // WORDSNET-17759 Recognize the content of FlatOpc document, which mapped to the "PlainText" SDT.
+                // FIX 17759 Recognize the content of FlatOpc document, which mapped to the "PlainText" SDT.
                 mappedDoc = new Document(stream, null, false);
 
                 // AM. Seems that MS Word applies paragraph style of first paragraph to placeholder.
@@ -534,7 +534,7 @@ namespace Aspose.Words.Markup
                 return SdtContentHelper.InsertContent(sdt, doc, true) != null;
             }
 
-            // WORDSNET-23284 Moved removing last paragraph to here from the place before the call to this method
+            // FIX 23284. Moved removing last paragraph to here from the place before the call to this method
             // to allow SdtContentHelper.InsertDocument() to check properties of last paragraph properly.
             Paragraph lastPara = doc.LastSection.Body.LastParagraph;
             if (SdtContentHelper.CanRemove(lastPara))
@@ -559,7 +559,7 @@ namespace Aspose.Words.Markup
             Node first = body.FirstNonAnnotationChild;
             Node last = body.LastNonAnnotationChild;
 
-            // WORDSNET-23284 Actual removing of last empty paragraph is not performed at this point yet,
+            // FIX 23284. Actual removing of last empty paragraph is not performed at this point yet,
             // so we need this additional check here.
             if (SdtContentHelper.CanRemove(last as Paragraph))
                 last = last.PreviousNonAnnotationSibling;
@@ -585,8 +585,8 @@ namespace Aspose.Words.Markup
         /// <returns>True if update was successful, false otherwise.</returns>
         private static bool UpdatePicture(StructuredDocumentTag sdt, string imageBytes)
         {
-            // WORDSNET-10935 Ensure the string is Base64 encoded and decoded image bytes represents a valid image.
-            // WORDSNET-18887 If Base64 is corrupted, return an empty byte array.
+            // FIX 10935. Ensure the string is Base64 encoded and decoded image bytes represents a valid image.
+            // FIX 18887. If Base64 is corrupted, return an empty byte array.
             byte[] imageData = StringUtil.ConvertFromBase64Safe(imageBytes);
 
             if (ImageUtil.GetImageType(imageData) == FileFormat.Unknown)
@@ -600,7 +600,7 @@ namespace Aspose.Words.Markup
                 return false;
 
             contentShape.ImageData.SetImage(stream);
-            // WORDSNET-16472 Update size of the SDT with given image according to original size ratio and actual aspect ratio.
+            // FIX 16472 - Update size of the SDT with given image according to original size ratio and actual aspect ratio.
             UpdatePictureSize(contentShape);
 
             return true;
@@ -646,7 +646,7 @@ namespace Aspose.Words.Markup
         {
             bool newChecked = (value == "1") || (value == "true");
 
-            // WORDSNET-24036 Word updates checkbox content only when value is changed.
+            // FIX 24036 Word updates checkbox content only when value is changed.
             if (sdt.Checked != newChecked)
                 sdt.Checked = newChecked;
 
@@ -666,7 +666,7 @@ namespace Aspose.Words.Markup
             {
                 byte[] corePropsXml = CreateCorePropertiesXml(doc.BuiltInDocumentProperties);
 
-                // WORDSNET-25289 Use default prefix mapping for core properties.
+                // FIX 25289. Use default prefix mapping for core properties.
                 string prefixMapping = StringUtil.HasChars(PrefixMappings)
                     ? PrefixMappings
                     : DefaultCorePropsPrefixMapping;
@@ -688,7 +688,7 @@ namespace Aspose.Words.Markup
 
                     // WARN. Unable to find custom XML part with given ID.
 
-                    // WORDSNET-21591 Seems that Word does not update content of inner SDT in case of missing custom XML part.
+                    // FIX 21591. Seems that Word does not update content of inner SDT in case of missing custom XML part.
                     bool updateMissing = (ctx == null) || !ctx.InnerTags.Contains(mSdt);
 
                     if (updateMissing)
@@ -989,7 +989,7 @@ namespace Aspose.Words.Markup
             if (!StringUtil.HasChars(StoreItemChecksum))
                 return true;
 
-            // WORDSNET-22189 Do not update SDT content when XML part checksum equal to saved in the SDT.
+            // FIX 22189. Do not update SDT content when XML part checksum equal to saved in the SDT.
             string actualChecksum = context.GetStoreItemChecksum(this);
 
             return actualChecksum != StoreItemChecksum;

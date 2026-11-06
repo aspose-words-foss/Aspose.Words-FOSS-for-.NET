@@ -196,13 +196,13 @@ namespace Aspose.Words.Fields
             Section section = builder.CurrentSection;
             int columnsCount = section.SectPr.ColumnsCount;
 
-            // WORDSNET-8152 Use ContentWidth instead of PageWidth - (LeftMargin + RightMargin)
+            // FIX 8152: Use ContentWidth instead of PageWidth - (LeftMargin + RightMargin)
             // because it takes into account a Gutter.
             double contentWidth = section.PageSetup.ContentWidth;
             double tabStopPosition = contentWidth;
             if (columnsCount > 1)
             {
-                // WORDSNET-8457 If the parent section has multiple columns, we need to consider spaces between them and
+                // FIX 8457. If the parent section has multiple columns, we need to consider spaces between them and
                 // distribute available content width between the columns equally.
                 double columnsSpacing = ConvertUtilCore.TwipToPoint(section.SectPr.ColumnsSpacing);
                 tabStopPosition = (contentWidth - columnsSpacing*(columnsCount - 1))/columnsCount;

@@ -52,14 +52,14 @@ namespace Aspose.Words.Fields.Expressions
         public bool MoveNext()
         {
             bool isMoveSuccessfull;
-            // WORDSNET-25839 Ignore merged cells.
+            // FIX 25839 Ignore merged cells.
             do
             {
                 isMoveSuccessfull = MoveToNextCell();
 
                 Current = isMoveSuccessfull ? CurrentPosition.Cell : null;
 
-                // WORDSNET-25839 Ignore merged cells. Move on if the cell is merged.
+                // FIX 25839 Ignore merged cells. Move on if the cell is merged.
             } while (isMoveSuccessfull && IsCellMerged(Current));
 
             return isMoveSuccessfull;

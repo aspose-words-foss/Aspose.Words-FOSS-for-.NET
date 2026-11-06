@@ -56,7 +56,7 @@ namespace Aspose.Words.RW.Markdown
                 shape.SetShapeAttrInternal(ShapeAttr.ImageTitle, LinkDestinationBlock.Title);
             shape.Name = DefinitionLabel;
 
-            // WORDSNET-21685 Update shape size from the actual image bytes.
+            // FIX 21685. Update shape size from the actual image bytes.
             HtmlResourceLoader resourceLoader = new HtmlResourceLoader(doc.ResourceLoadingCallback, doc.WarningCallback);
             resourceLoader.UpdateShape(shape);
 

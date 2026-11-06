@@ -172,7 +172,7 @@ namespace Aspose.Words.RW.Docx.Reader
                     {
                         abstractNumId = xmlReader.ValueAsTruncatedInt;
 
-                        // WORDSNET-13607 Very strange MS Word behavior.
+                        // FIX 13607. Very strange MS Word behavior.
                         // It ignores list definitions with identical 'abstractNumId',
                         // but only when definition with 'abstractNumId = 0' exists.
                         if (ContainsAbstractNumId(reader, abstractNumId))
@@ -205,7 +205,7 @@ namespace Aspose.Words.RW.Docx.Reader
 
                         if (lsid != Int32.MinValue)
                         {
-                            // WORDSNET-25569 Handle w:nsid element located at the end of numbering definition.
+                            // FIX 25569 Handle w:nsid element located at the end of numbering definition.
                             if (listDef != null)
                                 listDef.SetListDefId(lsid);
                         }
@@ -234,7 +234,7 @@ namespace Aspose.Words.RW.Docx.Reader
                         }
 
                         int ilvl = xmlReader.ReadIntAttribute("ilvl", 0);
-                        // WORDSNET-12762 Mimic MS Word behavior: if type of numbering definition is 'singleLevel'
+                        // WORDSNET-12762. Mimic MS Word behavior: if type of numbering definition is 'singleLevel'
                         // and numbering XML contains several levels, all levels except a level of index 0 are ignored.
                         if ((listType == ListType.SingleLevel) && (ilvl > 0))
                             break;
@@ -280,10 +280,10 @@ namespace Aspose.Words.RW.Docx.Reader
                     listDef.Name = name;
                 }
 
-                // WORDSNET-20828 nsid can be omitted in abstractNum definition.
+                // FIX 20828: nsid can be omitted in abstractNum definition.
                 // In this case we set default lsid, this caused incorrect numbering in the resulting document.
                 // To fix the problem added flag that indicates whether nsid is specified, if not we use abstractNumId as lsid.
-                // WORDSNET-4174 MS Word generates random nsids. We should do the same to avoid merging lists with missed nsids.
+                // FIX 4174. MS Word generates random nsids. We should do the same to avoid merging lists with missed nsids.
                 // See details in ListCollection.ImportList() comments.
                 if (!lstidSpecified)
                 {
@@ -558,8 +558,8 @@ namespace Aspose.Words.RW.Docx.Reader
                                 }
                             }
 
-                            // WORDSNET-21002 Try to set missing level start from the 'lvlOverride' tag.
-                            // WORDSNET-21125 Do not set value, that is not fit ListLevel.IsStartAtValid.
+                            // FIX 21002. Try to set missing level start from the 'lvlOverride' tag.
+                            // FIX-21125. Do not set value, that is not fit ListLevel.IsStartAtValid.
                             if (!mIsLevelStartRead && levelOverride.IsStartAt && ListLevel.IsStartAtValid(levelOverride.StartAtRaw))
                                 levelOverride.ListLevel.StartAt = levelOverride.StartAtRaw;
 
@@ -591,7 +591,7 @@ namespace Aspose.Words.RW.Docx.Reader
         /// Validates list level overrides.
         /// </summary>
         /// <remarks>
-        /// WORDSNET-14514 If list contains at least one <see cref="ListLevelOverride.IsStartAt"/>
+        /// FIX 14514. If list contains at least one <see cref="ListLevelOverride.IsStartAt"/>
         /// set to 'true', then MS Word sets 0 for 'StartOverride' for all level overrides
         /// that were not explicitly read in DOCX.
         /// </remarks>

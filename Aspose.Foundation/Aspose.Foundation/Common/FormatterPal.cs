@@ -154,7 +154,7 @@ namespace Aspose.Common
         /// <summary>
         /// Parses an XML string into an integer value.
         ///
-        /// WORDSNET-6000 A document has a value "320.0" in an integer property. This is not valid according to
+        /// FIX 6000 A document has a value "320.0" in an integer property. This is not valid according to
         /// the schema but MS Word reads it okay. We used to parse integer strictly and it threw.
         /// Fixed by parsing doubles and casting to int. This is not best, but okay for now.
         /// As a result of the fix returns 0 if cannot parse the string. This is not the best solution of course, but okay for now.
@@ -1056,9 +1056,9 @@ namespace Aspose.Common
 
         private static string EnsureDigitPlaceholderBeforeGroupSeparator(double value, string format)
         {
-            // WORDSNET-6921 format string begin with comma - it is accepted by MS Word but invalid in .Net.
-            // WORDSNET-7517 ".0,00" format string in Dutch culture - MS Word interprets '.' as thousands separator.
-            // WORDSNET-7593 a format string can have multiple sections each of which can be started with any character
+            // FIX 6921 format string begin with comma - it is accepted by MS Word but invalid in .Net.
+            // FIX 7517 ".0,00" format string in Dutch culture - MS Word interprets '.' as thousands separator.
+            // FIX 7593 a format string can have multiple sections each of which can be started with any character
             // and can have no digit placeholder before a number group separator at the same time.
             //
             // 1. Start iterate through the source format characters.
@@ -1121,7 +1121,7 @@ namespace Aspose.Common
         }
 
         /// <summary>
-        /// WORDSNET-711 Replaces the current number format items with invariant culture items because we use the .NET formatting facility.
+        /// FIX 711 Replaces the current number format items with invariant culture items because we use the .NET formatting facility.
         /// </summary>
         private static IString LocalizedFormatToInvariantFormat(IString format, IStringBehaviour stringBehaviour)
         {
@@ -1170,7 +1170,7 @@ namespace Aspose.Common
                 }
             }
 
-            // WORDSJAVA-488 German group separator ' in Pattern is interpreted as quote start
+            // WORDSJAVA-488: German group separator ' in Pattern is interpreted as quote start
             // under current Culture like English (and most other).
             // Let's try ' as group separator only if the pattern contains unmatched quotes.
             int numOfQuotes = 0;
@@ -1400,7 +1400,7 @@ namespace Aspose.Common
         }
 
         /// <summary>
-        /// WORDSNET-3679 For "fr-CH" culture might be set either of the two currency symbols - "SFr." or "fr.".
+        /// FIX 3679: For "fr-CH" culture might be set either of the two currency symbols - "SFr." or "fr.".
         /// WORDSNET-17864 For "fr-CH" culture the currency symbol is "CHF" in .NET 4.0 and above.
         /// </summary>
         public static string NormalizeCurrencySymbols(string money)
@@ -1476,7 +1476,7 @@ namespace Aspose.Common
             "yyyy-MM-ddTHH:mm:ss.FFFFFFF",
             "yyyy-MM-ddTHH:mm:ss",
             "yyyy-MM-ddTHH:mm:ss%K",
-            // WORDSNET-24344 Added another one format.
+            // FIX 24344. Added another one format.
             "yyyy-MM-dd"
         };
 

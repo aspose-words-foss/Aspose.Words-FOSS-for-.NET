@@ -115,7 +115,7 @@ namespace Aspose.Words
             {
                 BeforeChange();
                 mLineStyle = value;
-                // WORDSNET-1133 Setting Border.LineStyle to LineStyle.None without explicitly setting
+                // FIX 1133 - Setting Border.LineStyle to LineStyle.None without explicitly setting
                 // Border.LineWidth to 0 creates documents that crash MS Word 2000 and MS Word 2002.
                 if (value == LineStyle.None)
                     LineWidth = 0;
@@ -163,7 +163,7 @@ namespace Aspose.Words
         /// </dev>
         internal void ValidateNoneBorder()
         {
-            // WORDSNET-1133 Creating a border with non zero width but line style none crashes MS Word 2000.
+            // FIX 1133 - Creating a border with non zero width but line style none crashes MS Word 2000.
             if ((LineWidth > 0) && (LineStyle == LineStyle.None))
                 LineStyleInternal = LineStyle.Single;
         }
@@ -265,7 +265,7 @@ namespace Aspose.Words
             {
                 ColorInternal = DrColor.FromNativeColor(value);
 
-                // WORDSNET-15143 Reset theme color when RGB color is set.
+                // FIX 15143. Reset theme color when RGB color is set.
                 mThemeColor = null;
                 mThemeShade = null;
                 mThemeTint = null;
@@ -327,7 +327,7 @@ namespace Aspose.Words
             set
             {
                 mThemeColor = ThemeColorConverter.ToString(value);
-                // WORDSNET-24325 Reset RGB color when theme color is set.
+                // FIX 24325. Reset RGB color when theme color is set.
                 mColor = DrColor.Empty;
             }
         }

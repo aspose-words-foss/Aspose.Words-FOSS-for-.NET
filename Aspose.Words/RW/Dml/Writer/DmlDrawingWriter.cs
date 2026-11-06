@@ -376,7 +376,7 @@ namespace Aspose.Words.RW.Dml.Writer
 
             builder.StartElement("wp:docPr");
             builder.WriteAttribute("id", shapePr.ShapeId, ShapePr.ShapeIdDefault);
-            // WORDSNET-21316 We must always write the name attribute. This is the method that always writes a string attribute.
+            // FIX 21316 We must always write the name attribute. This is the method that always writes a string attribute.
             builder.WriteAttributeString("name", (shapePr.ShapeName != null) ? (string)shapePr.ShapeName : ShapePr.ShapeNameDefault);
             builder.WriteAttribute("descr", shapePr.ShapeDescription);
             builder.WriteAttribute("title", shapePr.ShapeTitle);

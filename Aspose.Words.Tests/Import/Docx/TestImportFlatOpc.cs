@@ -28,7 +28,7 @@ namespace Aspose.Words.Tests.Import.Docx
 
 
         /// <summary>
-        /// WORDSNET-19626 Bookmark which is a direct child of Body is missed upon loading.
+        /// Defect 19626 - Bookmark which is a direct child of Body is missed upon loading.
         /// The problem occurred because we lost inline content at the end of the document 
         /// if inline content is direct child of body. In this particular case it is bookmark at the end of the document.
         /// Fixed by adding this content to the last paragraph of Body once we finished reading Body.

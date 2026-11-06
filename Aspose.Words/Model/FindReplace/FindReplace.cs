@@ -155,13 +155,13 @@ namespace Aspose.Words.Replacing
 
             int replaceCount = 0;
 
-            // WORDSNET-24783 There can be situation when Indexer text is empty, but PendingList is not. So, the check when
+            // FIX 24783. There can be situation when Indexer text is empty, but PendingList is not. So, the check when
             // nothing to replace is separated for text and pending list to avoid possible exceptions.
             if (mIndexer.Text.Length != 0)
             {
-                // WORDSNET-20212 Split text to lines manually when regex option Multiline is enabled to allow
+                // FIX 20212. Split text to lines manually when regex option Multiline is enabled to allow
                 // anchors (^ and $) work correctly.
-                // WORDSNET-21588 Split text only when there are any of the anchors (^ or $) specified in pattern.
+                // FIX 21588. Split text only when there are any of the anchors (^ or $) specified in pattern.
                 if (IsMultiline && (mPattern.ToString().IndexOfAny(gAnchors) != -1))
                 {
                     int start = 0;
@@ -213,10 +213,10 @@ namespace Aspose.Words.Replacing
                 ReplaceAction action = ReplaceAction.Replace;
                 string replaceWith = mReplaceWith;
 
-                // WORDSNET-21588 We have to use match offset relative to the whole text instead of the current line.
+                // FIX 21588. We have to use match offset relative to the whole text instead of the current line.
                 int curMatchIndex = matches[i].Index + lineStart;
 
-                // WORDSNET-23258 Check option before call to ReplacingCallback to avoid calling it for matches
+                // FIX 23258. Check option before call to ReplacingCallback to avoid calling it for matches
                 // that are not permit 'WholeWordsOnly' option restriction.
                 if (IsFindWholeWordsOnly && !IsWordBoundary(matches[i], lineStart))
                     action = ReplaceAction.Skip;
@@ -240,7 +240,7 @@ namespace Aspose.Words.Replacing
 
                 if (action != ReplaceAction.Skip)
                 {
-                    // WORDSNET-19913 The new option is introduced to recognize substitutions within replacing string.
+                    // FIX 19913. The new option is introduced to recognize substitutions within replacing string.
                     if (IsUseSubstitutions)
                         replaceWith = matches[i].Result(replaceWith);
 
@@ -265,7 +265,7 @@ namespace Aspose.Words.Replacing
             if ((pos > 0) && (!IsWordBoundary(mIndexer.Text[pos - 1])))
                 return false;
 
-            // WORDSNET-21639 Check the position is less than length of text.
+            // FIX 21639. Check the position is less than length of text.
             pos += match.Length;
             if ((pos < mIndexer.Text.Length) && !IsWordBoundary(mIndexer.Text[pos]))
                 return false;
@@ -286,7 +286,7 @@ namespace Aspose.Words.Replacing
                    (c == FindReplaceIndexer.ParagraphBreakChar) ||
                    (c == FindReplaceIndexer.SectionBreakChar) ||
                    (c == FindReplaceIndexer.CellBreakChar) ||
-                   // WORDSNET-25588 Consider column break as word boundary.
+                   // FIX 25588. Consider column break as word boundary.
                    (c == ControlChar.ColumnBreakChar) ||
                    (WordBoundarySymbols.Contains(c.ToString()));
         }
@@ -578,7 +578,7 @@ namespace Aspose.Words.Replacing
                 return false;
             }
 
-            // WORDSNET-16031 Set "BiDi" attribute forcibly, when text of the run contains only RTL chars or
+            // FIX 16031 - Set "BiDi" attribute forcibly, when text of the run contains only RTL chars or
             // RTL chars with spaces.
             return hasRTLChar;
         }
@@ -681,7 +681,7 @@ namespace Aspose.Words.Replacing
 
             Section curSect = (Section)node.GetAncestor(NodeType.Section);
 
-            // WORDSNET-22353 Make Word-like section break insertion.
+            // FIX 22353 Make Word-like section break insertion.
             newSect.SectPr = curSect.SectPr.Clone();
             while (curSect.HeadersFooters.Count > 0)
                 newSect.AppendChild(curSect.HeadersFooters[0]);
@@ -808,7 +808,7 @@ namespace Aspose.Words.Replacing
             {
                 Run run = (Run)mIndexer.GetNodeByPosition(start);
 
-                // WORDSNET-24345 Collect affected parent bound StructuredDocumentTags to update them accordingly.
+                // FIX 24345. Collect affected parent bound StructuredDocumentTags to update them accordingly.
                 if (mOptions.IgnoreStructuredDocumentTags)
                 {
                     StructuredDocumentTag sdt = (StructuredDocumentTag)run.GetAncestor(NodeType.StructuredDocumentTag);
@@ -848,7 +848,7 @@ namespace Aspose.Words.Replacing
                 }
             }
 
-            // WORDSNET-24345 Update bound StructuredDocumentTags by its remained content.
+            // FIX 24345. Update bound StructuredDocumentTags by its remained content.
             foreach (StructuredDocumentTag boundSdt in boundSdts)
             {
                 string content = boundSdt.GetText();
@@ -911,7 +911,7 @@ namespace Aspose.Words.Replacing
                 return;
             }
 
-            // WORDSNET-21329 We introduced a new option that allows to move child nodes into the NextPreOrder paragraph.
+            // FIX 21329. We introduced a new option that allows to move child nodes into the NextPreOrder paragraph.
             Paragraph nextParagraph = (mOptions.SmartParagraphBreakReplacement)
                 ? (Paragraph)current.NextPreOrderOfType(current.Document, NodeType.Paragraph)
                 : node.NextNonAnnotationSibling as Paragraph;
@@ -972,7 +972,7 @@ namespace Aspose.Words.Replacing
 
             pattern = Regex.Escape(pattern);
 
-            // WORDSNET-22269 Consider curly and double quotes as equal characters to mimic MS Word.
+            // FIX 22269. Consider curly and double quotes as equal characters to mimic MS Word.
             pattern = pattern.Replace("\"", "[\"“”]");
 
             RegexOptions regexOptions = (options.MatchCase) ? RegexOptions.None : RegexOptions.IgnoreCase;

@@ -181,7 +181,7 @@ namespace Aspose.Words.RW.OfficeCrypto
             if (transformType != 1)
                 throw new InvalidOperationException("Unexpected transform type.");
 
-            // WORDSNET-22837 Seems Word does not verify rest (ID, name and reader/updater/writer versions).
+            // FIX 22837. Seems Word does not verify rest (ID, name and reader/updater/writer versions).
             ReadUnicodeLPP4(reader);    // "{FF9A3F03-56EF-4613-BDD5-5A41C1D07246}"
             ReadUnicodeLPP4(reader);    // "Microsoft.Container.EncryptionTransform"
 
@@ -219,7 +219,7 @@ namespace Aspose.Words.RW.OfficeCrypto
 
         private void VerifyDataSpacesVersion()
         {
-            // WORDSNET-22837 Seems Word does not check Version stream.
+            // FIX 22837. Seems Word does not check Version stream.
             if (mDataSpaces.ContainsKey(VersionStreamName))
             {
                 BinaryReader reader = new BinaryReader(mDataSpaces.FetchStream(VersionStreamName));

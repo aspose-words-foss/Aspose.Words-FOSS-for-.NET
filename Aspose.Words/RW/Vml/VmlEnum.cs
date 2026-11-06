@@ -388,7 +388,7 @@ namespace Aspose.Words.RW.Vml
                     return "gradientRadial";
                 case FillTypeCore.ShadeScale:
                 case FillTypeCore.ShadeUnscale:
-                // WORDSNET-18702 The analogue of FillType.Shade in VML is fill type 'gradient'.
+                // FIX 18702. The analogue of FillType.Shade in VML is fill type 'gradient'.
                 case FillTypeCore.Shade:
                     return "gradient";
                 case FillTypeCore.Pattern:

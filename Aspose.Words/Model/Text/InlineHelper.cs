@@ -116,7 +116,7 @@ namespace Aspose.Words
 
             if (paraStyle != null)
             {
-                // WORDSNET-5894 Use Normal style in case Character style is applied to paragraph.
+                // FIX 5894. Use Normal style in case Character style is applied to paragraph.
                 if (paraStyle.Type == StyleType.Character)
                     paraStyle = styles.GetBySti(StyleIdentifier.Normal, false);
 
@@ -130,14 +130,14 @@ namespace Aspose.Words
                 paraStyle.ExpandRunPr(dstRunPr, paraFlags);
             }
 
-            // WORDSNET-6033 Paragraph style (part of linked style) assigned to run. Ignore such style.
+            // FIX 6033. Paragraph style (part of linked style) assigned to run. Ignore such style.
             if ((charStyle != null) && (charStyle.Type != StyleType.Paragraph))
             {
                 bool isIgnoreHyperlinkCharStyle = ((flags & RunPrExpandFlags.IgnoreHyperlinkCharStyle) != 0);
                 bool isIgnoreCharStyle = (isIgnoreHyperlinkCharStyle && (charStyle.StyleIdentifier == StyleIdentifier.Hyperlink));
                 if (!isIgnoreCharStyle)
                 {
-                    // WORDSNET-25424 Expand style revised properties if requested.
+                    // FIX 25424. Expand style revised properties if requested.
                     bool isRevised = (flags & RunPrExpandFlags.Revised) != 0;
                     charStyle.ExpandRunPr(dstRunPr, isRevised ? RunPrExpandFlags.Revised : RunPrExpandFlags.Normal);
                 }
@@ -149,7 +149,7 @@ namespace Aspose.Words
                         (!dstRunPr.Contains(FontAttr.SmallCaps) && charStyle.Font.SmallCaps))
                         dstRunPr.SetAttr(FontAttr.AllCaps, AttrBoolEx.True);
 
-                    // WORDSNET-24506 Font family of the Hyperlink style shouldn't be ignored
+                    // FIX  WORDSNET-24506 Font family of the Hyperlink style shouldn't be ignored
                     foreach (int attribute in RunPr.FontNameAttributes)
                     {
                         object value = charStyle.GetFontAttr(attribute, false);
@@ -208,7 +208,7 @@ namespace Aspose.Words
             }
         }
 
-        // WORDSNET-23840
+        // FIX 23840.
         // It appears that MS Word has some illogical exception regarding attribute inheritance:
         // TextFill effect with solid color should not be inherited if the local color is specified (including auto value).
         // Local TextFill effect still overrides a local color.
@@ -233,7 +233,7 @@ namespace Aspose.Words
                 return null;
 
             // In order to get revised run properties we must use revised paragraph style for it.
-            // WORDSNET-24396 Handle also AfterChanges flag to get proper style while calculating positive difference.
+            // FIX 24396. Handle also AfterChanges flag to get proper style while calculating positive difference.
             RevisionsView revisionsView = ((flags & RunPrExpandFlags.Revised) != 0) ||
                                           ((flags & RunPrExpandFlags.AfterChanges) != 0)
                 ? RevisionsView.Final
@@ -251,7 +251,7 @@ namespace Aspose.Words
                 return null;
 
             return (para.IsInCell &&
-                   // WORDSNET-11447 IsInCell is true, but ParentTable is null when row or cell is cloned.
+                   // WORDSNET-11447: IsInCell is true, but ParentTable is null when row or cell is cloned.
                    (para.ParentTable != null))
                     ? para.ParentTable.Style
                     : null;
@@ -267,7 +267,7 @@ namespace Aspose.Words
             // Try to find the value specified in the character style.
             Style charStyle = GetCharacterStyle(inline, RunPrExpandFlags.Normal, false);
 
-            // WORDSNET-19994 Do not consider a character style whose type isn't equal to 'StyleType.Character'.
+            // FIX 19994. Do not consider a character style whose type isn't equal to 'StyleType.Character'.
             object value = ((charStyle != null) && (charStyle.Type == StyleType.Character))
                 ? charStyle.GetFontAttr(fontAttr, false)
                 : null;
@@ -276,7 +276,7 @@ namespace Aspose.Words
             {
                 if (value is AttrBoolEx)
                 {
-                    // WORDSNET-27952 Toggle attributes not resolved correctly when defined in Character style and Paragraph style.
+                    // FIX 27952 - Toggle attributes not resolved correctly when defined in Character style and Paragraph style.
                     // DM This is a *partial* fix to resolve between toggle attributes in Character style and Paragraph style
                     // according to ECMA-376 17.7.3. Table styles are ignored.
                     value = ResolveToggleAttribute(inline, fontAttr, (AttrBoolEx)value);
@@ -287,7 +287,7 @@ namespace Aspose.Words
                 // Next, get the value from the paragraph style.
                 value = GetAttrFromParagraphStyle(inline, fontAttr);
 
-                // WORDSNET-11068 After all get value from table style.
+                // FIX 11068. After all get value from table style.
                 if ((value == null) && IsInTable(inline))
                     value = GetAttrFromTableStyle(inline, fontAttr);
             }

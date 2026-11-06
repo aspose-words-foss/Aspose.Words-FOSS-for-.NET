@@ -145,7 +145,14 @@ The public API is identical to the commercial Aspose.Words for .NET, so the [off
 ## For agents working on this repository
 
 - **Build:** `dotnet build Aspose.Words.sln -c Release` (or `-c Debug`). Pure managed code, no special SDK requirements beyond .NET SDK.
-- **Tests:** NUnit 3. `dotnet test Aspose.Words.Tests/Aspose.Words.Tests.csproj`. Many tests compare output against gold files in `TestGold/` — a mismatch produces a diff-style failure message with both paths.
+- **Tests:** NUnit 3, `net462` only, so Windows:
+
+  ```powershell
+  dotnet build Aspose.Words.sln -c Debug
+  dotnet test Aspose.Words.Tests\Aspose.Words.Tests.csproj --no-build -c Debug --settings NUnit3TestAdapter.runsettings
+  ```
+
+  The other two suites are `Aspose.Foundation/Aspose.Foundation.Tests` and `Aspose.JavaMs.Tests`; ~16,900 cases in total, about three minutes. Build the solution, not the single test project — the solution build copies the engine assembly next to the tests, a project-only build can leave a stale one. `TestData/` and `TestGold/` are located inside the checkout by `TestEnvironment`; the `dir.awnet` environment variable (a directory, trailing separator) overrides that, and `dir.test.data`, `dir.test.gold` and `dir.test.out` override the individual trees. Many tests compare output against gold files in `TestGold/` — a mismatch produces a diff-style failure message with both paths. Six failures are pre-existing on a clean checkout, do not chase them: `TestInsertOnlineVideoFromUrl` (needs internet), `TestLargeDocument` in its `Docx2Md`, `Md2Docx` and `Md2Md` cases (gold mismatch), `UnifiedTestXmlSettings(Docx,Docx)` and `TestFileExist` (both assert absolute paths baked in elsewhere).
 - **Project layout:** `Aspose.Words/` is the engine (document model in `Model/`, DOCX/Markdown/text readers and writers in `RW/`), `Aspose.Foundation/` is supporting infrastructure, `Aspose.Words.Tests/` the test suite.
 - **Source files:** the product projects (`Aspose.Words`, `Aspose.Foundation`) use standard SDK globbing — just add or delete `.cs` files. The test projects still list files explicitly: when adding or deleting a test file, update the `<Compile Include>` entry in that test csproj.
 - **Release builds** additionally produce the merged single-file assembly (ILRepack, internalized) under `Aspose.Words/bin/Release/merged/<tfm>/` — this is what the NuGet package ships. The package is packed from `Package/Aspose.Words.FOSS.nuspec` (see the commit history for the exact `dotnet pack` command).

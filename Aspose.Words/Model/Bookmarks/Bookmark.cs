@@ -188,7 +188,7 @@ namespace Aspose.Words
             // Word ignores end of cell character.
             text = text.Replace(ControlChar.Cell, "");
 
-            // WORDSNET-24087 Take sibling Row as a parent in case when
+            // FIX 24087. Take sibling Row as a parent in case when
             // bookmark is placed just inside a Table to mimic Word.
             Row row = (BookmarkStart.ParentNode.NodeType == NodeType.Table)
                 ? (Row)BookmarkStart.NextSiblingOfType(NodeType.Row)

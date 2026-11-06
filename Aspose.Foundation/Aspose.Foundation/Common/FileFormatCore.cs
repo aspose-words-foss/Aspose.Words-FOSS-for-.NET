@@ -59,7 +59,7 @@ namespace Aspose.Common
         }
 
         /// <summary>
-        /// Used instead of enum.ToString() that is prohibited by Aspose.Auckland practics.
+        /// Used instead of enum.ToString(), which this codebase does not rely on.
         /// </summary>
         public static string ToString(FileFormat fileFormat)
         {

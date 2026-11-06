@@ -175,7 +175,7 @@ namespace Aspose.Words.Tables
         /// </summary>
         private static bool IsTableMergeNeeded(Table table1, Table table2, bool combineGrids)
         {
-            // WORDSNET-10543 If at least one of the tables has no cells, then we do not compare their formatting at all.
+            // FIX 10543. If at least one of the tables has no cells, then we do not compare their formatting at all.
             if (!table1.HasCells || !table2.HasCells)
                 return false;
 
@@ -256,7 +256,7 @@ namespace Aspose.Words.Tables
             {
                 Table table = adjacentTables[tableIndex];
 
-                // WORDSNET-10636 Table in glossary may not have parent.
+                // FIX 10636. Table in glossary may not have parent.
                 // Also table can be removed by TableValidator.
                 if (table.ParentNode == null)
                     continue;
@@ -580,7 +580,7 @@ namespace Aspose.Words.Tables
                         combinedColumns = GetColumnCountFromCombinedGrid(combinedGrid, combinedColumnRight);
                         int combinedColumnsCount = combinedColumns - combinedColumnsBeforeCell;
 
-                        // WORDSJAVA-2144 - Can't load RTF with 0-columns merged table inside.
+                        // WORDSJAVA-2144 Can't load RTF with 0-columns merged table inside.
                         Debug.Assert(combinedColumnsCount >= 0);
 
                         cell.CellPr.GridSpan = combinedColumnsCount;

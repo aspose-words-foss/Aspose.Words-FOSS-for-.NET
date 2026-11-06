@@ -469,7 +469,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Related with WORDSNET-24237
+        /// Related with WORDSNET-24237.
         /// Checks that a row splits one revision group.
         /// </summary>
         [Test]
@@ -485,7 +485,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Related with WORDSNET-24237
+        /// Related with WORDSNET-24237.
         /// Checks that end table does not slit one revision group.
         /// However the Word splits a revision group at this case. Skip it for a while.
         /// </summary>

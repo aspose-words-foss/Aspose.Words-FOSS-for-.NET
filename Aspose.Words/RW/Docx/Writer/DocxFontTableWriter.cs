@@ -72,11 +72,11 @@ namespace Aspose.Words.RW.Docx.Writer
 
             string fontName = fontInfo.Name;
 
-            // WORDSNET-13825 Try to fix font name if it is invalid.
+            // FIX 13825 Try to fix font name if it is invalid.
             if (mBuilder.HasInvalidChars(fontName) && (!mBuilder.HasInvalidChars(fontInfo.AltName)))
                 fontName = fontInfo.AltName;
 
-            // WORDSNET-19382 Truncate font name to maximum allowed length.
+            // FIX 19382. Truncate font name to maximum allowed length.
             if (fontName.Length > FontInfo.MaxFontNameLength)
                 fontName = fontName.Substring(0, FontInfo.MaxFontNameLength);
 

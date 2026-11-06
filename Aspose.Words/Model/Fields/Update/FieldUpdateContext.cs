@@ -137,7 +137,7 @@ namespace Aspose.Words.Fields
                     StageToDefer = FieldUpdateStage.MainLoop;
                     break;
                 case FieldUpdatePreferredStageStrategy.Skip:
-                    // WORDSNET-9610 We should keep a context for a field which update is rejected by some listener in field update tree.
+                    // FIX 9610. We should keep a context for a field which update is rejected by some listener in field update tree.
                     // Otherwise, collisions may take place in case when a nested mail merge region captures an outer field either.
                     // The example:
                     //

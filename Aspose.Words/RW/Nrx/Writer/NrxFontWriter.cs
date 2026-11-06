@@ -17,7 +17,7 @@ namespace Aspose.Words.RW.Nrx.Writer
 
             if (StringUtil.HasChars(fontInfo.AltName))
             {
-                // WORDSNET-19341 On Linux String.IndexOf() works slightly different and returns zero 
+                // Fix WORDSNET-19341 On Linux String.IndexOf() works slightly different and returns zero 
                 // instead of negative value (like on Windows), use String.Contains() instead of IndexOf() 
                 // to make it works on both Linux and Windows the same way.
                 string altName = fontInfo.AltName;

@@ -99,7 +99,7 @@ namespace Aspose.Words.RW.Markdown.Writer
                 FlushParagraphs();
 
                 // Fill with empty cells to the end and finish split row.
-                // WORDSNET-25339 Resilience when number of columns in table cannot be determined properly.
+                // FIX 25339 Resilience when number of columns in table cannot be determined properly.
                 Builder.Append(CellBlock.SeparatorChar, System.Math.Max(0, ColsCount - CurCell.ColumnIndex));
                 Builder.Append(ParagraphBreak);
 
@@ -173,7 +173,7 @@ namespace Aspose.Words.RW.Markdown.Writer
             else
             {
                 // Close last cell.
-                // WORDSNET-25339 Resilience when number of columns in table cannot be determined properly.
+                // FIX 25339. Resilience when number of columns in table cannot be determined properly.
                 Builder.Append(CellBlock.SeparatorChar, System.Math.Max(1, ColsCount - CurCell.ColumnIndex));
                 Builder.Append(ParagraphBreak);
 
@@ -279,14 +279,14 @@ namespace Aspose.Words.RW.Markdown.Writer
 
             Builder.Append(CellBlock.SeparatorChar);
 
-            // WORDSNET-25339 Loop through the all columns of table
+            // FIX 25339. Loop through the all columns of table
             // instead of all cells of the current row.
             for (int i = 0; i < ColsCount; i++)
             {
                 // It is not necessary, but lets add one indentation space for better looking.
                 Builder.Append(' ');
 
-                // WORDSNET-20425 New option is introduced to control over alignment of the tables content.
+                // FIX 20425. New option is introduced to control over alignment of the tables content.
                 ParagraphAlignment alignment = ParagraphAlignment.Left;
                 if ((i < row.Cells.Count) && row.Cells[i].FirstParagraph != null)
                     alignment = GetParagraphAlignment(row.Cells[i].FirstParagraph);
@@ -368,7 +368,7 @@ namespace Aspose.Words.RW.Markdown.Writer
             int colIndex = cell.ColumnIndex;
 
             Row row = cell.ParentRow.NextRow;
-            // WORDSNET-25335 Get rid of row.NextRow in clause to avoid null reference exception.
+            // FIX 25335. Get rid of row.NextRow in clause to avoid null reference exception.
             while ((row != null) && (row.Cells[colIndex] != null) && (row.Cells[colIndex].CellPr.VerticalMerge == CellMerge.Previous))
             {
                 result++;

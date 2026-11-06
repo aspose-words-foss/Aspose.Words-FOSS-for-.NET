@@ -9,8 +9,8 @@ using Aspose.Words.RW.HtmlCommon;
 namespace Aspose.Words.RW.Html.Css
 {
     /// <summary>
-    /// Base CSS value class. 
-    /// This class is immutable. All derived classes should be immutable also. 
+    /// Base CSS value class.
+    /// This class is immutable. All derived classes should be immutable also.
     /// </summary>
     internal abstract class CssValue
     {
@@ -86,7 +86,7 @@ namespace Aspose.Words.RW.Html.Css
         /// </returns>
         /// <remarks>
         /// The algorithm is taken from https://html.spec.whatwg.org/multipage/rendering.html#maps-to-the-dimension-property
-        /// </remarks> 
+        /// </remarks>
         internal static CssValue ParseLegacyDimension(string s)
         {
             if (s == null)
@@ -132,7 +132,7 @@ namespace Aspose.Words.RW.Html.Css
                 return null;
             }
 
-            // 9. Collect a sequence of characters in the range ASCII digits, and interpret the resulting sequence 
+            // 9. Collect a sequence of characters in the range ASCII digits, and interpret the resulting sequence
             // as a base-ten integer. Let value be that number.
             double value = 0;
             while ((i < s.Length) && StringUtil.IsDigit(s[i]))
@@ -155,7 +155,7 @@ namespace Aspose.Words.RW.Html.Css
                 // 11.1. Advance position to the next character.
                 ++i;
 
-                // 11.2. If position is past the end of input, or if the character indicated by position 
+                // 11.2. If position is past the end of input, or if the character indicated by position
                 // is not one of ASCII digits, then return value as a length.
                 if ((i >= s.Length) || !StringUtil.IsDigit(s[i]))
                 {
@@ -189,7 +189,7 @@ namespace Aspose.Words.RW.Html.Css
                         return new CssLengthValue(value, CssUnit.Px);
                     }
 
-                    // 11.8. If the character indicated by position is one of ASCII digits, 
+                    // 11.8. If the character indicated by position is one of ASCII digits,
                     //return to the step labeled fraction loop in these substeps.
                 } while (StringUtil.IsDigit(s[i]));
 
@@ -263,9 +263,9 @@ namespace Aspose.Words.RW.Html.Css
                 return new CssIdentifierValue(StringUtil.AsciiLowerCase(s));
             }
 
-            // 6. If input is four characters long, and the first character in input is a "#" (U+0023) character, 
-            // and the last three characters of input are all in the range ASCII digits, U+0041 LATIN CAPITAL LETTER A 
-            // to U+0046 LATIN CAPITAL LETTER F, and U+0061 LATIN SMALL LETTER A to U+0066 LATIN SMALL LETTER F, 
+            // 6. If input is four characters long, and the first character in input is a "#" (U+0023) character,
+            // and the last three characters of input are all in the range ASCII digits, U+0041 LATIN CAPITAL LETTER A
+            // to U+0046 LATIN CAPITAL LETTER F, and U+0061 LATIN SMALL LETTER A to U+0066 LATIN SMALL LETTER F,
             // then run these substeps:
             bool isHexColorCode =
                 (s.Length == 4) &&
@@ -280,11 +280,11 @@ namespace Aspose.Words.RW.Html.Css
                 // Let the red component of result be the resulting number multiplied by 17.
                 int r = StringUtil.HexCharToDigit(s[1]) * 17;
 
-                // 3. Interpret the third character of input as a hexadecimal digit. 
+                // 3. Interpret the third character of input as a hexadecimal digit.
                 // Let the green component of result be the resulting number multiplied by 17.
                 int g = StringUtil.HexCharToDigit(s[2]) * 17;
 
-                // 4. Interpret the fourth character of input as a hexadecimal digit. 
+                // 4. Interpret the fourth character of input as a hexadecimal digit.
                 // let the blue component of result be the resulting number multiplied by 17.
                 int b = StringUtil.HexCharToDigit(s[3]) * 17;
 
@@ -292,7 +292,7 @@ namespace Aspose.Words.RW.Html.Css
                 return CssHashValue.FromColor(r, g, b);
             }
 
-            // 7. Replace any characters in input that have a Unicode code point greater than U+FFFF 
+            // 7. Replace any characters in input that have a Unicode code point greater than U+FFFF
             // (i.e. any characters that are not in the basic multilingual plane) with the two-character string "00".
 
             // Characters from supplementary Unicode planes are not supported at the moment.
@@ -311,8 +311,8 @@ namespace Aspose.Words.RW.Html.Css
                 sb.Remove(0, 1);
             }
 
-            // 10. Replace any character in input that is not in the range ASCII digits, 
-            // U+0041 LATIN CAPITAL LETTER A to U+0046 LATIN CAPITAL LETTER F, 
+            // 10. Replace any character in input that is not in the range ASCII digits,
+            // U+0041 LATIN CAPITAL LETTER A to U+0046 LATIN CAPITAL LETTER F,
             // and U+0061 LATIN SMALL LETTER A to U+0066 LATIN SMALL LETTER F with the character "0" (U+0030).
             for (int i = 0; i < sb.Length; i++)
             {
@@ -328,11 +328,11 @@ namespace Aspose.Words.RW.Html.Css
                 sb.Append('\x0030');
             }
 
-            // 12. Split input into three strings of equal length, to obtain three components. Let length be the length 
+            // 12. Split input into three strings of equal length, to obtain three components. Let length be the length
             // of those components (one third the length of input).
             int length = sb.Length / 3;
 
-            // 13. If length is greater than 8, then remove the leading length-8 characters in each component, 
+            // 13. If length is greater than 8, then remove the leading length-8 characters in each component,
             // and let length be 8.
             if (length > 8)
             {
@@ -370,7 +370,7 @@ namespace Aspose.Words.RW.Html.Css
             {
                 // 16. Let result be a simple color.
                 // For red, green, and blue component:
-                // 17-19. Interpret the component as a hexadecimal number. 
+                // 17-19. Interpret the component as a hexadecimal number.
                 // Let the corresponding component of result be the resulting number.
                 int offset = sb.Length / 3 * (i + 1) - length;
                 if (length == 1)
@@ -468,7 +468,7 @@ namespace Aspose.Words.RW.Html.Css
                 return null;
             }
 
-            // 9. If mode is relative-plus, then increment value by 3. 
+            // 9. If mode is relative-plus, then increment value by 3.
             // If mode is relative-minus, then let value be the result of subtracting value from 3.
             if (mode > 0)
             {
@@ -665,14 +665,15 @@ namespace Aspose.Words.RW.Html.Css
         internal static CssIdentifierValue Transparent = new CssIdentifierValue("transparent");
         internal static CssIdentifierValue None = new CssIdentifierValue("none");
         internal static CssIdentifierValue Nil = new CssIdentifierValue("nil");
+        internal static CssIdentifierValue Null = new CssIdentifierValue("null");
         /// <summary>
-        /// The 'inherit' value can be used to enforce inheritance of values, and it can also be used on properties that 
+        /// The 'inherit' value can be used to enforce inheritance of values, and it can also be used on properties that
         /// are not normally inherited.
         /// </summary>
         internal static CssIdentifierValue Inherit = new CssIdentifierValue("inherit");
         /// <summary>
-        /// The initial CSS keyword applies the initial value of a property to an element. 
-        /// It is allowed on every CSS property and causes the element for which it is specified 
+        /// The initial CSS keyword applies the initial value of a property to an element.
+        /// It is allowed on every CSS property and causes the element for which it is specified
         /// to use the initial value of the property.
         /// </summary>
         internal static CssValue Initial = new CssIdentifierValue("initial");
@@ -733,7 +734,7 @@ namespace Aspose.Words.RW.Html.Css
         internal static CssIdentifierValue AwStart = new CssIdentifierValue("-aw-start");
         // This value behaves the same as 'inherit' except that an inherited '-aw-start' is interpreted against the parent's
         // 'direction' value and results in a computed value of either 'left' or 'right'.
-        // See http://www.w3.org/TR/css-text-3/#text-align-property 
+        // See http://www.w3.org/TR/css-text-3/#text-align-property
         internal static CssIdentifierValue AwMatchParent = new CssIdentifierValue("-aw-match-parent");
         // The following three custom alignment values are similar to the standard ones, except that they affect not only
         // inline-level but also block-level descendant elements. They represent values of the 'align' attribute in CSS.
@@ -792,6 +793,10 @@ namespace Aspose.Words.RW.Html.Css
         internal static CssIdentifierValue XxxLarge = new CssIdentifierValue("xxx-large");
         internal static CssIdentifierValue Both = new CssIdentifierValue("both");
         internal static CssIdentifierValue TextTop = new CssIdentifierValue("text-top");
+        internal static CssIdentifierValue TextBeforeEdge = new CssIdentifierValue("text-before-edge");
+        internal static CssIdentifierValue TextAfterEdge = new CssIdentifierValue("text-after-edge");
+        internal static CssIdentifierValue BeforeEdge = new CssIdentifierValue("before-edge");
+        internal static CssIdentifierValue AfterEdge = new CssIdentifierValue("after-edge");
         internal static CssIdentifierValue Pre = new CssIdentifierValue("pre");
         // Relative size
         internal static CssIdentifierValue Smaller = new CssIdentifierValue("smaller");

@@ -16,7 +16,7 @@ namespace Aspose.Words.Drawing.Charts.Core.ComplexTypes
         private DmlChartDataPointPr(bool isDefaultTag)
         {
             // intentionally left blank
-            // WORDSNET-12521
+            // WORDSNET-12521.
             // Because unexpected behaviour while in multi-threading mode
             // We have to create DEFAULTS every time when DmlChartDataPointPr is created.
             // It helps to avoid changing of DEFAULT tags.
@@ -244,7 +244,7 @@ namespace Aspose.Words.Drawing.Charts.Core.ComplexTypes
         private IDmlHierarchicalPropertyBag mPropertyBag = new DmlHierarchicalPropertyBag();
         private DmlChartDataPointPr mParentPr;
 
-        // WORDSNET-12521
+        // WORDSNET-12521.
         private static DmlChartDataPointPr GetDefaults(DocumentBase doc)
         {
             // WORDSNET-24940 The defaults depend on the document version (7.2.2.2 AppVersion (Application Version)).

@@ -40,7 +40,7 @@ namespace Aspose.Words.RW.Txt.Reader
 
             Debug.Assert(!text.StartsWith(" ", StringComparison.Ordinal), "Leading spaces should be removed.");
 
-            // WORDSNET-10993 For ArabicDotTxtNumberingStyle it is allowed to control the way of lists recognition.
+            // FIX 10993. For ArabicDotTxtNumberingStyle it is allowed to control the way of lists recognition.
             gNumberingStyles[0].DetectNumberingWithWhitespaces = loadOptions.DetectNumberingWithWhitespaces;
 
             foreach (TxtNumberingStyle numberingStyle in gNumberingStyles)

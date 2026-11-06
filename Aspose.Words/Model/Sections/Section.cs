@@ -356,7 +356,7 @@ namespace Aspose.Words
                 header.AppendChild(new Paragraph(Document));
 
             Shape shapeToInsert = (Shape)shape.Clone(true);
-            // WORDSNET-23231 Update shape ids to avoid duplicates.
+            // FIX 23231. Update shape ids to avoid duplicates.
             shapeToInsert.Id = shapeToInsert.Document.GetNextShapeId();
             shapeToInsert.Name = string.Format(
                 "{0}{1}",
@@ -409,7 +409,7 @@ namespace Aspose.Words
 
             Node refNode = (isAfter) ? dstBody.LastParagraph : null;
 
-            // WORDSNET-22257 Reference node should be immediate child, update if needed.
+            // FIX 22257. Reference node should be immediate child, update if needed.
             while ((refNode != null) && (refNode.ParentNode != dstBody))
                 refNode = refNode.ParentNode;
 

@@ -139,7 +139,7 @@ namespace Aspose.Words.RW.Docx.Reader
                         SectPr revPr = sectPr.Clone();
                         sectPr.Clear();
 
-                        // WORDSNET-25040 Try to copy Word behavior and handle certain revised attributes.
+                        // FIX 25040. Try to copy Word behavior and handle certain revised attributes.
                         revPr.CopyTo(sectPr, SectAttr.Orientation);
                         revPr.CopyTo(sectPr, SectAttr.PageWidth);
                         revPr.CopyTo(sectPr, SectAttr.PageHeight);
@@ -198,7 +198,7 @@ namespace Aspose.Words.RW.Docx.Reader
                     case "rPr":
                         mNrxAnnotationReader.ReadRunPr(reader, runPr, annotation);
                         break;
-                    // WORDSNET-10596 <m:t> element inside <w:del> occurred.
+                    // FIX 10596. <m:t> element inside <w:del> occurred.
                     case "t":
                         DocxReaderFactory.RunReader.ReadText(reader, runPr);
                         break;

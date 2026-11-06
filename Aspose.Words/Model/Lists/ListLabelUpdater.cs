@@ -67,7 +67,7 @@ namespace Aspose.Words.Lists
         {
             mCurrentParagraphs.Push(new ParagraphProcessingState(para));
 
-            // WORDSNET-18475 Restart from a specific list level.
+            // FIX 18475 Restart from a specific list level.
             if (para.IsListItem)
             {
                 int listId = para.ListFormat.ListId;
@@ -153,7 +153,7 @@ namespace Aspose.Words.Lists
             if (IsCurrentParagraphProcessed)
                 return;
 
-            // WORDSNET-18309 When in field, update list labels for the topmost fields only.
+            // FIX 18309. When in field, update list labels for the topmost fields only.
             if (IsInField && !IsInTopmostFieldResult)
                 return;
 
@@ -211,7 +211,7 @@ namespace Aspose.Words.Lists
             get
             {
                 // We are in field result if FieldSeparator is at top of stack.
-                // WORDSNET-18309 mFieldChars.Count == 2 - means we are in the topmost field result.
+                // FIX 18309. mFieldChars.Count == 2 - means we are in the topmost field result.
                 return (mFieldChars.Count == 2) && (CurrentFieldChar.NodeType == NodeType.FieldSeparator);
             }
         }

@@ -14,7 +14,7 @@ namespace Aspose.Words.Drawing.Core.Dml.Colors
     {
         protected override DrColor CreateUnmodifiedColor(IThemeProvider themeProvider)
         {
-            // WORDSNET-6840 Word uses actual system color value if possible.
+            // FIX 6840 - Word uses actual system color value if possible.
             DrColor resultColor = DrColor.GetSystemColor(Value);
 
             if (resultColor == DrColor.Empty)

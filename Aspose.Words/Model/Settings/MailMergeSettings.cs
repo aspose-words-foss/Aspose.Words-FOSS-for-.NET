@@ -315,7 +315,7 @@ namespace Aspose.Words.Settings
         private Odso mOdso = new Odso();
         private string mQuery = "";
         private bool mViewMergedData = false;
-        // WORDSNET-7853 LegacyDataFiledSeparator should be semicolon otherwise Word for Mac fails mail merge.
+        // FIX 7853. LegacyDataFiledSeparator should be semicolon otherwise Word for Mac fails mail merge.
         private MailMergeLegacySeparator mLegacyDataFieldSeparator = MailMergeLegacySeparator.Semicolon;
         private MailMergeLegacySeparator mLegacyDataRowSeparator = MailMergeLegacySeparator.Enter;
         private MailMergeLegacySeparator mLegacyHeaderFieldSeparator = MailMergeLegacySeparator.Tab;

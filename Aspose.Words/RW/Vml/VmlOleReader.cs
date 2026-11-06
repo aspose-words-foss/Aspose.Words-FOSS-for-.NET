@@ -55,7 +55,7 @@ namespace Aspose.Words.RW.Vml
 
             Shape shape = (Shape)context.GetShapeById(shapeId);
 
-            // WORDSNET-11823 If there is no shape with the specified in OLE control 'id', MS Word creates new one from the scratch.
+            // FIX 11823. If there is no shape with the specified in OLE control 'id', MS Word creates new one from the scratch.
             if (shape == null)
             {
                 shape = new Shape(context.Document);
@@ -275,7 +275,7 @@ namespace Aspose.Words.RW.Vml
                         shapeId = reader.Value;
                         break;
                     case "DrawAspect":
-                        // WORDSNET-7946 DrawAspect is changed from Icon to Content. In fact the value is "icon" in the file,
+                        // FIX 7946 DrawAspect is changed from Icon to Content. In fact the value is "icon" in the file,
                         // this is incorrect according to the OOXML schema, but let's read it as MS Word does.
                         isOleIcon = (StringUtil.EqualsIgnoreCase(reader.Value, "Icon"));
                         break;
@@ -334,7 +334,7 @@ namespace Aspose.Words.RW.Vml
                 NrxDocumentReaderBase ooxmlContext = context as NrxDocumentReaderBase;
                 string effectiveId = StringUtil.HasChars(relId) ? relId : objectId;
 
-                // WORDSNET-24477 Ignore embedded OLE objects according to settings.
+                // FIX 24477. Ignore embedded OLE objects according to settings.
                 if ((ooxmlContext == null) || !ooxmlContext.LoadOptions.IgnoreOleData)
                 {
                     IEmbeddedObject embeddedObject = context.GetEmbeddedObject(effectiveId);

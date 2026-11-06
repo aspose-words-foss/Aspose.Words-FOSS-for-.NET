@@ -123,7 +123,7 @@ namespace Aspose.Words.RW.Docx.Writer
                 return canWriteAsHyperlink;
             }
 
-            // WORDSNET-23465 Word does not write hyperlink tag in case bookmark node adjacent to parent paragraph.
+            // FIX 23465. Word does not write hyperlink tag in case bookmark node adjacent to parent paragraph.
             Field field = fieldChar.GetField();
             Paragraph parentPara = field.Start.ParentParagraph;
             Node prevSibling = parentPara.PreviousSibling;
@@ -189,7 +189,7 @@ namespace Aspose.Words.RW.Docx.Writer
             Builder.WriteVal("w:type", DocxEnum.TextFormFieldTypeToDocx(formFieldPr.TextInputType));
             Builder.WriteVal("w:default", formFieldPr.TextInputDefault);
 
-            // WORDSNET-18021 The value may be in the Int32 range.
+            // FIX-18021: The value may be in the Int32 range.
             int textInputMaxLength = Convert.ToInt32(formFieldPr.TextInputMaxLength);
             textInputMaxLength = (textInputMaxLength > short.MaxValue) ? short.MaxValue : textInputMaxLength;
             Builder.WriteValIfPositive("w:maxLength", textInputMaxLength);

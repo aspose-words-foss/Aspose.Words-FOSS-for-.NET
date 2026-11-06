@@ -1174,7 +1174,7 @@ namespace Aspose.Words.Tests
         /// <summary>
         /// Opens specified document and checks warning <see cref="WarningStrings.ViolationI4I"/> is issued.
         /// </summary>
-        /// <remarks>WORDSNET-10749 Violation of i4i's patent #5,787,449. Custom xml will no longer be supported.</remarks>
+        /// <remarks>FIX 10749. Violation of i4i's patent #5,787,449. Custom xml will no longer be supported.</remarks>
         public static Document OpenAndVerifyCustomXmlWarning(string fileName)
         {
             LoadOptions lo = new LoadOptions();
@@ -1192,7 +1192,7 @@ namespace Aspose.Words.Tests
         /// <summary>
         /// Opens specified document and checks warning <see cref="WarningStrings.ViolationI4I"/> is issued.
         /// </summary>
-        /// <remarks>WORDSNET-10749 Violation of i4i's patent #5,787,449. Custom xml will no longer be supported.</remarks>
+        /// <remarks>FIX 10749. Violation of i4i's patent #5,787,449. Custom xml will no longer be supported.</remarks>
         public static Document OpenAndVerifyCustomXmlWarning(string fileNameWithoutExtension, LoadFormat lf)
         {
             string fileName = BuildSrcFileName(fileNameWithoutExtension, lf);

@@ -227,6 +227,11 @@ namespace Aspose
             return MathUtil.DoubleToInt((pixels / resolution) * TwipsPerInch);
         }
 
+        public static int PixelToTwip(double pixels)
+        {
+            return PixelToTwip(pixels, ImageConstants.StandardResolution);
+        }
+
         public static int PixelToLi(double pixels, double resolution)
         {
             return MathUtil.DoubleToInt((pixels / resolution) * LisPerInch);
@@ -369,7 +374,7 @@ namespace Aspose
             // This function is used to convert points to half points for storing font's size.
             // Previously we used DoubleToInt function here (with rounding to nearest even int) but
             // in order to copy MS Word behavior we should use DoublePal.RoundToIntUp() function instead.
-            // This was requested in WORDSNET-8388 And as no existing tests failed i decided to change
+            // This was requested in WORDSNET-8388. And as no existing tests failed i decided to change
             // this function's behavior and not to create one with similar behavior but with rounding
             // to nearest int as i have done for DoubleToInt.
             return DoublePal.RoundToIntUp(points * 2.0);
@@ -853,7 +858,7 @@ namespace Aspose
         /// WordLi is a measure similar to AW's Li.
         /// </summary>
         /// <remarks>
-        /// Eventually, Lis should be replaced by WordLis to achieve higher fidelity and fix rounding issues, such as WORDSNET-19657
+        /// Eventually, Lis should be replaced by WordLis to achieve higher fidelity and fix rounding issues, such as WORDSNET-19657.
         /// </remarks>
         public const int WordLisPerPoint = 0x1000;
 

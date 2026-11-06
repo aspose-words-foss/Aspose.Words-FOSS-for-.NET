@@ -325,7 +325,7 @@ namespace Aspose.Words.RW.Html.Css
                     cssFontFaceProvider.ImportFontFaceToDocument(requestedFontFamily);
                 }
 
-                // FIX WORDSNET-17383 - Previously, we used FontPal.FindInstalledFontName to resolve font names.
+                // WORDSNET-17383 Previously, we used FontPal.FindInstalledFontName to resolve font names.
                 // Now we use font provider and font settings. It's useful if customer wants to control font substitution
                 // while loading document.
                 string resolvedFont = fontProvider.GetFontNameForHtml(requestedFontFamily);

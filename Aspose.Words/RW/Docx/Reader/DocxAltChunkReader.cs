@@ -50,7 +50,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 switch (xmlReader.LocalName)
                 {
                     case "altChunk":
-                        // WORDSNET-11573 Nested altChunk element.
+                        // FIX 11573. Nested altChunk element.
                         Read(reader);
                         return;
                     case "altChunkPr":
@@ -172,12 +172,12 @@ namespace Aspose.Words.RW.Docx.Reader
             }
 
             reader.AddAndPushContainer(referenceContainer);
-            // WORDSNET-16659 Flush SDT to the "altchunk" reference node to preserve SDT content.
+            // FIX 16659 - Flush SDT to the "altchunk" reference node to preserve SDT content.
             // Note: Reference node will be removed after markup will be resolved.
             if (referenceContainer.NodeType == NodeType.Paragraph)
             {
                 reader.FlushPendingMarkup(referenceContainer);
-                // WORDSNET-17050 Update node, which represents end of the SDT markup.
+                // FIX 17050 - Update node, which represents end of the SDT markup.
                 reader.XmlReader.PossibleSdtEnd = (Paragraph)referenceContainer;
             }
 
@@ -223,11 +223,11 @@ namespace Aspose.Words.RW.Docx.Reader
             {
                 Document altChunkDocument = new Document(DocumentCtorMode.EmptyDocumentNode);
 
-                // WORDSNET-23604 Update initial value of the list definition identifier to preserve numbering from the altChunk.
+                // FIX 23604. Update initial value of the list definition identifier to preserve numbering from the altChunk.
                 List<DocxAltChunk> altChunks = docxReader.AltChunks;
                 if (altChunks.Count > 0)
                 {
-                    // WORDSNET-23844 Try to find a previous non-empty list definitions collection from altChunks.
+                    // FIX 23844. Try to find a previous non-empty list definitions collection from altChunks.
                     List<ListDef> listDefs = null;
                     for (int i = altChunks.Count - 1; i >= 0; --i)
                     {
@@ -298,8 +298,8 @@ namespace Aspose.Words.RW.Docx.Reader
         private static void HandleRtfTables(Document doc)
         {
             foreach (Section section in doc.Sections)
-            foreach (IStory story in section)
-            foreach (Table table in story.Tables)
+            foreach (Node story in section)
+            foreach (Table table in ((IStory)story).Tables)
             {
                 table.SetAttrOnAllRows(TableAttr.StyleOptions, TableStyleOptions.Default2003);
                 table.SetAttrOnAllRows(TableAttr.LeftIndent, -5);

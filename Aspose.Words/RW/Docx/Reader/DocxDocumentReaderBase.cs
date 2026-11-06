@@ -194,7 +194,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 if (terminalStyleList == null)
                     style.ParaPr.ListId = list.ListId;
 
-                // WORDSNET-11410 MS Word removes reference to style from the list definition if
+                // FIX 11410. MS Word removes reference to style from the list definition if
                 // list definition of this style hasn't reference to the style.
                 if ((styleList != null) && (styleList.ListDef.ListStyleIstd == StyleIndex.NoList))
                 {
@@ -210,7 +210,7 @@ namespace Aspose.Words.RW.Docx.Reader
         {
             if (mAltChunkCollection.Count > 0)
             {
-                // WORDSNET-18541 Word creates missed in main document reserved styles from the scratch even if they are
+                // FIX 18541. Word creates missed in main document reserved styles from the scratch even if they are
                 // importing with KeepSourceStyles mode.
                 Document.Styles.EnsureMinimum();
 
@@ -228,9 +228,9 @@ namespace Aspose.Words.RW.Docx.Reader
                     if ((refParent != null) && (refParent.NodeType == NodeType.Body))
                         isFirstChildInBody = ReferenceEquals(((Body)refParent).FirstChild, referenceContainer);
 
-                    // WORDSNET-16555 Word takes in attention headers/footers of "AltChunk" document, which placed
+                    // FIX 16555 - Word takes in attention headers/footers of "AltChunk" document, which placed
                     // as first child in the section body. Related tests: TestJira7382, TestJira11451.
-                    // WORDSNET-20804 Word also always processes headers/footers of multi-section AltChunk documents.
+                    // FIX 20804 - Word also always processes headers/footers of multi-section AltChunk documents.
                     if (isFirstChildInBody || (altChunkDocument.Sections.Count > 1))
                         ResolveHeadersFooters(altChunkDocument, referenceContainer, importFormatMode);
 
@@ -278,7 +278,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 // Get first paragraph inserted from altChunk.
                 Paragraph firstAltChunkParagraph = paragraphWithAltChunk.NextNonAnnotationSibling as Paragraph;
 
-                // WORDSNET-18893 Preserve frame attrs from paragraph with altChunk.
+                // FIX 18893. Preserve frame attrs from paragraph with altChunk.
                 if (firstAltChunkParagraph != null)
                     MirrorFrameAttrs(paragraphWithAltChunk, firstAltChunkParagraph);
 
@@ -288,7 +288,7 @@ namespace Aspose.Words.RW.Docx.Reader
 
                 if (firstAltChunkParagraph != null)
                 {
-                    // WORDSNET-10134 Preserve ParaPr from the first AltChunk paragraph.
+                    // FIX 10134. Preserve ParaPr from the first AltChunk paragraph.
                     paragraphWithAltChunk.ParaPr = firstAltChunkParagraph.ParaPr.Clone();
                     paragraphWithAltChunk.ParagraphBreakRunPr = firstAltChunkParagraph.ParagraphBreakRunPr.Clone();
 
@@ -317,10 +317,10 @@ namespace Aspose.Words.RW.Docx.Reader
                     sdtWithAltChunk.InsertAfter(sdtWithAltChunk.ParentNode.NextSibling,
                         sdtParagraph, referenceNode);
 
-                    // WORDSNET-19346 Copy the style of the first altChunk para to the parent sdt para.
+                    // FIX 19346. Copy the style of the first altChunk para to the parent sdt para.
                     Paragraph sdtParentPara = sdtWithAltChunk.ParentNode as Paragraph;
 
-                    // WORDSNET-24805 Resiliency, do not assign wrong type style.
+                    // FIX 24805. Resiliency, do not assign wrong type style.
                     if ((sdtParentPara != null) && (sdtParagraph.ParagraphStyle.Type == StyleType.Paragraph))
                         sdtParentPara.ParagraphFormat.Style = sdtParagraph.ParagraphStyle;
 
@@ -347,7 +347,7 @@ namespace Aspose.Words.RW.Docx.Reader
             // WORDSNET-28630 Ensure minimum altChunk document.
             altChunkDocument.EnsureMinimum();
 
-            // WORDSNET-16262 Validate current content of the last section body before insertion to avoid exception.
+            // FIX 16262 Validate current content of the last section body before insertion to avoid exception.
             Body lastSectBody = altChunkDocument.LastSection.Body;
             lastSectBody.EnsureMinimum();
 
@@ -465,7 +465,7 @@ namespace Aspose.Words.RW.Docx.Reader
             string tagName = XmlReader.LocalName;
             while (XmlReader.ReadChild(tagName))
             {
-                // WORDSNET-14472 Adding a Callback event that notifies the progress of loading document.
+                // FIX 14472. Adding a Callback event that notifies the progress of loading document.
                 progressProcessor.Execute(XmlReader.UnderlyingStream);
 
                 if (XmlReader.LocalName == "sectPr")
@@ -473,7 +473,7 @@ namespace Aspose.Words.RW.Docx.Reader
                     // When sectPr occurs in body it contains properties for the last section of the document.
                     // We just apply those properties to the current section and assume it is last.
 
-                    // WORDSNET-8383 Final sectPr is not last element of body but Word reads them.
+                    // FIX 8383. Final sectPr is not last element of body but Word reads them.
                     // Preserve and apply final section properties at document reading ends.
                     ReadGlobalSectPr(true);
                 }
@@ -483,7 +483,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 }
             }
 
-            // WORDSNET-10436 <w:br> element might be read at the end of the body, so need to add new paragraph to write it.
+            // FIX 10436. <w:br> element might be read at the end of the body, so need to add new paragraph to write it.
             if (XmlReader.RunTextBuilder.Length > 0)
                 FlushRun(Document);
         }
@@ -535,11 +535,11 @@ namespace Aspose.Words.RW.Docx.Reader
         public override IEmbeddedObject GetEmbeddedObject(string id)
         {
             OpcPackagePart olePart = GetRelationshipTargetPart(id);
-            // WORDSNET-Defect 1581. We should check the presence of OLE object data before preceding.
+            // FIX Defect 1581. We should check the presence of OLE object data before preceding.
             if (olePart == null)
                 return null;
 
-            // WORDSNET-15758 System.InvalidCastException is thrown while loading DOC file.
+            // FIX 15758 - System.InvalidCastException is thrown while loading DOC file.
             // One OLE package may be referred more than once in document. Need to reset position.
             olePart.Stream.Position = 0;
 
@@ -609,8 +609,19 @@ namespace Aspose.Words.RW.Docx.Reader
 
                     contentType = OpcContentType.ImagePng;
                     imagePart.Stream.Position = 0;
-                    using (Stream imagePartStream = CompressedData.GetStream(imagePart.Stream))
-                        binData = BitmapUtilPal.ConvertMetafileToBitmapUsingGdiPlus(imagePartStream, resolution, false, null);
+                    try
+                    {
+                        using (Stream imagePartStream = CompressedData.GetStream(imagePart.Stream))
+                            binData = BitmapUtilPal.ConvertMetafileToBitmapUsingGdiPlus(imagePartStream, resolution, false, null);
+                    }
+                    catch (CantCreateBitmapException)
+                    {
+                        // Only the .NET Framework build can rasterize a metafile (through GDI+). Everywhere else the caller
+                        // asked for something that cannot be done, and has to be told so: the picture readers swallow
+                        // ordinary failures, which would silently lose the image.
+                        throw new NotSupportedException(
+                            "LoadOptions.ConvertMetafilesToPng is not supported on this platform: there is no metafile renderer to convert WMF and EMF images with.");
+                    }
                 }
                 else
                 {
@@ -639,7 +650,7 @@ namespace Aspose.Words.RW.Docx.Reader
             }
             else
             {
-                // WORDSNET-8253 The document contains rels with Target="NULL"
+                // AN FIX 8253 - The document contains rels with Target="NULL"
                 // I found nothing about such target in DOCX specification,
                 // but I suppose MS Word consider such target as noimage, or just ignore it
                 // let's load NoImage if we encounter such Target of an image
@@ -676,7 +687,7 @@ namespace Aspose.Words.RW.Docx.Reader
         {
             OpcRelationship rel = mXmlReader.Part.Rels.GetById(src);
 
-            // WORDSNET-23938 Resilience for missing relationship part.
+            // FIX 23938. Resilience for missing relationship part.
             return (rel == null) || rel.IsExternal;
         }
 

@@ -275,7 +275,7 @@ namespace Aspose.Words.RW.Nrx
                     return ParagraphAlignment.Justify;
                 case "distribute": 
                     return ParagraphAlignment.Distributed;
-                // WORDSNET-4870 Arabic alignment roundtrip support. See TestJira4870 for details.
+                // FIX 4870. Arabic alignment roundtrip support. See TestJira4870 for details.
                 case "lowKashida": 
                 case "low-kashida":
                     return ParagraphAlignment.ArabicLowKashida;
@@ -306,7 +306,7 @@ namespace Aspose.Words.RW.Nrx
                 case ParagraphAlignment.Right: return (isIsoStrict) ? "end" : "right";
                 case ParagraphAlignment.Justify: return "both";
                 case ParagraphAlignment.Distributed: return "distribute";
-                // WORDSNET-4870 Arabic alignment roundtrip support.
+                // FIX 4870. Arabic alignment roundtrip support.
                 case ParagraphAlignment.ArabicLowKashida: return isDocx ? "lowKashida" : "low-kashida";
                 case ParagraphAlignment.ArabicMediumKashida: return isDocx ? "mediumKashida" : "medium-kashida";
                 case ParagraphAlignment.ArabicHighKashida: return isDocx ? "highKashida" : "high-kashida";

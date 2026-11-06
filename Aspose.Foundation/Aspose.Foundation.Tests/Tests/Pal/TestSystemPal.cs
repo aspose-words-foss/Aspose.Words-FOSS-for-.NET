@@ -13,7 +13,7 @@ namespace Aspose.Tests.Pal
     public class TestSystemPal
     {
         /// <summary>
-        /// WORDSJAVA-1936 - Image not visible in exported HTML
+        /// WORDSJAVA-1936 Image not visible in exported HTML
         /// The document in the jira task contains an image and broken URL (unavailable now) from which this image was loaded.
         /// Aspose.Words is trying to download an image from the Internet before and only if it's not available,
         /// it uses the image from the document's resources. To complete all steps properly, an exception should be raised

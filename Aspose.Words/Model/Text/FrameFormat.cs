@@ -137,7 +137,7 @@ namespace Aspose.Words
                 return true;
 
             // Also it seems that FrameWrapType other than Inline makes floater as well.
-            // WORDSNET-6396 Always treat drop capitals as frames.
+            // DM FIX 6396: Always treat drop capitals as frames.
             WrapType wrapType = (WrapType)attrs.FetchParaAttr(ParaAttr.FrameWrapType);
             DropCapPosition dropCapPosition = (DropCapPosition)attrs.FetchParaAttr(ParaAttr.DropCapPosition);
 

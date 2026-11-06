@@ -63,7 +63,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 customPart.ContentType = opcPart.ContentType;
                 customPart.Data = StreamUtil.CopyStreamToByteArray(opcPart.Stream);
 
-                // WORDSNET-10389 Custom parts can has relationships with another parts recursively.
+                // FIX 10389. Custom parts can has relationships with another parts recursively.
                 if (opcPart.Rels != null)
                     foreach (OpcRelationship childRel in opcPart.Rels)
                     {

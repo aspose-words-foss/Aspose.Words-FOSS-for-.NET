@@ -256,7 +256,7 @@ namespace Aspose.Words.Lists
         {
             // RK This looks like needs rethought and simplification.
 
-            // WORDSNET-3944 Label font does not match in DOC and PDF.
+            // FIX 3944 - Label font does not match in DOC and PDF.
             // RK I don't fully understand the algorithm to resolve this attribute in MS Word,
             // just trying to do what MS Word seems to do.
 
@@ -291,11 +291,11 @@ namespace Aspose.Words.Lists
             }
 
             // 2. If the attribute is not obtained above, get it from the paragraph style.
-            // Here we have some problem with attribute resolution. WORDSNET-9953.
-            // WORDSNET-10833 The problem occurred because paragraph style is list style and does not have Font.
+            // Here we have some problem with attribute resolution. See #9953.
+            // FIX 10833. The problem occurred because paragraph style is list style and does not have Font.
             if (mPara.ParagraphStyle.Font != null)
             {
-                // WORDSNET-15348 It seems that the underline attribute is never applied from the paragraph to the list label.
+                // FIX 15348 - It seems that the underline attribute is never applied from the paragraph to the list label.
                 if (key != FontAttr.Underline)
                     return mPara.ParagraphStyle.Font.FetchAttr(key);
             }
@@ -361,7 +361,7 @@ namespace Aspose.Words.Lists
             // DM Neither should Hidden.
             result.Remove(FontAttr.Hidden);
 
-            // WORDSNET-6782 List labels ignore shading.
+            // FIX 6782 List labels ignore shading.
             result.Remove(FontAttr.Shading);
 
             // expandListLevelFormatting is false when GetExpandedRunPr() is called for list label separators.
@@ -387,7 +387,7 @@ namespace Aspose.Words.Lists
 
                 if (listLevel.RunPr.Contains(FontAttr.Istd))
                 {
-                    // WORDSNET-14864 Word takes font size from Normal style if Istd present in level properties.
+                    // FIX 14864. Word takes font size from Normal style if Istd present in level properties.
                     Style styleNormal = mPara.Document.Styles.GetBySti(StyleIdentifier.Normal, false);
 
                     if (styleNormal != null)

@@ -39,7 +39,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                     }
                     case "date":
                     case "createdate":  // WML
-                        // WORDSNET-23812 Word ignores TimeZone in timestamp of revisions.
+                        // FIX 23812. Word ignores TimeZone in timestamp of revisions.
                         mDate = FormatterPal.XmlToDateTimeIgnoreTimeZone(xmlReader.Value);
                         break;
                     case "name":

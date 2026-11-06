@@ -757,7 +757,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14046
+        /// Relates to WORDSNET-14046.
         /// Tests that content of adjacent cell in not joined to be replaced.
         /// </summary>
         [Test]
@@ -874,7 +874,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Related to WORDSNET-16189
+        /// Related to WORDSNET-16189.
         /// Tests FindReplaceIndexer for GroupShape.
         /// </summary>
         [Test]
@@ -888,7 +888,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        ///  WORDSNET-15840 ReplacingArgs.Replacement returns incorrect value.
+        ///  WORDSNET-15840. ReplacingArgs.Replacement returns incorrect value.
         ///  Added replacement option to preserve meta-characters beginning with "&amp;".
         /// </summary>
         [Test]
@@ -898,7 +898,7 @@ namespace Aspose.Words.Tests.Unified
             DocumentBuilder builder = new DocumentBuilder(doc);
             builder.Write("text");
 
-            // WORDSNET-20266 Obsolete FindReplaceOptions.PreserveMetaCharacters option removed.
+            // FIX 20266. Obsolete FindReplaceOptions.PreserveMetaCharacters option removed.
             // & character should be escaped.
             doc.Range.Replace("text", @"&&ldquo;");
             Assert.That(doc.GetText(), Is.EqualTo("&ldquo;\f"));
@@ -929,7 +929,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Relates to WORDSNET-16217
+        /// Relates to WORDSNET-16217.
         /// Tests Replace without Regex.
         /// </summary>
         [Test]
@@ -1243,7 +1243,7 @@ namespace Aspose.Words.Tests.Unified
 
         /// <summary>
         /// WORDSNET-20186 Document.Range.Replace regex string anchors not working.
-        /// Duplicates WORDSNET-20212
+        /// Duplicates WORDSNET-20212.
         /// </summary>
         [Test]
         public void Test20186()
@@ -1309,7 +1309,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-21588
+        /// Relates to WORDSNET-21588.
         /// Checks various combinations of anchors with multiline regex.
         /// </summary>
         [TestCase("b", 2)]
@@ -1772,7 +1772,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// The replacing callback method for WORDSNET-22814
+        /// The replacing callback method for WORDSNET-22814.
         /// </summary>
         [JavaDelete("Jdk16 did not support group matching with string")]
         private class Test22814ReplacingCallback : IReplacingCallback
@@ -1790,7 +1790,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// The replacing callback method for WORDSNET-21588
+        /// The replacing callback method for WORDSNET-21588.
         /// </summary>
         private class Test21588ReplacingCallback : IReplacingCallback
         {

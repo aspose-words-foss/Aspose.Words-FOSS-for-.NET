@@ -27,7 +27,7 @@ namespace Aspose.Words.RW.Nrx.Writer
         /// </summary>
         internal void WriteFldChar(FieldChar fieldChar)
         {
-            // WORDSNET-22185 Skip field chars in a hyperlink field code.
+            // FIX 22185 - Skip field chars in a hyperlink field code.
             if (SkipThisInline && (TopFieldChar != fieldChar.GetField().Start))
                 return;
 
@@ -248,7 +248,7 @@ namespace Aspose.Words.RW.Nrx.Writer
                 return IsInsideFieldCode &&
                     IsHyperlink(TopFieldChar) &&
                     CanWriteAsHyperlink(TopFieldChar) &&
-                    // WORDSNET-21886 Do not skip display text for nested hyperlinks.
+                    // FIX 21886 - Do not skip display text for nested hyperlinks.
                     TopFieldChar.NodeType == NodeType.FieldStart;
             }
         }

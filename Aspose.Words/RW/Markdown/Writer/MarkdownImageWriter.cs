@@ -64,7 +64,7 @@ namespace Aspose.Words.RW.Markdown.Writer
             if (!MarkupLanguageShapeWriter.IsShapeRenderable(shape))
                 return false;
 
-            // WORDSNET-22787 We don't want to get NoImage as an output, just leave inaccessible SourceFullName unchanged.
+            // FIX 22787. We don't want to get NoImage as an output, just leave inaccessible SourceFullName unchanged.
             if ((shape.Document.ResourceLoadingCallback == null) && !IsImageAccessible(shape))
             {
                 mShape = shape;

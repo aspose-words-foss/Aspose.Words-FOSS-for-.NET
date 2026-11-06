@@ -16,7 +16,7 @@ namespace Aspose.Words.Tests.Unified
     public class TestSections : UnifiedTestsBase
     {
         /// <summary>
-        /// WORDSNET-1474 Setting PaperSize to Custom throws an exception.
+        /// Defect 1474 - Setting PaperSize to Custom throws an exception.
         /// </summary>
         [Test]
         public void TestDefect1474()
@@ -40,7 +40,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-4254 “NullReferenceException” occurs when try to save document with empty section.
+        /// Defect 4254 (fixed) - “NullReferenceException” occurs when try to save document with empty section.
         /// </summary>
         [Test]
         [TestCaseSource("DefaultTestScenarios")]

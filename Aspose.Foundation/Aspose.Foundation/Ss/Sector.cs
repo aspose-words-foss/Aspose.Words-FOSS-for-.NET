@@ -25,7 +25,7 @@ namespace Aspose.Ss
         /// </summary>
         internal static long SectorToOffset(uint sect, bool isNormalSector)
         {
-            // Casting to uint added to resolve WORDSJAVA-2007 and WORDSJAVA-2014:
+            // Casting to uint added to resolve WORDJAVA-2007 and WORDSJAVA-2014:
             // This method used to calculate Stream Position. But AWJ uses ms MemoryStream internally 
             // when a doc is loaded from Java's InputStream. And the position in the MemoryStream  
             // should be smaller than int.Max-1.

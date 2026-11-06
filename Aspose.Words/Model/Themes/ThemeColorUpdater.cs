@@ -101,7 +101,7 @@ namespace Aspose.Words.Themes
                 OfficeColor.Resolve(themeColor, runPr[FontAttr.ThemeTint], runPr[FontAttr.ThemeShade], theme);
 
             // Don't want to update colors too often so let some threshold.
-            // WORDSNET-16424 Do not update color when resolved color is empty.
+            // FIX 16424. Do not update color when resolved color is empty.
             if ((newColor != null) && (!newColor.IsEmpty) && (MaxComponentDelta(runPr.Color, newColor) > 3))
                 runPr.Color = newColor;
         }

@@ -67,7 +67,7 @@ namespace Aspose
         }
 
         /// <summary>
-        /// WORDSNET-871 The object.Equals(object) always returns false if args are enum and/or int.
+        /// FIX 871. The object.Equals(object) always returns false if args are enum and/or int.
         /// Use casting to int to compare enums and ints.
         /// </summary>
         public static bool EnumOrIntEquals(object objA, object objB)

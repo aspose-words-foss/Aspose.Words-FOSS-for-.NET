@@ -115,14 +115,14 @@ namespace Aspose.Words.RW.Docx.Reader
                 case "altChunk":
                     DocxAltChunkReader.Read(reader);
                     break;
-                // WORDSNET-10436 <w:br> element inside body element. Read it and when new paragraph will be read, insert it there, as MSW does.
+                // FIX 10436. <w:br> element inside body element. Read it and when new paragraph will be read, insert it there, as MSW does.
                 case "br":
                     xmlReader.RunTextBuilder.Append(NrxRunReaderBase.ReadBreak(xmlReader, new RunPr()));
                     break;
-                // WORDSNET-13091 The w:pict element is directly in the w:body element. Cover it with a new paragraph and
+                // FIX 13091. The w:pict element is directly in the w:body element. Cover it with a new paragraph and
                 // run like MS Word does.
                 case "pict":
-                // WORDSNET-22916 A w:drawing element is located directly in a w:body element. Fix it in the same way as
+                // FIX 22916. A w:drawing element is located directly in a w:body element. Fix it in the same way as
                 // for 'pict'.
                 case "drawing":
                     CompositeNode savedContainer = null;
@@ -144,7 +144,7 @@ namespace Aspose.Words.RW.Docx.Reader
 
                     break;
                 case "sectPr":
-                    // WORDSNET-17627 w:sectPr element is directly in w:document element.
+                    // FIX 17627. w:sectPr element is directly in w:document element.
                     reader.ReadGlobalSectPr(false);
                     break;
                 default:

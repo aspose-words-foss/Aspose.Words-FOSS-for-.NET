@@ -46,7 +46,7 @@ namespace Aspose.Words.Tests.Fields
         }
 
         /// <summary>
-        /// WORDSNET-602 Throws when setting result of a DOCPROPERTY field that does not have a separator.
+        /// Defect 602 (fixed) - Throws when setting result of a DOCPROPERTY field that does not have a separator.
         /// </summary>
         [Test]
         public void TestDocPropertyNoSeparator()
@@ -64,7 +64,7 @@ namespace Aspose.Words.Tests.Fields
 
 
         /// <summary>
-        /// WORDSNET-4290 DOCPROPERTY fields related to DateTime are not updated correctly.
+        /// Jira 4290 (fixed) - DOCPROPERTY fields related to DateTime are not updated correctly.
         /// </summary>
         /// <remarks>
         /// It is unable to test weather value of the date/time document property is converted from UTC to

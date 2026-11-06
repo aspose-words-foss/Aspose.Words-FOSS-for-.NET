@@ -116,7 +116,7 @@ namespace Aspose.Common
                 gRandomGenerator = CryptoUtilPal.CreateRandomGenerator(DigestAlgorithm.Sha256);
                 if (!gTestMode)
                 {
-                    // WORDSNET-17450 Add seed to ensure random bytes are different every time it is generated.
+                    // FIX 17450. Add seed to ensure random bytes are different every time it is generated.
                     byte[] seed = SecureRandom.GetSeed(length);
                     gRandomGenerator.AddSeedMaterial(seed);
                 }

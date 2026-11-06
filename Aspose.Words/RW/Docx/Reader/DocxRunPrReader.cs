@@ -34,7 +34,7 @@ namespace Aspose.Words.RW.Docx.Reader
 
             if (reader.LoadOptions.SkipFormatting)
             {
-                // WORDSNET-13301 Text that appears directly in an rPr element was not extracted.
+                // FIX 13301. Text that appears directly in an rPr element was not extracted.
                 ReadTextElementsOnly(reader, runPr);
                 return;
             }
@@ -183,7 +183,7 @@ namespace Aspose.Words.RW.Docx.Reader
                     runPr.SetAttr(FontAttr.Outline, xmlReader.ReadBoolExVal());
                     break;
                 case "shadow":
-                    // WORDSNET-5431 Ignore w14 markup for shadow.
+                    // FIX 5431. Ignore w14 markup for shadow.
                     if (xmlReader.NamespaceURI != DocxNamespaces.GetNamespace(
                             DocxNamespace.W14Markup,
                             complianceInfo.Compliance == OoxmlComplianceCore.IsoStrict))
@@ -215,7 +215,7 @@ namespace Aspose.Words.RW.Docx.Reader
                     break;
                 case "w":
                 {
-                    // WORDSNET-18712 Empty tag should be ignored, not thrown upon.
+                    // FIX-18712. Empty tag should be ignored, not thrown upon.
                     string value = xmlReader.ReadVal();
                     if (StringUtil.HasChars(value))
                         runPr.SetAttr(FontAttr.Scaling, NrxXmlReader.XmlToPercent(value, complianceInfo));
@@ -462,7 +462,7 @@ namespace Aspose.Words.RW.Docx.Reader
 
         private static void ReadRunPrColor(NrxXmlReader xmlReader, RunPr runPr)
         {
-            // WORDSNET-23566 Remove color-related attributes that may have already been read before to mimic Word.
+            // FIX 23566. Remove color-related attributes that may have already been read before to mimic Word.
             runPr.Remove(FontAttr.Color);
             runPr.Remove(FontAttr.ThemeColor);
             runPr.Remove(FontAttr.ThemeShade);

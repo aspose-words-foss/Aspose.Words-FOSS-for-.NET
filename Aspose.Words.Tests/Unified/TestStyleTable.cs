@@ -378,7 +378,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// WORDSNET-21796, case 4 Disabled First Row conditional style was applied to a table, if
+        /// WORDSNET-21796 case 4 Disabled First Row conditional style was applied to a table, if
         /// <see cref="TablePr.HeadingFormat"/> is <c>true</c> for the first row(s) of it.
         /// </summary>
         [Test]

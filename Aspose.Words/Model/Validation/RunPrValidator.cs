@@ -44,7 +44,7 @@ namespace Aspose.Words.Validation
             {
                 CollectFontNames(runPr);
 
-                // WORDSNET-9373 Collect font names also inside format revisions.
+                // FIX 9373. Collect font names also inside format revisions.
                 if (runPr.HasFormatRevision)
                     CollectFontNames((RunPr)runPr.FormatRevision.RevPr);
             }

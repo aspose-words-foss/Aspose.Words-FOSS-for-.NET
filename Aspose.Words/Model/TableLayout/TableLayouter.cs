@@ -62,7 +62,7 @@ namespace Aspose.Words.TableLayout
                 SetCellWidths();
             }
 
-            // WORDSNET-6423 The problem occurs because there was a lot of useless layout updates for each nested table.
+            // FIX 6423 - The problem occurs because there was a lot of useless layout updates for each nested table.
             // To fix this issue we suppress the useless layout updates for the nested tables.
             // There is one top-level cascade layout update for the nested tables now.
             if (!mSuppressNestedTablesUpdates)
@@ -660,7 +660,7 @@ namespace Aspose.Words.TableLayout
                 case NodeType.System:
                     if (tableContainer is FootnoteSeparator)
                     {
-                        // WORDSNET-13165 tables can be present in separators.
+                        // JIRA 13165: tables can be present in separators.
 
                         // Actually, the same separator may be used in different sections.
                         // But it seems MS Word always uses the first section width,
@@ -708,7 +708,7 @@ namespace Aspose.Words.TableLayout
             double minimalColumnWidth = ConvertUtilCore.TwipToPoint(availableWidthTwips);
 
             TextColumnCollection columns = pageSetup.TextColumns;
-            // WORDSNET-22176 Even if there is only one column,
+            // WORDSNET-22176: Even if there is only one column,
             // it may still have a width specified which is different from the available width between margins and gutter.
             if (columns == null || columns.Count < 1)
                 return minimalColumnWidth;
@@ -819,7 +819,7 @@ namespace Aspose.Words.TableLayout
                 ReducePercent();
             }
 
-            // WORDSNET-7805 Round widths of columns to whole numbers of twips. Further processing of columns is done
+            // WORDSNET-7805: Round widths of columns to whole numbers of twips. Further processing of columns is done
             // in whole twips, and so refusing to round the widths leads to misaligned columns and unstable layout due to 
             // accumulation of fractional width parts.
             RoundWidthsToWholeTwips();
@@ -1239,7 +1239,7 @@ namespace Aspose.Words.TableLayout
         /// <remarks>
         /// Returns null if the table doesn't contain such a cell.
         /// Unlike <see cref="Table.GetCell"/>, the method takes grid spans into account.
-        /// Grid span handling was introduced per WORDSNET-13177
+        /// Grid span handling was introduced per WORDSNET-13177.
         /// </remarks>
         [JavaConvertCheckedExceptions]
         private static Cell GetCellUsingGridSpans(Table table, int columnIndex, int rowIndex)

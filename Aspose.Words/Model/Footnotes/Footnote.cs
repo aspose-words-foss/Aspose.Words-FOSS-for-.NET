@@ -99,7 +99,7 @@ namespace Aspose.Words.Notes
             }
         }
 
-        // WORDSNET-4993 Holds user defined custom reference mark for non-autonumbered footnotes.
+        //FIX 4993: Holds user defined custom reference mark for non-autonumbered footnotes.
         /// <summary>
         /// Gets/sets custom reference mark to be used for this footnote.
         /// Default value is <b>empty string</b><ms> (<see cref="string.Empty"/>)</ms>, meaning auto-numbered footnotes are used.

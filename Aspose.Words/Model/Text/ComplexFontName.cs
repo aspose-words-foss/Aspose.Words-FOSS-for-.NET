@@ -33,7 +33,7 @@ namespace Aspose.Words
         /// <param name="name">Font name. Can not be null.</param>
         internal static ComplexFontName FromName(string name)
         {
-            // WORDSNET-23252 Seems Word always truncates too long font name.
+            // FIX 23252. Seems Word always truncates too long font name.
             return new ComplexFontName(
                 (name.Length > FontInfo.MaxFontNameLength)
                     ? name.Substring(0, FontInfo.MaxFontNameLength)

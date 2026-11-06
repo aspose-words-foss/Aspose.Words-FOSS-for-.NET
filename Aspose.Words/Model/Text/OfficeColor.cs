@@ -12,7 +12,7 @@ namespace Aspose.Words
     /// into RGB color (FontAttr.Color).
     /// </summary>
     /// <remarks>
-    /// This is not full fix but just temporary solution to satisfy ES WORDSNET-9737
+    /// This is not full fix but just temporary solution to satisfy ES WORDSNET-9737.
     /// 
     /// This class is first stage template for rework similar to WORDSNET-3312 i.e 
     /// I want to combine Color, ThemeColor, ThemeTint and ThemeShade attributes into one complex attribute

@@ -36,7 +36,7 @@ namespace Aspose.Ss.Property
             mClsid = new Guid(reader.ReadBytes(16));
             int sectionCount = reader.ReadInt32();    //this is specified as reserved in MSDN.
 
-            // WORDSNET-7686 Writers of property sets should set this value to 1; readers of property sets should ensure that this value is at least 1.
+            // FIX 7686 Writers of property sets should set this value to 1; readers of property sets should ensure that this value is at least 1.
             // An exception to this guideline is that, for The DocumentSummaryInformation and UserDefined Property Sets, this value may be 2.
             // Any other value means that property set is corrupted.
             if((sectionCount < 0) || (sectionCount > maxSections))

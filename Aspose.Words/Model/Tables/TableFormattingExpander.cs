@@ -26,7 +26,7 @@ namespace Aspose.Words.Tables
                 switch (n.NodeType)
                 {
                     case NodeType.Row:
-                        // WORDSNET-20118 Added Clone() here and below to get unique objects after the first expand/restore.
+                        // FIX-20118. Added Clone() here and below to get unique objects after the first expand/restore.
                         Row row = (Row)n;
                         TablePr savedRowAttributes = (TablePr)((Row)n).TablePr.SysDirectAttrs.Clone();
                         // Dmatv: as a side effect of restoring the attributes saved before validator,
@@ -313,7 +313,7 @@ namespace Aspose.Words.Tables
             // Save direct attrs. Don't add this para to ExpandedNodes array because it was added in ExpandParaPr.
             para.ParagraphBreakRunPr.SysDirectAttrs = para.ParagraphBreakRunPr.Clone();
 
-            // WORDSNET-24396 When there is no revision in direct properties, it still can be found in
+            // FIX 24396. When there is no revision in direct properties, it still can be found in
             // inherited ones. This means we should use Revised flag, otherwise we will get wrong
             // attributes from the original properties.
             RunPrExpandFlags expFlag = RunPrExpandFlags.NoTableStyle;
@@ -324,8 +324,8 @@ namespace Aspose.Words.Tables
             // Table style is already expanded so use appropriate flag.
             para.ExpandParagraphBreakRunPr(newRunPr, expFlag);
 
-            // WORDSNET-24396 Apply formatting revision just as we do it already
-            // in the related WORDSNET-23975 and WORDSNET-24237 in ExpandRunPr().
+            // FIX 24396. Apply formatting revision just as we do it already
+            // in the related FIX 23975 and FIX 24237 in ExpandRunPr().
             if (newRunPr.HasFormatRevision)
             {
                 RunPr revRunPr = (RunPr)newRunPr.FormatRevision.RevPr;
@@ -357,11 +357,11 @@ namespace Aspose.Words.Tables
             // Paragraph and character styles and direct formatting.
             // Table style is already expanded so use appropriate flag.
             RunPrExpandFlags expFlag = RunPrExpandFlags.NoTableStyle;
-            // WORDSNET-16276 Word ignores the "Hyperlink" style when the run locates inside TOC field.
+            // FIX 16276 - Word ignores the "Hyperlink" style when the run locates inside TOC field.
             if (mIsInTocField)
                 expFlag |= RunPrExpandFlags.IgnoreHyperlinkCharStyle;
 
-            // WORDSNET-24396 When there is no revision in direct properties, it still can be found in
+            // FIX 24396. When there is no revision in direct properties, it still can be found in
             // inherited ones. This means we should use Revised flag, otherwise we will get wrong
             // attributes from the original properties.
             if (!run.RunPr.HasFormatRevision)
@@ -369,13 +369,13 @@ namespace Aspose.Words.Tables
 
             run.ExpandRunPr(newRunPr, expFlag);
 
-            // WORDSNET-23975 Apply formatting revision.
+            // FIX 23975. Apply formatting revision.
             if (newRunPr.HasFormatRevision)
             {
                 RunPr revRunPr = (RunPr)newRunPr.FormatRevision.RevPr;
                 run.ExpandRunPr(revRunPr, expFlag | RunPrExpandFlags.Revised);
 
-                // WORDSNET-24237 Need to collapse revised properties here.
+                // FIX 24237. Need to collapse revised properties here.
                 revRunPr.Collapse(run.RunPr);
                 revRunPr.RemoveIgnorableOnCollapseValues();
             }
@@ -395,7 +395,7 @@ namespace Aspose.Words.Tables
             mIsApplyRowBand = ((options & TableStyleOptions.RowBands) != 0) && (mRowBandSize > 0);
             mIsApplyColBand = ((options & TableStyleOptions.ColumnBands) != 0) && (mColBandSize > 0);
 
-            // WORDSNET-27004 Despite of table can have StyleLook with FirstRow, LastRow, etc turned on
+            // FIX 27004. Despite of table can have StyleLook with FirstRow, LastRow, etc turned on
             // table style itself can have no formatting defined for these conditions.
             // Word treats it as formatting is off for the condition.
             // Note we should apply corner cells as recently i.e relay on TableStyleLook.
@@ -406,7 +406,7 @@ namespace Aspose.Words.Tables
             mIsApplySW = mIsApplyLastRow && mIsApplyFirstCol;
             mIsApplySE = mIsApplyLastRow && mIsApplyLastCol;
 
-            // WORDSNET-21775 If 'Use Word 2002 Table Style Rules' option is on,
+            // FIX 21775. If 'Use Word 2002 Table Style Rules' option is on,
             // table style for the nwCell should not be applied,
             // despite the firstRow and the firstColumn is enabled in the tblLook.
             if (mTable.Document.FetchDocumentOrGlossaryMain().CompatibilityOptions.UseWord2002TableStyleRules)
@@ -540,7 +540,7 @@ namespace Aspose.Words.Tables
         private int DataRowIndex
         {
             // MS Word starts applying Odd/Even Banded Rows styles to rows located after header rows.
-            // WORDSNET-20751, 21796. MS Word excludes rows marked as repeated on every new page (mIsHeadingRow) from banding
+            // FIX 20751, 21796. MS Word excludes rows marked as repeated on every new page (mIsHeadingRow) from banding
             // regardless of whether the First Row conditional style is enabled or not. Do the same.
             get { return (mIsApplyFirstRow || mIsHeadingRow) ? mRowIndex - mHeadingRowCount : mRowIndex; }
         }

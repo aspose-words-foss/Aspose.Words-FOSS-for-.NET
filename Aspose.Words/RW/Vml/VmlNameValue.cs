@@ -20,7 +20,7 @@ namespace Aspose.Words.RW.Vml
             if (nameValue.Length < 2)
                 return null;
 
-            // WORDSNET-25533 Property names are case-insensitive and we convert them all to lower case for convenience.
+            // FIX 25533. Property names are case-insensitive and we convert them all to lower case for convenience.
             // Property values are case-insensitive too, except for ID values (used by "mso-next-textbox") and the "font-family"
             // property value (font family name).
             // Another property with a case sensitive value is "font" but MS Word doesn't load font family from that property

@@ -177,7 +177,7 @@ namespace Aspose.Words
         /// </remarks>
         public RevisionGroup Group
         {
-            // WORDSNET-18418 Added property Group.
+            // FIX 18418. Added property Group.
             get
             {
                 if (RevisionType == RevisionType.StyleDefinitionChange)

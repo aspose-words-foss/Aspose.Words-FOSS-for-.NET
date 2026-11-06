@@ -57,7 +57,6 @@
 	</ItemGroup>
 	<ItemGroup Condition="'$(TargetFramework)' == 'net462'">
 		<Reference Include="System" />
-		<Reference Include="System.Data" />
 		<Reference Include="System.Drawing" />
 		<Reference Include="System.Windows.Forms" />
 		<Reference Include="System.Xml" />
@@ -118,11 +117,7 @@
 		<None Include="Tests\Collections\Auto\Templates\TestList.cs" />
 		<None Include="Tests\Collections\Auto\Templates\TestStack.cs" />
 		<Compile Include="Tests\Bidi\TestBidiAlgorithm.cs" />
-		<Compile Include="Tests\Bidi\TestNBidi.cs" />
-		<Compile Include="Tests\Bidi\TestNBidiArabicShaping.cs" />
-		<Compile Include="Tests\Bidi\TestNBidiSimple.cs" />
 		<Compile Include="Tests\Bidi\TestBidiAlgorithmConformance.cs" />
-		<Compile Include="Tests\Bidi\TestUnicodeCharacterDataResolver.cs" />
 		<Compile Include="Tests\Collections\Auto\TestByteList.cs" />
 		<Compile Include="Tests\Collections\Auto\TestCharList.cs" />
 		<Compile Include="Tests\Collections\Auto\TestCharToObjDictionary.cs" />
@@ -147,8 +142,7 @@
 		<Compile Include="Tests\Collections\Auto\TestStringToObjDictionary.cs" />
 		<Compile Include="Tests\Collections\Auto\TestStringToIntDictionary.cs" />
 		<Compile Include="Tests\Drawing\TestDrColorMatrix.cs" />
-		<Compile Include="Tests\Drawing\TestDrMatrix.cs" />
-		<Compile Include="Tests\Drawing\TestDrMatrixOptimizations.cs" />
+		<Compile Include="Tests\Drawing\TestGeometryUtil.cs" />
 		<Compile Include="Tests\Fonts\OpenTypeFontsComparer.cs" />
 		<Compile Include="Tests\Fonts\TestEot.cs" />
 		<Compile Include="Tests\Fonts\TestFontUtil.cs" />

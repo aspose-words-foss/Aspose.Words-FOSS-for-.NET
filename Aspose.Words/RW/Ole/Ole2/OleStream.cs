@@ -108,7 +108,7 @@ namespace Aspose.Words.RW.Ole.Ole2
                 MonikerBase moniker;
                 if (UriUtil.IsHrefWithScheme(mPath))
                 {
-                    // WORDSNET-16067 If link to URI resources, MS Word inserts UrlMoniker
+                    // FIX 16067. If link to URI resources, MS Word inserts UrlMoniker
                     moniker = new UrlMoniker(mPath);
                 }
                 else

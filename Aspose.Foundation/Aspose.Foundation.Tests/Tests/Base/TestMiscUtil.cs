@@ -13,7 +13,6 @@ using Aspose.Drawing;
 using Aspose.IO;
 using Aspose.JavaAttributes;
 using Aspose.TestFx;
-using Aspose.Zip;
 using CodePorting.Translator.Cs2Cpp;
 using NUnit.Framework;
 
@@ -68,6 +67,15 @@ namespace Aspose.Tests.Base
             Assert.That(list.GetKey(3), Is.EqualTo("license"));
         }
 
+        // Called only from the JAVA branch of the test above, so a .NET build sees no caller. Do not remove.
+        [CppSkipEntity("Aspose.csPorter for C++ doesn't support untyped collection")]
+        private static void CheckCorrectSorting(SortedList list)
+        {
+            Assert.That(list.GetKey(0), Is.EqualTo("Apple 2"));
+            Assert.That(list.GetKey(1), Is.EqualTo("Marble"));
+            Assert.That(list.GetKey(2), Is.EqualTo("apple 1"));
+            Assert.That(list.GetKey(3), Is.EqualTo("license"));
+        }
 
         /// <summary>
         /// Test that our implementation of scanning subfolders gives the same result as .NET 2.0 implementation.
@@ -212,36 +220,6 @@ namespace Aspose.Tests.Base
         }
 
         /// <summary>
-        /// Tests random number generator that is used in the Zip library.
-        /// </summary>
-        [Test]
-        [JavaDelete("Java uses it's own Zip library.")]
-        [CppSkipEntity("Cpp uses it's own Zip library.")]
-        public void TestZipRandomGenerator()
-        {
-
-#if NETSTANDARD || NET
-            System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
-#endif
-            bool has0 = false;
-            bool has1 = false;
-
-            for (int i = 0; i < 30; i++)
-            {
-                int lessThan2 = SharedUtilities.GetRandomInt(2);
-                Assert.That(lessThan2 >= 0 && lessThan2 < 2, Is.True);
-                has0 = has0 || (lessThan2 == 0);
-                has1 = has1 || (lessThan2 == 1);
-
-                int lessThan10 = SharedUtilities.GetRandomInt(10);
-                Assert.That(lessThan10 >= 0 && lessThan10 < 10, Is.True);
-            }
-
-            Assert.That(has0, Is.True);
-            Assert.That(has1, Is.True);
-        }
-
-        /// <summary>
         /// Tests the <see cref="StringUtil.Truncate"/> method.
         /// </summary>
         [TestCase(null, 0, null)]
@@ -255,25 +233,6 @@ namespace Aspose.Tests.Base
         {
             string actualResult = StringUtil.Truncate(value, lenght);
             Assert.That(actualResult, Is.EqualTo(expectedResult));
-        }
-
-        [Test, ExpectedException(typeof(InvalidOperationException))]
-        public void TestMatrixDecomposition_ZeroDeterminant()
-        {
-            DrMatrix matrix = new DrMatrix(2, 0, 0, 0, 0, 0);
-            Assert.That(matrix.Determinant, Is.EqualTo(0));
-            Assert.That(matrix.HasZeroDeterminant, Is.True);
-            // This call must throw InvalidOperationException, because matrixes with zero determinant aren't decomposable.
-            float[] coefficients = matrix.DecomposeMatrix();
-        }
-
-        [Test]
-        public void TestMatrixDecomposition()
-        {
-            Random random = new Random(DateTime.Now.Millisecond);
-
-            for (int i = 0; i < 1000000; i++)
-                CheckRandomMatrixDecomposition(random);
         }
 
         /// <summary>
@@ -313,48 +272,6 @@ namespace Aspose.Tests.Base
             int uriIndex = UriUtil.FindUri(s, 5, out uri);
             Assert.That(uri, Is.EqualTo("https://www.text.com/html/b.php"));
             Assert.That(uriIndex, Is.EqualTo(32));
-        }
-
-        private static void CheckRandomMatrixDecomposition([CodePorting.Translator.Cs2Cpp.CppArgumentKind(ArgumentKind.Reference)] Random random)
-        {
-            DrMatrix matrix = new DrMatrix();
-            matrix.Rotate(GetRandomSign(random) * (float)(random.NextDouble() * 360), MatrixOrder.Append);
-            matrix.Scale(GetRandomFloat(random), GetRandomFloat(random), MatrixOrder.Append);
-            matrix.Translate(GetRandomFloat(random), GetRandomFloat(random), MatrixOrder.Append);
-
-            // Matrixes that have zero descriminant can't be decomposed. That case is tested elsewhere.
-            if (matrix.HasZeroDeterminant)
-            {
-                return;
-            }
-
-            DrMatrix decomposedMatrix = new DrMatrix();
-            float[] decomposedMatrixValues = matrix.DecomposeMatrix();
-            decomposedMatrix.Scale(decomposedMatrixValues[0], decomposedMatrixValues[1], MatrixOrder.Append);
-            decomposedMatrix.Multiply(new DrMatrix(1, decomposedMatrixValues[2], 0, 1, 0, 0), MatrixOrder.Append);
-            decomposedMatrix.Rotate(decomposedMatrixValues[3], MatrixOrder.Append);
-            decomposedMatrix.Translate(decomposedMatrixValues[4], decomposedMatrixValues[5], MatrixOrder.Append);
-
-            PointF testPoint = new PointF(GetRandomFloat(random), GetRandomFloat(random));
-
-            PointF transfromedPointBySourceMatrix = matrix.TransformPoint(testPoint);
-            PointF transfromedPointByDecomposedMatrix = decomposedMatrix.TransformPoint(testPoint);
-
-            //Debug.WriteLine(String.Format("{0} {1} {2}", testPoint.ToString(),
-            //    transfromedPointBySourceMatrix.ToString(), transfromedPointByDecomposedMatrix.ToString()));
-
-            Assert.That(transfromedPointByDecomposedMatrix.X, Is.EqualTo(transfromedPointBySourceMatrix.X).Within(1f));
-            Assert.That(transfromedPointByDecomposedMatrix.Y, Is.EqualTo(transfromedPointBySourceMatrix.Y).Within(1f));
-        }
-
-        private static float GetRandomSign([CodePorting.Translator.Cs2Cpp.CppArgumentKind(ArgumentKind.Reference)] Random random)
-        {
-            return random.Next() % 2 == 0 ? (1) : (-1);
-        }
-
-        private static float GetRandomFloat([CodePorting.Translator.Cs2Cpp.CppArgumentKind(ArgumentKind.Reference)] Random random)
-        {
-            return (float)(GetRandomSign(random) * random.Next(1000) + random.NextDouble());
         }
 
         /// <summary>

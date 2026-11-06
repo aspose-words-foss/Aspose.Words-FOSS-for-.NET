@@ -174,7 +174,7 @@ namespace Aspose.Words.Tests.Model.FillFormat
             fill.Transparency = desiredValue;
             Assert.That(fill.Transparency, Is.EqualTo(desiredValue).Within(0.005));
 
-            // WORDSNET-25216 Need to specify color for a DML pattern fill otherwise it will not be written to
+            // FIX 25216. Need to specify color for a DML pattern fill otherwise it will not be written to
             // the output document.
             if (isNoFill && (fill.FillType == FillType.Patterned) && (markupLanguage == ShapeMarkupLanguage.Dml))
             {

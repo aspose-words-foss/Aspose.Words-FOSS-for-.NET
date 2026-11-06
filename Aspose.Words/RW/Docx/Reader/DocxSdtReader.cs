@@ -65,14 +65,14 @@ namespace Aspose.Words.RW.Docx.Reader
                         ReadSdtEndPr(reader, sdt, xmlReader);
                         break;
                     default:
-                        // RESILIENCY WORDSNET-21161 The problem occurred because there is a paragraph that is a direct child of 'std' element.
+                        // RESILIENCY FIX 21161 - The problem occurred because there is a paragraph that is a direct child of 'std' element.
                         // Earlier we ignored everything except 'sdtContent', 'sdtPr' and 'sdtEndPr',
                         // but it seems any block level element can be child of std. So read them to model.
                         if (mLevel == MarkupLevel.Block)
                         {
                             DocxReaderFactory.StoryReader.ReadChild(reader);
                         }
-                        // WORDSNET-14295 A 'pict' element is direct child of an inline-level 'sdt' element.
+                        // FIX 14295 - A 'pict' element is direct child of an inline-level 'sdt' element.
                         else if (mLevel == MarkupLevel.Inline)
                             mInlineReader.ReadChild(reader);
                         break;
@@ -247,7 +247,7 @@ namespace Aspose.Words.RW.Docx.Reader
                     case "appearance": // w15:appearance
                     {
                         complianceInfo.IsDocxExtensions = true;
-                        // WORDSNET-25278 Do not update SDT content while read appearance.
+                        // FIX 25278. Do not update SDT content while read appearance.
                         sdt.SetAppearanceInternal(DocxEnum.DocxToSdtAppearance(xmlReader.ReadVal()));
                         break;
                     }
@@ -284,7 +284,7 @@ namespace Aspose.Words.RW.Docx.Reader
             if (sdt.SdtType == SdtType.None)
                 sdt.ControlProperties = new SdtText(true);
 
-            // WORDSNET-19609 XPath of RepeatingSection should not contain indexer in last node selector.
+            // FIX 19609. XPath of RepeatingSection should not contain indexer in last node selector.
             if (sdt.IsRepeatingSection && !sdt.XmlMapping.IsEmpty)
             {
                 string xPath = RemoveLastIndexer(sdt.XmlMapping.XPath);
@@ -296,7 +296,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 }
             }
 
-            // WORDSNET-24520 Ignore checksum for all SDT types exclude rich textbox.
+            // FIX 24520. Ignore checksum for all SDT types exclude rich textbox.
             XmlMapping mapping = sdt.XmlMapping;
             if ((sdt.SdtType != SdtType.RichText) && !mapping.IsEmpty && StringUtil.HasChars(mapping.StoreItemChecksum))
                 mapping.StoreItemChecksum = null;
@@ -411,7 +411,7 @@ namespace Aspose.Words.RW.Docx.Reader
                     case "checkedState":
                     case "uncheckedState":
                     {
-                        // WORDSNET-24098 Use default attribute values while reading a checkbox properties.
+                        // FIX 24098. Use default attribute values while reading a checkbox properties.
                         string fontName = xmlReader.ReadAttribute("font", "MS Gothic");
                         string charCode = xmlReader.ReadVal();
 
@@ -527,7 +527,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 }
             }
 
-            // WORDSNET-24793 Allow empty value list item during roundtrip.
+            // FIX 24793. Allow empty value list item during roundtrip.
             SdtListItem listItem = (StringUtil.HasChars(value))
                 ? new SdtListItem(displayText, value)
                 : new SdtListItem() {DisplayText = displayText};

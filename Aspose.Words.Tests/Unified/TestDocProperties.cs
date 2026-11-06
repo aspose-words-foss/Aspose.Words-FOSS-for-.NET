@@ -69,7 +69,7 @@ namespace Aspose.Words.Tests.Unified
         /// <summary>
         /// A customer complained that Comments property does not work.
         ///
-        /// WORDSNET-3503 WordML import cannot deal with custom property names that contain Russian or Unicode characters.
+        /// FIX 3503 WordML import cannot deal with custom property names that contain Russian or Unicode characters.
         /// </summary>
         [Test]
         [TestCaseSource("DefaultTestScenarios")]
@@ -211,7 +211,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-395 Custom document properties are not saved.
+        /// Defect 395 (fixed) - Custom document properties are not saved.
         /// </summary>
         [Test]
         [TestCaseSource("DefaultTestScenarios")]
@@ -343,7 +343,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-6815 White spaces at the beginning and at the end are missed from DocumentProperty value.
+        /// Issue #6815 (fixed) - White spaces at the beginning and at the end are missed from DocumentProperty value.
         /// Avoided trimming of UserDefined properties.
         /// All other properties will be trimmed. this is needed to make all gold ExportImport tests work.
         /// </summary>
@@ -364,7 +364,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Test Jira 3721  Standard behavior of .NET collection is to throw exception on Add operation
+        /// Test Jira 3721 (Fixed) - Standard behavior of .NET collection is to throw exception on Add operation
         /// if value being added already exists.
         /// </summary>
         [Test]

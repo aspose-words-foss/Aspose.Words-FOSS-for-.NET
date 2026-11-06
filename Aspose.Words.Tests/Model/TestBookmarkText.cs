@@ -260,7 +260,7 @@ namespace Aspose.Words.Tests.Model
             Assert.That(doc.Range.Bookmarks["mark1"].Text, Is.EqualTo("1111111\r"));
             Assert.That(doc.Range.Bookmarks["mark2"].Text, Is.EqualTo("1111111\r\rbbbbbbb"));
 
-            // WORDSNET-22642 Word removes `mark1` as its both End and Start are located inside 'mark2'.
+            // FIX 22642. Word removes `mark1` as its both End and Start are located inside 'mark2'.
             doc.Range.Bookmarks["mark2"].Text = "2222222\r";
             Assert.That(doc.Range.Bookmarks.Count, Is.EqualTo(1));
             Assert.That(doc.Range.Bookmarks["mark2"].Text, Is.EqualTo("2222222\r"));

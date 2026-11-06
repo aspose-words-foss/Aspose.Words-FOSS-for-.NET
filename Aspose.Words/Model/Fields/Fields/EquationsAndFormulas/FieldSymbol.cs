@@ -40,7 +40,7 @@ namespace Aspose.Words.Fields
 
         private string GetResultText()
         {
-            // WORDSNET-11095 Field can have incorrect syntax, without character code.
+            // FIX (WORDSNET-11095): Field can have incorrect syntax, without character code.
             if (!FieldCodeCache.HasArgument(0))
                 return ErroneousResult;
 
@@ -52,7 +52,7 @@ namespace Aspose.Words.Fields
 
             if (!IsUnicode)
             {
-                // WORDSNET-12021 The symbol is considered ANSI unless the /u char is specified explicitly.
+                // FIX 12021 The symbol is considered ANSI unless the /u char is specified explicitly.
 
                 if (intCharCode > 0xFF)
                     return ErroneousResult;

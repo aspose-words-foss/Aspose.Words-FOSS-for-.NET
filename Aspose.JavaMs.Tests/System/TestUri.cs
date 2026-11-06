@@ -25,7 +25,7 @@ namespace Aspose.JavaMs.Tests.System
             Assert.That(expected, Is.EqualTo(new Uri("C:/Test.docx").LocalPath));
             Assert.That(expected, Is.EqualTo(new Uri("C:\\Test.docx").LocalPath));
 
-            // WORDSNET-785
+            // FIX 785
             Assert.That(expected, Is.EqualTo(new Uri("   file:C:/Test.docx").LocalPath));
             Assert.That(expected, Is.EqualTo(new Uri("   file:/C:/Test.docx").LocalPath));
             Assert.That(expected, Is.EqualTo(new Uri("   file://C:/Test.docx").LocalPath));
@@ -196,7 +196,7 @@ namespace Aspose.JavaMs.Tests.System
         [JavaThrows(true)]
         public void TestNet()
         {
-            Assert.That("ftp://ftp.dynabic.com/Test.docx", Is.EqualTo(new Uri("ftp://ftp.dynabic.com/Test.docx").AbsoluteUri));
+            Assert.That("ftp://ftp.example.com/Test.docx", Is.EqualTo(new Uri("ftp://ftp.example.com/Test.docx").AbsoluteUri));
         }
 
         [Test]

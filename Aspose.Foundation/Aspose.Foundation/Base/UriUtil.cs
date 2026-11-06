@@ -170,7 +170,7 @@ namespace Aspose
         /// </summary>
         public static bool IsHrefWithScheme(string href)
         {
-            // WORDSNET-17141 Path starting with "\\?\C:\" is a DOS device path.
+            // FIX 17141 - Path starting with "\\?\C:\" is a DOS device path.
             if (href.StartsWith(@"\\?\", StringComparison.Ordinal))
                 return false;
 
@@ -535,7 +535,7 @@ namespace Aspose
         /// </summary>
         public static string GetAbsoluteFileName(string masterFileName, string fileName)
         {
-            // WORDSNET-10529 Loading document from the stream results to passing here null value, when reading subDoc.
+            // FIX 10529. Loading document from the stream results to passing here null value, when reading subDoc.
             if ((masterFileName != null) && (Path.GetFileName(fileName) == fileName))
                 return Path.Combine(Path.GetDirectoryName(masterFileName), Path.GetFileName(fileName));
 
@@ -759,7 +759,7 @@ namespace Aspose
             }
             catch (UriFormatException)
             {
-                // WORDSNET-21631 Uri constructor throws on .NET 4.6 and does not throw on .NET 4.0 with specific
+                // FIX 21631: Uri constructor throws on .NET 4.6 and does not throw on .NET 4.0 with specific
                 // malformed URI string. GetComponents method throws instead on .NET 4.0.
                 return null;
             }

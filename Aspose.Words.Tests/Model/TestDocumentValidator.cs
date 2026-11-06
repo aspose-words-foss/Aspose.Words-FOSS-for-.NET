@@ -45,7 +45,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// WORDSNET-11133 (fixed) The text formatting of DrawingML is lost after converting from Docx to Pdf/HTML.
+        /// WORDSNET-11133 The text formatting of DrawingML is lost after converting from Docx to Pdf/HTML.
         /// andrnosk: The problem occurred because Dml was replaced with Vml fallback.
         /// Now after validation we still have Dml (with textboxes) in the model,
         /// and then during converting to Html ShapeRenderer converts these Dml to simple images.

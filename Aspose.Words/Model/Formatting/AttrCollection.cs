@@ -1,4 +1,4 @@
-﻿// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
+// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
 // 01/05/2005 by Roman Korchagin
 
 using System;
@@ -324,7 +324,7 @@ namespace Aspose.Words
 
                     if (srcValue is ComplexFontName)
                     {
-                        // WORDSJAVA-1127 Aspose.Words for Java consumes too much memory during PDF conversion.
+                        // FIX WORDSJAVA-1127: Aspose.Words for Java consumes too much memory during PDF conversion.
                         // ComplexFontName is immutable object so we don't need to clone it.
                         newValue = srcValue;
                     }
@@ -407,7 +407,7 @@ namespace Aspose.Words
                 }
                 else if (srcComplex is ComplexFontName)
                 {
-                    // WORDSJAVA-1127 Aspose.Words for Java consumes too much memory during PDF conversion.
+                    // FIX WORDSJAVA-1127: Aspose.Words for Java consumes too much memory during PDF conversion.
                     // ComplexFontName is immutable object so we don't need to clone it.
                     newValue = srcComplex;
                 }
@@ -522,7 +522,7 @@ namespace Aspose.Words
                     // If we have a complex attribute, we must clone.
                     if (childValue is IComplexAttr)
                     {
-                        // WORDSJAVA-1127 Aspose.Words for Java consumes too much memory during PDF conversion.
+                        // FIX WORDSJAVA-1127: Aspose.Words for Java consumes too much memory during PDF conversion.
                         // ComplexFontName is immutable object so we don't need to clone it.
                         if (!(childValue is ComplexFontName))
                         {
@@ -581,7 +581,7 @@ namespace Aspose.Words
                 case ParaAttr.Sys_FirstLineIndent97:
                 case ParaAttr.Sys_LeftIndent97:
                 case ParaAttr.Sys_RightIndent97:
-                // WORDSNET-18265 Added attribute.
+                // FIX 18265. Added attribute.
                 case WordAttrCollection.SysDirectAttrsBackup:
                     return true;
                 default:

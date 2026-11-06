@@ -326,7 +326,7 @@ namespace Aspose.Words.Revisions
             // To accept run formatting on the paragraph, apply the revision attributes.
             pBreakRunPr.AcceptFormatRevision();
 
-            // WORDSNET-22956 Do not process other than formatting revisions
+            // FIX 22956. Do not process other than formatting revisions
             // when requested to accept only formatting single revision.
             if (!context.IsSingleRevision || (context.RevisionType != RevisionType.FormatChange))
             {
@@ -353,7 +353,7 @@ namespace Aspose.Words.Revisions
             // To reject run formatting on the paragraph, remove the revision attributes.
             pBreakRunPr.RejectFormatRevision();
 
-            // WORDSNET-22956 Do not process other than formatting revisions
+            // FIX 22956. Do not process other than formatting revisions
             // when requested to reject only formatting single revision.
             if (!context.IsSingleRevision || (context.RevisionType != RevisionType.FormatChange))
             {
@@ -480,7 +480,7 @@ namespace Aspose.Words.Revisions
 
             runPr.Remove(RevisionAttr.NumberRevision);
 
-            // WORDSNET-22956 Do not process other than formatting revisions
+            // FIX 22956 Do not process other than formatting revisions
             // when requested to accept only formatting single revision.
             if (!context.IsSingleRevision || (context.RevisionType != RevisionType.FormatChange))
             {
@@ -491,9 +491,9 @@ namespace Aspose.Words.Revisions
                 //To accept a deleted/movedFrom inline, delete it. If cannot delete the inline, do it later.
                 if (NeedDeleteNodeOnAccepting(runPr, context))
                 {
-                    // WORDSNET-11175 The customer document contains mail-merge field, in which field start and
+                    // FIX 11175. The customer document contains mail-merge field, in which field start and
                     // field end nodes are marked as deleted, but field run is not. It should be deleted too.
-                    // WORDSNET-23209 Mark for deletion whole Field when accepting delete revision on any of FieldChar.
+                    // FIX 23209. Mark for deletion whole Field when accepting delete revision on any of FieldChar.
                     FieldChar fieldChar = node as FieldChar;
                     if (fieldChar != null)
                         AddDelayedField(fieldChar, context);
@@ -520,7 +520,7 @@ namespace Aspose.Words.Revisions
 
             runPr.Remove(RevisionAttr.NumberRevision);
 
-            // WORDSNET-22956 Do not process other than formatting revisions
+            // FIX 22956. Do not process other than formatting revisions
             // when requested to reject only formatting single revision.
             if (!context.IsSingleRevision || (context.RevisionType != RevisionType.FormatChange))
             {
@@ -531,7 +531,7 @@ namespace Aspose.Words.Revisions
                 //To reject an inserted/moved inline delete it. if cannot delete the inline, do it later.
                 if (NeedDeleteNodeOnRejecting(runPr, context))
                 {
-                    // WORDSNET-23209 Mark for deletion whole Field when rejecting insert revision on any of FieldChar.
+                    // FIX 23209. Mark for deletion whole Field when rejecting insert revision on any of FieldChar.
                     FieldChar fieldChar = node as FieldChar;
                     if (fieldChar != null)
                         AddDelayedField(fieldChar, context);
@@ -595,7 +595,7 @@ namespace Aspose.Words.Revisions
             // Here "FieldEnd" marked as deleted. If there is inline content which has not revision or marked as "inserted",
             // then MSW removes whole field with the content, although other content is not marked as deleted.
 
-            // WORDSNET-16242 Remove all inline content include nested fields, when "FieldEnd" element
+            // FIX 16242 - Remove all inline content include nested fields, when "FieldEnd" element
             // was added to the "Delete" revision.
             FieldBundle bundle = FieldBundle.GetFieldBundle(fieldChar);
             Field field = new Field(bundle);
@@ -698,7 +698,7 @@ namespace Aspose.Words.Revisions
             // Remove deleted/moved node.
             inline.Remove();
 
-            // WORDSNET-9525 It seems like if the content of smart tag has been deleted, the smart tag should be deleted too.
+            // FIX 9525 It seems like if the content of smart tag has been deleted, the smart tag should be deleted too.
             if (parent.NodeType == NodeType.SmartTag || parent.NodeType == NodeType.Comment)
                 RemoveEmptyParent(parent, parent.NodeType, context);
         }
@@ -760,7 +760,7 @@ namespace Aspose.Words.Revisions
                     }
                     // Check preconditions whether the current node (SDT) may be nested in the first SDT of the move
                     // range and store it in the context. Final decision about the nesting will be made after removing
-                    // child nodes of the SDTs. See the cases 7, 8 (nested) and 2 (not nested) of WORDSNET-15250
+                    // child nodes of the SDTs. See the cases 7, 8 (nested) and 2 (not nested) of WORDSNET-15250.
                     else if (IsToNestInFirstSdt(node, helper))
                     {
                         context.AddSdtNesting(
@@ -915,7 +915,7 @@ namespace Aspose.Words.Revisions
         /// Checks that row is empty considering conflicts.
         /// </summary>
         /// <remarks>
-        /// AM. WORDSNET-8664 Column is inserted and row is deleted.
+        /// AM. WORDSNET-8664. Column is inserted and row is deleted.
         /// We have some kind of conflicts here i.e cell is inserted into deleted row.
         /// This method checks this case.
         /// </remarks>

@@ -12,7 +12,12 @@ namespace Aspose.Words
 
         internal const string Family = "Aspose.Words FOSS";
 
+        // The Java edition is ported from this source with the JAVA symbol defined, so it must name itself here.
+#if JAVA
+        internal const string Platform = "Java";
+#else
         internal const string Platform = ".NET";
+#endif
 
         /// <summary>
         /// The full product name.
@@ -26,7 +31,7 @@ namespace Aspose.Words
         /// Leading zero removed from minor version.
         /// Note: Fib.cs packs the first four characters of this string, so keep the "yy.m" shape.
         /// </summary>
-        internal const string Version = "26.3.0";
+        internal const string Version = "26.4.0";
 
         /// <summary>
         /// Embed this string into all produced documents.

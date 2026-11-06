@@ -162,7 +162,7 @@ namespace Aspose.Words.Tests.Unified
 
         /// <summary>
         /// WORDSNET-25109 ZIP archive is loaded as TXT document into Aspose.Words.
-        /// Duplicates WORDSNET-24982
+        /// Duplicates WORDSNET-24982.
         /// </summary>
         [Test, ExpectedException(typeof(UnsupportedFileFormatException))]
         public void Test25109()
@@ -184,7 +184,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-25454
+        /// Relates to WORDSNET-25454.
         /// Another file that is successfully opened by Word as TXT format.
         /// </summary>
         [Test]

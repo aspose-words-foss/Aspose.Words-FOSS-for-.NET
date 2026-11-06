@@ -64,7 +64,7 @@ namespace Aspose.Words.Fields
 
             UpdateContext.JoinOldResultNodes();
 
-            // WORDSNET-7485 If temporal paragraph was inserted it need to remove it.
+            // FIX 7485: If temporal paragraph was inserted it need to remove it.
             if (mIsExtraParaWasAdded)
                 RemoveExtraParagraph();
 
@@ -91,7 +91,7 @@ namespace Aspose.Words.Fields
             DocumentBuilder builder = FieldIndexAndTablesUtil.GetDocumentBuilder(this);
             bool isExtraParaAlreadyAdded = !FieldIndexAndTablesUtil.IsFirstNonZeroLengthChild(this);
 
-            // WORDSNET-7485 Parent paragraph of the End node might be simultaneously a TOC entry.
+            // FIX 7485: Parent paragraph of the End node might be simultaneously a TOC entry.
             // In this case ParagraphTocEntry instance which will be built with such paragraph
             // will contain invalid mParagraph reference because of inserting of new paragraphs.
             // We insert temporal paragraph to separate End node and TOC entry.
@@ -219,7 +219,7 @@ namespace Aspose.Words.Fields
 
             StyleIdentifier styleIdentifier = GetStyleIdentifierForLevel(entry.Level, options.IsTableOfFigures);
 
-            // WORDSNET-18533 Remember and restore field end paragraph break font
+            // WORDSNET-18533: Remember and restore field end paragraph break font
             RunPr breakRunPr = End.ParentParagraph.ParagraphBreakRunPr.Clone();
 
             // Set the current paragraph's properties.
@@ -245,12 +245,12 @@ namespace Aspose.Words.Fields
             return true;
         }
 
-        // WORDSNET-7485 Insert extra paragraph which will be temporal parent for End node.
+        // FIX 7485: Insert extra paragraph which will be temporal parent for End node.
         private void InsertExtraParagraph(DocumentBuilder builder)
         {
             builder.MoveTo(End.NextSibling ?? End.ParentNode);
 
-            // WORDSNET-17217 Workaround. The DocumentBuilder.InsertParagraph loses ParagraphBreakRunPr.
+            // WORDSNET-17217: Workaround. The DocumentBuilder.InsertParagraph loses ParagraphBreakRunPr.
             RunPr currentParaBreakPr = builder.CurrentParagraph.ParagraphBreakRunPr.Clone();
 
             builder.EnsureAtStructuredDocumentTagEnd();
@@ -267,7 +267,7 @@ namespace Aspose.Words.Fields
             mIsExtraParaWasAdded = true;
         }
 
-        // WORDSNET-7485 Remove temporal parent paragraph of End node.
+        // FIX 7485: Remove temporal parent paragraph of End node.
         private void RemoveExtraParagraph()
         {
             Paragraph endParagraph = End.ParentParagraph;
@@ -315,7 +315,7 @@ namespace Aspose.Words.Fields
                 fieldTc = refDocTocEntry.RefTocEntry as FieldTC;
             }
 
-            // WORDSNET-23793 Only un-escape TC argument.
+            // FIX 23793 Only un-escape TC argument.
             fieldTc = fieldTc ?? (entry as FieldTC);
             if (fieldTc != null)
                 compositeModifier.AddModifier(new FieldTokenDecoderNodeModifier(fieldTc.TextRange, FieldTokenDecoderOptions.All));
@@ -438,8 +438,8 @@ namespace Aspose.Words.Fields
 
         private INodeModifier GetAttributeModifier(ITocEntry entry)
         {
-            // WORDSNET-23594 Strip duplicate direct formatting from TOC entries
-            // WORDSNET-26975 Wrong colors in TOC.
+            // FIX 23594 Strip duplicate direct formatting from TOC entries
+            // FIX 26975 - Wrong colors in TOC.
             StyleIdentifier tocStyleId = GetStyleIdentifierForLevel(entry.Level, false);
 
             return InsertHyperlinks && entry.HasBookmark
@@ -673,7 +673,7 @@ namespace Aspose.Words.Fields
             set { FieldCodeCache.SetSwitch(HideInWebLayoutSwitch, value); }
         }
 
-        // WORDSNET-7485
+        // FIX 7485
         private bool mIsExtraParaWasAdded;
 
         private const string CaptionlessTableOfFiguresLabelSwitch = "\\a";
@@ -898,7 +898,7 @@ namespace Aspose.Words.Fields
                 string separator = field.FetchDocument().FieldOptions.CustomTocStyleSeparator;
                 if (string.IsNullOrEmpty(separator))
                 {
-                    // WORDSNET-16998 Use list separators from the thread culture rather than hardcoded ones.
+                    // FIX 16998 - Use list separators from the thread culture rather than hardcoded ones.
                     separator = FormatterPal.GetListSeparatorCurrent().ToString();
                 }
 
@@ -986,7 +986,7 @@ namespace Aspose.Words.Fields
                 if (string.IsNullOrEmpty(styleName))
                     return;
 
-                if (!result.ContainsKey(styleName)) // WORDSNET-23853 Avoid adding the same style twice.
+                if (!result.ContainsKey(styleName)) // FIX 23853 Avoid adding the same style twice.
                     result.Add(styleName, styleLevel);
             }
 

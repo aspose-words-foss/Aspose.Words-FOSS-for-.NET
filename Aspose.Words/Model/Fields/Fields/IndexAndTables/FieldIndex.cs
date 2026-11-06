@@ -732,11 +732,11 @@ namespace Aspose.Words.Fields
             mWriteContext.EndWritePageNumber();
         }
 
-        internal override IBidiParagraphLevelOverride GetBidiParagraphLevelOverride()
+        internal override bool IsRtlResultParagraph()
         {
             // Experiments with MS Word show that SectPr.Bidi influences on this.
             Section parentSection = (Section)Start.GetAncestor(NodeType.Section);
-            return ConstantBidiParagraphLevelOverride.GetInstance(parentSection.SectPr.Bidi);
+            return parentSection.SectPr.Bidi;
         }
 
         /// <summary>

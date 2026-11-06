@@ -24,7 +24,7 @@ namespace Aspose.Words.RW.Nrx.Writer
 
             builder.StartElement("w:rubyPr");
 
-            // WORDSNET-18692 Preserve element writing order as described in the ECMA-376 spec.
+            // FIX 18692 - Preserve element writing order as described in the ECMA-376 spec.
             builder.WriteVal("w:rubyAlign", NrxRunEnum.RubyAlignmentToXml(ruby.Alignment));
             builder.WriteVal("w:hps", ruby.TopSize);
             builder.WriteVal("w:hpsRaise", ruby.Distance);

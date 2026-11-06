@@ -1,6 +1,6 @@
 ﻿// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
 // 23/08/2016 by Anatoliy Sidorenko
-#if NETFRAMEWORK
+#if NETFRAMEWORK || JAVA
 using System.Drawing;
 using Aspose.JavaAttributes;
 using NUnit.Framework;

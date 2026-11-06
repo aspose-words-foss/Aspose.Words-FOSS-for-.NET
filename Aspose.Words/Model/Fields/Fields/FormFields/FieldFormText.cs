@@ -46,7 +46,7 @@ namespace Aspose.Words.Fields
                     string stringResult = FieldCodeCache.GetArgumentAsString(InnerFieldArgumentIndex, true, true);
                     double doubleResult = double.NaN;
 
-                    // WORDSNET-12301 we should accept FORMULA field result directly as double.
+                    // WORDSNET-12301: we should accept FORMULA field result directly as double.
                     if (fieldFormula != null)
                     {
                         Constant formulaResult = fieldFormula.Evaluate();

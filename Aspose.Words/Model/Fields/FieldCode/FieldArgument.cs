@@ -90,7 +90,7 @@ namespace Aspose.Words.Fields
             mText = null;
             mRichText = null;
 
-            // WORDSNET-18544 Adjust argument range to nested field result, if nested field did not have
+            // WORDSNET-18544: Adjust argument range to nested field result, if nested field did not have
             // separator when field code was parsed.
             AdjustNestedFieldArgumentRangeWithoutSeparator();
         }

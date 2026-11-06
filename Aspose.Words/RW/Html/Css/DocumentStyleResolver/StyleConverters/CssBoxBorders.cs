@@ -2,6 +2,7 @@
 // 28/02/2014 by Alexey Butalov
 
 using System;
+using Aspose.Words.Tables;
 
 namespace Aspose.Words.RW.Html.Css
 {
@@ -46,12 +47,23 @@ namespace Aspose.Words.RW.Html.Css
         /// <summary>
         /// Applies CSS borders style, width and color styles to model borders.
         /// </summary>
-        internal void ToModelBorders(BorderCollection modelBorders)
+        internal void ToModelBorders(TablePr tablePr, bool isRtl)
         {
-            mTop.ToModelBorder(modelBorders.Top);
-            mRight.ToModelBorder(modelBorders.Right);
-            mBottom.ToModelBorder(modelBorders.Bottom);
-            mLeft.ToModelBorder(modelBorders.Left);
+            mTop.ToModelBorder(tablePr, TableAttr.BorderTop);
+            mRight.ToModelBorder(tablePr, isRtl ? TableAttr.BorderLeft : TableAttr.BorderRight);
+            mBottom.ToModelBorder(tablePr, TableAttr.BorderBottom);
+            mLeft.ToModelBorder(tablePr, isRtl ? TableAttr.BorderRight : TableAttr.BorderLeft);
+        }
+
+        /// <summary>
+        /// Applies CSS borders style, width and color styles to model borders.
+        /// </summary>
+        internal void ToModelBorders(CellPr cellPr, bool isRtl)
+        {
+            mTop.ToModelBorder(cellPr, CellAttr.BorderTop);
+            mRight.ToModelBorder(cellPr, isRtl ? CellAttr.BorderLeft : CellAttr.BorderRight);
+            mBottom.ToModelBorder(cellPr, CellAttr.BorderBottom);
+            mLeft.ToModelBorder(cellPr, isRtl ? CellAttr.BorderRight : CellAttr.BorderLeft);
         }
 
         /// <summary>

@@ -38,7 +38,7 @@ namespace Aspose.Tests.Base
         }
 
         /// <summary>
-        /// Relates to WORDSNET-17450
+        /// Relates to WORDSNET-17450.
         /// </summary>
         /// <remarks>
         /// Tests random byte arrays generated in production mode.
@@ -59,7 +59,7 @@ namespace Aspose.Tests.Base
         }
 
         /// <summary>
-        /// Relates to WORDSNET-17450
+        /// Relates to WORDSNET-17450.
         /// </summary>
         /// <remarks>
         /// Tests random byte arrays generated in production mode.
@@ -83,7 +83,7 @@ namespace Aspose.Tests.Base
         }
 
         /// <summary>
-        /// WORDSJAVA-1917 In order to verify encrypted data we have to have predictable vectors.
+        /// WORDSJAVA-1917. In order to verify encrypted data we have to have predictable vectors.
         /// So the PredictableRandomGeneratorPal class was introduced to achieve this goals.
         /// When testMode is on then the same sequence of byte arrays comes up.
         /// </summary>
@@ -106,7 +106,7 @@ namespace Aspose.Tests.Base
         }
 
         /// <summary>
-        /// WORDSJAVA-1917 When testMode is off then the random sequence of byte arrays comes up.
+        /// WORDSJAVA-1917. When testMode is off then the random sequence of byte arrays comes up.
         /// </summary>
         [Test]
         [NonParallelizable]

@@ -174,7 +174,7 @@ namespace Aspose.Words.RW.HtmlCommon
             }
 
             ImageSizeCore size = ImageUtil.GetImageSize(result.ResourceBytes);
-            // WORDSNET-22219 The ImageSizeCore.Width/Height are in pixels, but in shape they should be in points.
+            // FIX 22219. The ImageSizeCore.Width/Height are in pixels, but in shape they should be in points.
             double widthInPoints = ConvertUtil.PixelToPoint(size.Width, size.HorizontalResolution);
             double heightInPoints = ConvertUtil.PixelToPoint(size.Height, size.VerticalResolution);
             shape.SetSizeSafe(widthInPoints, heightInPoints);

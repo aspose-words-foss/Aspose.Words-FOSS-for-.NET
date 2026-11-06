@@ -331,7 +331,7 @@ namespace Aspose.Words.RW.Nrx.Writer
             if (attrContainer.IsDocx && (context.Compliance != OoxmlComplianceCore.Ecma376))
             {
 
-                // WORDSNET-22105 Word does not open document with table title and compatibilityMode < 12 (12 is Word2007).
+                // FIX-22105. Word does not open document with table title and compatibilityMode < 12 (12 is Word2007).
                 MsWordVersionCore mswVersion = context.Document.FetchDocumentOrGlossaryMain().CompatibilityOptions.MswVersion;
                 bool writeTableCaption = ((mswVersion == MsWordVersionCore.Unspecified) || (mswVersion > MsWordVersionCore.Word2003));
 
@@ -437,7 +437,7 @@ namespace Aspose.Words.RW.Nrx.Writer
             if (options == TableStyleOptions.None)
                 return;
 
-            // WORDSNET-19326 Write turned off values due to default value is turned on.
+            // FIX 19326. Write turned off values due to default value is turned on.
             builder.StartElement("w:tblLook");
             builder.WriteAttribute("w:firstColumn", (options & TableStyleOptions.FirstColumn) != 0);
             builder.WriteAttribute("w:firstRow", (options & TableStyleOptions.FirstRow) != 0);

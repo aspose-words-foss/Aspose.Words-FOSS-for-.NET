@@ -162,7 +162,7 @@ namespace Aspose.Words.RW.Vml
             // RK This has to be written even if empty string. If not written, then in some cases
             // either MS Word fails to open a document or double click on an inline OLE object does not work
             // or a picture does not show when document is downloaded in Internet Explorer via URL.
-            // WORDSNET-13261 If image is not embedded and stored with the path and name of the source file
+            // WORDSNET-13261. If image is not embedded and stored with the path and name of the source file
             // then after modify and re-saving document from MS Word image became embedded. Documentation says: 
             // “If title attribute has a value, then the image is embedded”, so we need skip "title" for linked image
             // when "title" is not set (https://msdn.microsoft.com/en-us/library/bb229579(v=vs.85).aspx).

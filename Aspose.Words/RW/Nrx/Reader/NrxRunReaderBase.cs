@@ -80,7 +80,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                             // andrnosk: WORDSNET-5553 Simulate MS Word behavior replace \r\n chars with white space.
                             t = t.Replace(ControlChar.CrLf, ControlChar.Space);
 
-                            // WORDSNET-7391 Trim LF at start and replace LF with Space in the rest of string.
+                            // FIX 7391. Trim LF at start and replace LF with Space in the rest of string.
                             t = t.TrimStart(ControlChar.LineFeedChar);
 
                             t = t.Replace(ControlChar.Lf, ControlChar.Space);
@@ -91,7 +91,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                             {
                                 t = t.Trim(gWhitespaceChars);
 
-                                // WORDSNET-3020 Word replaces tab characters with space if xml space is not preserved.
+                                // FIX 3020. Word replaces tab characters with space if xml space is not preserved.
                                 t = t.Replace('\t', ' ');
                             }
 
@@ -202,9 +202,9 @@ namespace Aspose.Words.RW.Nrx.Reader
                 {
                     case "rPr":
                     {
-                        // WORDSNET-8064 If this run contains several runPr with same prefix, we should create new run for each runPr.
-                        // WORDSNET-13481 MS Word does it only when new 'w:t' or 'm:t' element is occurred.
-                        // WORDSNET-17225 MS Word does it for 'w:tab' too.
+                        // FIX 8064. If this run contains several runPr with same prefix, we should create new run for each runPr.
+                        // FIX 13481. MS Word does it only when new 'w:t' or 'm:t' element is occurred.
+                        // FIX 17225 - MS Word does it for 'w:tab' too.
                         if (createNewRun)
                         {
                             FlushRun(reader, runPr);
@@ -248,7 +248,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                         break;
 
                     case "tab":
-                        // WORDSNET-19151 MS Word ignores the 'tab' element inside the unsupported child node.
+                        // FIX 19151. MS Word ignores the 'tab' element inside the unsupported child node.
                         if (!selfRecursive)
                         {
                             xmlReader.RunTextBuilder.Append(ControlChar.Tab);
@@ -311,12 +311,12 @@ namespace Aspose.Words.RW.Nrx.Reader
                         ReadAbsolutePositionTab(reader, runPr);
                         break;
                     case "commentRangeStart":
-                        // WORDSNET-23757 Support of commentRangeStart in unexpected places.
+                        // FIX 23757 - Support of commentRangeStart in unexpected places.
                         FlushRun(reader, runPr);
                         DocxCommentsReader.ReadCommentRangeStart(reader);
                         break;
                     case "commentRangeEnd":
-                        // WORDSNET-23757 Support of commentRangeEnd in unexpected places.
+                        // FIX 23757 - Support of commentRangeEnd in unexpected places.
                         FlushRun(reader, runPr);
                         DocxCommentsReader.ReadCommentRangeEnd(reader);
                         break;
@@ -327,7 +327,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                         // which of these elements can be in incorrect place and how we should handle them. Wait while a customer report a problem.
                         if (!ReadTextLevelElement(reader, runPr))
                         {
-                            // WORDSNET-18361 Read child nodes of unsupported tag and place the read content into the current run.
+                            // FIX 18361 - Read child nodes of unsupported tag and place the read content into the current run.
                             ReadRChildren(reader, runPr, true);
                         }
                         break;
@@ -337,7 +337,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                     break;
             }
 
-            // WORDSNET-17225 Only needed when new runs were created inside this method.
+            // FIX 17225 Only needed when new runs were created inside this method.
             // We need to flush with the new last created runPr.
             if (isRunCreated)
                 FlushRun(reader, runPr);
@@ -432,7 +432,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                     ReadDrawingML(reader, runPr);
                     break;
                 case "AlternateContent":
-                    // WORDSNET-23885 "AlternateContent" inside "p" element.
+                    // FIX 23885. "AlternateContent" inside "p" element.
                     ReadAlternateContent(reader, runPr.Clone());
                     break;
                 case "br":
@@ -448,8 +448,8 @@ namespace Aspose.Words.RW.Nrx.Reader
                     mFldSimpleReader.Read(reader, runPr);
                     break;
                 case "r":
-                    // WORDSNET-5056 'r' inside 'r' element.
-                    // WORDSNET-13961 Separate attributes for inner run.
+                    // FIX 5056. 'r' inside 'r' element.
+                    // FIX 13961. Separate attributes for inner run.
                     ReadCore(reader, runPr.Clone());
                     break;
                 case "tbl":
@@ -462,12 +462,12 @@ namespace Aspose.Words.RW.Nrx.Reader
                     mRunPrReader.Read(reader, runPr);
                     break;
                 case "p":
-                    // WORDSNET-9791 there is paragraph 'p' element inside 'sdtContent' of inline level sdt.
-                    // WORDSNET-10434 'p' elements inside 'r'.
+                    // FIX 9791 - there is paragraph 'p' element inside 'sdtContent' of inline level sdt.
+                    // FIX 10434 - 'p' elements inside 'r'.
                     readElement = ResilientParaReadInsideInline(reader, runPr);
                     break;
                 case "oMath":
-                    // WORDSNET-19522 Math equations placed as child of a run.
+                    // FIX 19522. Math equations placed as child of a run.
                     DocxMathReader.ReadOMath(reader);
                     break;
                 case "hlink":
@@ -476,17 +476,17 @@ namespace Aspose.Words.RW.Nrx.Reader
                     ResilientHyperlink(reader, runPr);
                     break;
                 case "sect":
-                    // WORDSNET-13416 'sect' element inside run. This element is just a hint for MS Word,
+                    // FIX 13416. 'sect' element inside run. This element is just a hint for MS Word,
                     // so skip it and continue reading its content.
                     ReadRChildren(reader, runPr, false);
                     break;
                 case "sectPr":
-                    // WORDSNET-13416 We have skipped 'sect' element above and continue reading its content.
+                    // FIX 13416. We have skipped 'sect' element above and continue reading its content.
                     // There is 'sectPr' element inside it.
                     reader.ReadGlobalSectPr(false);
                     break;
                 case "bookmarkStart":
-                    // WORDSNET-19438 Bookmark elements are child of w:r element.
+                    //FIX 19438. Bookmark elements are child of w:r element.
                     FlushRun(reader, runPr);
                     DocxBookmarkReader.ReadStart(reader);
                     break;
@@ -495,7 +495,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                     DocxBookmarkReader.ReadEnd(reader);
                     break;
                 case "t":
-                    // WORDSNET-24761 't' element inside 'fldSimple' element.
+                    // FIX 24761. 't' element inside 'fldSimple' element.
                     ReadText(reader, runPr);
                     FlushRun(reader, runPr);
                     break;
@@ -616,7 +616,7 @@ namespace Aspose.Words.RW.Nrx.Reader
         }
 
         /// <summary>
-        /// WORDSNET-9791 Found 'p' inside 'sdtContent' of inline level sdt.
+        /// FIX 9791. Found 'p' inside 'sdtContent' of inline level sdt.
         /// The contents of the first paragraph moved straight into sdtContent, all follow-up paragraphs move the outside, like MSW.
         /// </summary>
         private void ResilientParaReadInsideInlineSdt(NrxDocumentReaderBase reader)
@@ -691,7 +691,7 @@ namespace Aspose.Words.RW.Nrx.Reader
 
             Paragraph readParagraph = reader.CurContainer.LastNonAnnotationChild as Paragraph;
 
-            // WORDSNET-11628 Need to start a new section if it was read within current paragraph.
+            // FIX 11628. Need to start a new section if it was read within current paragraph.
             if (isSectionBreak)
             {
                 reader.StartNewSection();
@@ -700,7 +700,7 @@ namespace Aspose.Words.RW.Nrx.Reader
 
             if (readParagraph != null)
             {
-                // WORDSNET-19303 Move all content of 'curParagraph' as a block, i.e. without changing sequence.
+                // FIX 19303. Move all content of 'curParagraph' as a block, i.e. without changing sequence.
                 Paragraph targetParagraph = (Paragraph)curParagraph.NextSiblingOfType(NodeType.Paragraph) ?? readParagraph;
                 while (curParagraph.HasChildNodes)
                     targetParagraph.PrependChild(curParagraph.LastChild);
@@ -709,7 +709,7 @@ namespace Aspose.Words.RW.Nrx.Reader
 
                 if (curParagraph.NodeType == NodeType.Paragraph)
                 {
-                    // WORDSNET-24226 Copy formatting from parent container.
+                    // FIX 24226. Copy formatting from parent container.
                     ParaPr sourceParaPr = ((Paragraph)curParagraph).ParaPr;
                     foreach (int key in sourceParaPr.GetKeys())
                     {
@@ -737,21 +737,21 @@ namespace Aspose.Words.RW.Nrx.Reader
 
             RunPr symbolRunPr = runPr.Clone();
 
-            // WORDSNET-12033 Character category does not affect symbols so remove it.
+            // FIX 12033. Character category does not affect symbols so remove it.
             symbolRunPr.Remove(FontAttr.CharacterCategoryHint);
             char sym = reader.XmlReader.ReadSymbol(symbolRunPr);
             symbolRunPr.SetAttr(FontAttr.Sys_Symbol, true);
 
-            // WORDSNET-17859 Exclude this character from common SYM processing. See Test17859() for details.
+            // FIX 17859. Exclude this character from common SYM processing. See Test17859() for details.
             if (sym != 0xA0)
             {
-                // WORDSNET-17650 Detect symbolic font by charset.
+                // FIX 17650. Detect symbolic font by charset.
                 FontInfo fontInfo = reader.Document.FontInfos[symbolRunPr.NameAscii];
                 if ((fontInfo != null) && (fontInfo.Charset == CodePage.SymbolCharSet))
                     sym = FontUtil.SymbolToUnicode(sym);
             }
 
-            // WORDSNET-14953 Append symbol to preceding node when it is footnote and formatted as footnote reference mark.
+            // FIX 14953 - Append symbol to preceding node when it is footnote and formatted as footnote reference mark.
             if (IsReferenceMarkChunk(reader, symbolRunPr))
                 ((Footnote)reader.CurContainer.LastNonAnnotationChild).ReferenceMark += sym;
             else
@@ -812,7 +812,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                         // This is supposed to be empty string or "normal" indicating a normal footnote or endnote.
                         break;
                     case "customMarkFollows":
-                        // WORDSNET-4993 setting suppressRef if footnote with custom mark used.
+                        // FIX 4993: setting suppressRef if footnote with custom mark used.
                         suppressRef = xmlReader.ValueAsBool;
                         break;
                     case "suppressRef": // WML
@@ -828,7 +828,7 @@ namespace Aspose.Words.RW.Nrx.Reader
             if (footnote == null)
                 return false;
 
-            // WORDSNET-4993 setting proper footnote type (changed IsAuto to be writable for this).
+            // FIX 4993 setting proper footnote type (changed IsAuto to be writable for this).
             footnote.IsAuto = !suppressRef;
             footnote.SetRunPrInternal(runPr);
 
@@ -843,7 +843,7 @@ namespace Aspose.Words.RW.Nrx.Reader
         protected abstract Footnote GetFootnote(NrxDocumentReaderBase reader, int id, FootnoteType footnoteType, RunPr runPr);
 
         /// <summary>
-        /// WORDSNET-4993, 5323, 5324, 12842: reading reference mark:
+        /// FIX 4993, 5323, 5324, 12842: reading reference mark:
         /// can be a single 't', 'br', 'sym'  or 'tab' right after footnote.
         /// </summary>
         /// <returns>
@@ -868,7 +868,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                         }
                         else
                         {
-                            // WORDSNET-19063 Word doesn't generate error while reading custom footnote mark with empty
+                            // FIX 19063 Word doesn't generate error while reading custom footnote mark with empty
                             // reference mark. It is not a full solution because Word can bind reference mark to some
                             // paragraph while saving to docx.
                             reader.Warn(
@@ -895,7 +895,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                 return false;
             }
 
-            // WORDSNET-16473 Word doesn't generate error while reading custom footnote mark without reference mark.
+            // FIX 16473 Word doesn't generate error while reading custom footnote mark without reference mark.
             // It is not a full solution because Word can bind reference mark to some paragraph while saving to docx.
             reader.Warn(
                 WarningType.DataLoss,
@@ -947,8 +947,8 @@ namespace Aspose.Words.RW.Nrx.Reader
                 {
                     shapeBase.RunPr = runPr;
 
-                    // WORDSNET-7796 Try to get image size from image data. Made for WML only. See TestJira7796 for details.
-                    // WORDSNET-10477 Replaces zero width and height with default values for DOCX.
+                    // FIX 7796 Try to get image size from image data. Made for WML only. See TestJira7796 for details.
+                    // FIX 10477 Replaces zero width and height with default values for DOCX.
                     // WORDSNET-26342 MS Word doesn't fix shape zero size if 'position: absolute' shape style is
                     // defined. We currently store position in the WrapType attribute, and this value can be
                     // overwritten by wrap type itself. But let's ignore this case; if customers will complain,
@@ -1099,7 +1099,7 @@ namespace Aspose.Words.RW.Nrx.Reader
 
             if (choiceMatched)
             {
-                // RK There is work here with a "temporary container". It is needed currently to work around the "DrawingML Text Box" problem e.g. WORDSNET-6710
+                // RK There is work here with a "temporary container". It is needed currently to work around the "DrawingML Text Box" problem e.g. WORDSNET-6710.
                 // In earlier OOXML documents DrawingML could not contain  MS Word content. But starting with some MS Word update, they can now have
                 // DrawingML shapes with MS Word textbox content, e.g. paragraphs, tables and so on. Our model does not yet support DrawingML with MS Word content.
                 // So this workaround detects this situation (that we cannot represent in the model) and uses the Fallback instead.

@@ -620,7 +620,7 @@ namespace Aspose.Words.Tables
                 if (fullCellSpacing == 0)
                     leftBorderWidth = leftBorderWidth / 2;
 
-                // WORDSNET-23923 Looks like the Word ignores negative cell spacing while calculating distance from table to text.
+                // FIX 23923. Looks like the Word ignores negative cell spacing while calculating distance from table to text.
                 int effectiveFullCellSpacing = fullCellSpacing > 0 ? fullCellSpacing : 0;
 
                 return leftPadding + effectiveFullCellSpacing + leftBorderWidth;

@@ -142,7 +142,7 @@ namespace Aspose.Words.RW.OfficeCrypto
                         ReadSignatureProperty(xmlReader, signature);
                         break;
 
-                    // WORDSNET-18890 When algorithm is ECDSA, Word stores signing time in this element.
+                    // FIX 18890. When algorithm is ECDSA, Word stores signing time in this element.
                     case "SigningTime":
                         signature.SetSignTime(ParseSignTime(xmlReader.ReadString()));
                         break;

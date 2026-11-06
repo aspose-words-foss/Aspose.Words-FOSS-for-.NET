@@ -60,7 +60,7 @@ namespace Aspose.Ss
 
             byte[] nameBuf = reader.ReadBytes(NameBufLength);
 
-            // WORDSNET-19404 The problem occurred because there is a corrupted directory entry.
+            // FIX 19404 The problem occurred because there is a corrupted directory entry.
             // Its length is only 46 bytes, so we cannot continue reading.
             if (nameBuf.Length < NameBufLength)
                 return;
@@ -69,7 +69,7 @@ namespace Aspose.Ss
 
             if(nameByteCount > NameBufLength)
             {
-                // WORDSNET-6361 Resilience. Sector is filled with 0xff so nameByteCount is 0xffff.
+                // FIX 6361. Resilience. Sector is filled with 0xff so nameByteCount is 0xffff.
                 // WARN. "The structured storage seems to be corrupt."
                 // WORDSNET-28023 Do safe exit on 0xffff entry.
                 reader.BaseStream.Position = startPos + StructureSize;
@@ -90,7 +90,7 @@ namespace Aspose.Ss
 
             EntryType = (DirEntryType)reader.ReadByte();
 
-            // WORDSNET-1048 Opening document in Aspose.Words fails with 'Unable to read beyond the end of the stream.' exception.
+            // FIX 1048 - Opening document in Aspose.Words fails with 'Unable to read beyond the end of the stream.' exception.
             // The directory's last entry is set to be Invalid (not used) and the file is 1 byte short.
             // If I read that directory entry to the end, an exception is thrown.
             // So I'd rather read nothing for invalid (unused) directory entries.
@@ -107,7 +107,7 @@ namespace Aspose.Ss
             Clsid = new Guid(reader.ReadBytes(ClsidLength));
             UserFlags = reader.ReadUInt32();
             CreateTime = reader.ReadInt64();
-            // WORDSNET-4012 Resilience. DirEntry truncated but WordXP still able to open defect file.
+            // JIRA 4012. Resilience. DirEntry truncated but WordXP still able to open defect file.
             if (StreamUtil.HasEnoughBytesToRead(reader, Jira4012ChunkSize))
             {
                 ModifyTime = reader.ReadInt64();

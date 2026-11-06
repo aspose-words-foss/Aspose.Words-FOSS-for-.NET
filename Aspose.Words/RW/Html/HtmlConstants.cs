@@ -160,7 +160,7 @@ namespace Aspose.Words.RW.Html
         /// </summary>
         /// <remarks>
         /// We cannot use the '&amp;nbsp;' reference defined in HTML, because it is not valid in XML.
-        /// This allows users to load our HTML into XmlDocument even when DTD validation is off. See WORDSNET-1011 
+        /// This allows users to load our HTML into XmlDocument even when DTD validation is off. See WORDSNET-1011. 
         /// </remarks>
         internal const string NoBreakSpaceHtmlNumericRef = "&#xa0;";
 

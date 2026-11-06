@@ -51,7 +51,7 @@ namespace Aspose.Words.RW.Docx.Writer
                 case SaveFormat.Dotx:
                 case SaveFormat.Dotm:
                 {
-                    // WORDSNET-19478 Use a specific comparator.
+                    // FIX 19478 Use a specific comparator.
                     OoxmlSaveOptions saveOptions = (OoxmlSaveOptions)saveInfo.SaveOptions;
                     Package = new OpcPackage(
                         new OpcPartsComparer(),
@@ -259,8 +259,8 @@ namespace Aspose.Words.RW.Docx.Writer
                 if (cPart.ParentPartName != parentName)
                     continue;
 
-                // WORDSNET-5682 Adds +1 to custom part name if it already exists, mimics MSWord behavior.
-                // WORDSNET-22604 We need to check for matches only with non-custom parts.
+                // andrnosk: FIX 5682. Adds +1 to custom part name if it already exists, mimics MSWord behavior.
+                // FIX 22604. We need to check for matches only with non-custom parts.
                 if (nonCustomPartNames.Contains(cPart.Name))
                 {
                     int index = cPart.Name.LastIndexOf(".", StringComparison.Ordinal);
@@ -281,7 +281,7 @@ namespace Aspose.Words.RW.Docx.Writer
                     // For nested custom parts apply preserved relation identifiers.
                     AddInnerRelationExplicitly(pPart, cPart);
 
-                    // WORDSNET-22604 If OpcPackagePart already exists, just do nothing.
+                    // FIX 22604 If OpcPackagePart already exists, just do nothing.
                     if (!Package.Parts.Contains(cPart.Name))
                     {
                         OpcPackagePart opcPart = Package.CreateChildPart(
@@ -295,7 +295,7 @@ namespace Aspose.Words.RW.Docx.Writer
                         // "GetBuffer" throws UnauthorizedAccessException.
                         opcPart.Stream = new MemoryStream(cPart.Data, 0, cPart.Data.Length, true, true);
 
-                        // WORDSNET-10389 Custom parts can has relationships with another parts recursively.
+                        // FIX 10389. Custom parts can has relationships with another parts recursively.
                         WritePackageCustomParts(opcPart.Name, nonCustomPartNames);
                     }
                 }

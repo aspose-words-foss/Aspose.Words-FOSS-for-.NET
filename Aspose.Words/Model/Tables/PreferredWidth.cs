@@ -133,7 +133,7 @@ namespace Aspose.Words.Tables
         {
             mTypeOrig = type;
 
-            // WORDSNET-1311 MS Word has this Nil type, looks like it means Auto.
+            // FIX 1311 - MS Word has this Nil type, looks like it means Auto.
             if ((int)type == 0)
                 type = PreferredWidthType.Auto;
 

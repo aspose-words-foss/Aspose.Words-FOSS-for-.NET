@@ -108,6 +108,8 @@ Then add a project reference to `Aspose.Words/Aspose.Words.csproj` from your app
 
 ### Required Package Dependencies
 
+- `BouncyCastle.Crypto` 1.7 — cryptography for document encryption and signature verification; bundled into the published assembly
+  (see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)).
 - `SkiaSharp` 3.119.0 — cross-platform image decoding/encoding, used by the .NET Standard 2.0 and .NET 8 targets. On .NET Framework the in-box GDI+ (System.Drawing) is used instead.
 - `BitMiracle.LibTiff.NET` 2.4.649 — TIFF image codec support, used by the .NET Standard 2.0 and .NET 8 targets.
 - `System.Text.Encoding.CodePages` 7.0.0 - legacy code-page encodings, used by the .NET Standard 2.0 and .NET 8 targets.
@@ -916,12 +918,26 @@ If your project grows into needing any of the above, the commercial [Aspose.Word
 
 ## Development and Testing
 
-Requirements: a recent .NET SDK. Tests use NUnit 3.
+Requirements: a recent .NET SDK.
 
 ```bash
 dotnet build Aspose.Words.sln -c Release
-dotnet test Aspose.Words.Tests/Aspose.Words.Tests.csproj
 ```
+
+### Running the tests
+
+The suite is NUnit 3 and the test projects target `net462`, so it runs on Windows. Build the solution first — that build is what copies the engine assembly next to the tests — then run the three test projects:
+
+```powershell
+dotnet build Aspose.Words.sln -c Debug
+dotnet test Aspose.Words.Tests\Aspose.Words.Tests.csproj --no-build -c Debug --settings NUnit3TestAdapter.runsettings
+dotnet test Aspose.Foundation\Aspose.Foundation.Tests\Aspose.Foundation.Tests.csproj --no-build -c Debug --settings NUnit3TestAdapter.runsettings
+dotnet test Aspose.JavaMs.Tests\Aspose.JavaMs.Tests.csproj --no-build -c Debug --settings NUnit3TestAdapter.runsettings
+```
+
+That is about 16,900 test cases and three minutes in all. Build the solution rather than a single test project: a project-only build can leave a stale engine assembly beside the tests. The test documents are read from `TestData/` and `TestGold/` inside your clone, which the test framework finds on its own; to read them from somewhere else, set the `dir.awnet` environment variable to that directory, with a trailing separator.
+
+Six tests fail on a clean checkout and are nothing you broke: one needs internet access, three compare against a gold file that no longer matches, and two assert absolute paths from the machine their fixture was made on.
 
 Many tests compare generated output against gold files under `TestGold/` — a mismatch produces a diff-style failure message naming both paths. See [`AGENTS.md`](AGENTS.md) for the project layout (`Aspose.Words/` is the engine, `Aspose.Foundation/` supporting infrastructure, `Aspose.Words.Tests/` the test suite) and code-style conventions.
 
@@ -958,4 +974,5 @@ Bug reports and feature requests are very welcome, please [open an issue](../../
 
 ## License
 
-[MIT](LICENSE). Free for commercial and personal use.
+[MIT](LICENSE). Free for commercial and personal use. Third-party components and their licences are listed in
+[THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

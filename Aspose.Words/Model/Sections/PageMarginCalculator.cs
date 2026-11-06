@@ -19,7 +19,7 @@ namespace Aspose.Words
     /// <para>There is an inconsistent MS Word behavior for 2-page per sheet and book fold setups.
     /// The gutter is present both on top of the page and on the side for some page orientations.
     /// Also, side gutter is sometimes taken into account and some times it is not when this condition happen.
-    /// The behavior was implemented per WORDSNET-16284</para>
+    /// The behavior was implemented per WORDSNET-16284.</para>
     /// </remarks>
     internal class PageMarginCalculator
     {

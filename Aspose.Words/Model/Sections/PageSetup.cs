@@ -449,7 +449,7 @@ namespace Aspose.Words
             }
             set
             {
-                // WORDSNET-1474 DV Setting PaperSize to Custom should not change the existing page width and height.
+                // FIX 1474 DV Setting PaperSize to Custom should not change the existing page width and height.
                 if (value == PaperSize.Custom)
                     return;
 

@@ -33,7 +33,7 @@ namespace Aspose.Words.Tests.Gold.Txt
         }
 
         /// <summary>
-        /// WORDSNET-755 Output list labels to TXT.
+        /// Defect 755 (fixed) - Output list labels to TXT.
         /// List items for numbered list were exported without any labels, fixed.
         /// </summary>
         [Test]
@@ -45,7 +45,7 @@ namespace Aspose.Words.Tests.Gold.Txt
         }
 
         /// <summary>
-        /// WORDSNET-755 Output list labels to TXT.
+        /// Defect 755 (fixed) - Output list labels to TXT.
         /// Added possibility to convert labels of numbered lists to standard form.
         /// Each label is written in form of "X.Y.Z." regardless initial formatting.
         /// </summary>
@@ -59,7 +59,7 @@ namespace Aspose.Words.Tests.Gold.Txt
         }
 
         /// <summary>
-        /// WORDSNET-755 Output list labels to TXT.
+        /// Defect 755 (fixed) - Output list labels to TXT.
         /// List items for numbered list were exported without any labels, fixed.
         /// </summary>
         [Test]
@@ -71,7 +71,7 @@ namespace Aspose.Words.Tests.Gold.Txt
         }
 
         /// <summary>
-        /// WORDSNET-755 Output list labels to TXT.
+        /// Defect 755 (fixed) - Output list labels to TXT.
         /// Added possibility to convert labels of bulleted lists to standard form.
         /// Each label is written in form of "*", "  >", "    +" regarding its level regardless initial formatting.
         /// </summary>
@@ -86,7 +86,7 @@ namespace Aspose.Words.Tests.Gold.Txt
 
 
         /// <summary>
-        /// WORDSNET-755 Output list labels to TXT.
+        /// Defect 755 (fixed) - Output list labels to TXT.
         /// List labels for lists with the same id but in different document were not exported correctly, fixed.
         /// </summary>
         [Test]
@@ -358,7 +358,7 @@ namespace Aspose.Words.Tests.Gold.Txt
         }
 
         /// <summary>
-        /// Relates to WORDSNET-17778
+        /// Relates to WORDSNET-17778.
         /// Tests indentation when the number of characters to indent > 1.
         /// </summary>
         [Test]
@@ -374,7 +374,7 @@ namespace Aspose.Words.Tests.Gold.Txt
         }
 
         /// <summary>
-        /// Relates to WORDSNET-17778
+        /// Relates to WORDSNET-17778.
         /// Tests there is no indentation by default.
         /// </summary>
         [Test]

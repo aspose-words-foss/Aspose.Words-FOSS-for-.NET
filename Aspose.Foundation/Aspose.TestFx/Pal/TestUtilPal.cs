@@ -30,7 +30,7 @@ namespace Aspose.TestFx.Pal
     {
         static TestUtilPal()
         {
-#if NETFRAMEWORK
+#if NETFRAMEWORK || JAVA
             string value = Environment.GetEnvironmentVariable("SettingsFormTriggerKeys");
             if (value == "2")
             {
@@ -85,7 +85,7 @@ namespace Aspose.TestFx.Pal
 
         public static bool IsScrollLockOn()
         {
-#if NETFRAMEWORK
+#if NETFRAMEWORK || JAVA
             return Control.IsKeyLocked(Keys.Scroll);
 #else
             if (PlatformUtilPal.IsWindows())

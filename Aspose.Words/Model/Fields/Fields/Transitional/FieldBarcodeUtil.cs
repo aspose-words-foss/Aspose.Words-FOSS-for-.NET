@@ -101,7 +101,7 @@ namespace Aspose.Words.Fields
             Shape shape = new Shape(document, ShapeType.Image);
             shape.ImageData.SetImage(image);
 
-            // WORDSNET-14821 There are two stages of fields update. The common one, after which ShapeValidator is called,
+            // FIX 14821 There are two stages of fields update. The common one, after which ShapeValidator is called,
             // and field's update through layout after which ShapeValidator is not called and zero shape size is not fixed.
             // So we have to validate zero shape size here.
             shape.MakeSizeValid();

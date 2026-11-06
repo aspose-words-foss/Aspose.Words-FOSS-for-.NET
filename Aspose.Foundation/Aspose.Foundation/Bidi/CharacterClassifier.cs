@@ -24,35 +24,6 @@ namespace Aspose.Bidi
         }
 
         /// <summary>
-        /// Indicates whether the specified character is uppercase or lowercase letter.
-        /// </summary>
-        public static bool IsLetter(char ch)
-        {
-            UnicodeGeneralCategory category = UnicodeCharacterDataResolver.GetUnicodeGeneralCategory(ch);
-            return (category == UnicodeGeneralCategory.Lu || category == UnicodeGeneralCategory.Ll);
-        }
-
-        /// <summary>
-        /// Indicates whether the specified character is punctuation or symbol.
-        /// </summary>
-        public static bool IsPunctuation(char ch)
-        {
-            UnicodeGeneralCategory category = UnicodeCharacterDataResolver.GetUnicodeGeneralCategory(ch);
-
-            switch (category)
-            {
-                case UnicodeGeneralCategory.Ps:
-                case UnicodeGeneralCategory.Pe:
-                case UnicodeGeneralCategory.Pi:
-                case UnicodeGeneralCategory.Pf:
-                case UnicodeGeneralCategory.Po:
-                    return true;
-                default:
-                    return false;
-            }
-        }
-
-        /// <summary>
         /// Indicates whether the specified character is Mathematical operators.
         /// </summary>
         public static bool IsMathematicalOperators(char ch)

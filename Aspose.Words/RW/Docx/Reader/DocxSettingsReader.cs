@@ -998,7 +998,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 }
                 else if (xmlReader.LocalName == "docVars")
                 {
-                    // WORDSNET-6248 Nested 'docVars' elements. 
+                    // FIX 6248. Nested 'docVars' elements. 
                     // MS Word loads file successfully and has access to variables so we have to read it.
                     ReadVars(xmlReader, vars);
                 }
@@ -1067,7 +1067,7 @@ namespace Aspose.Words.RW.Docx.Reader
                     case "footnote":
                     case "endnote":
                     {
-                        // WORDSNET-16479 Notify customer that footnote/endnote part is missing.
+                        // FIX 16479. Notify customer that footnote/endnote part is missing.
                         string relType = (xmlReader.LocalName == "footnote")
                             ? reader.RelTypes.Footnotes
                             : reader.RelTypes.Endnotes;

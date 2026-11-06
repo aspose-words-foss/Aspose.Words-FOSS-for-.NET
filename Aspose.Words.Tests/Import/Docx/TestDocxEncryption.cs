@@ -34,7 +34,7 @@ namespace Aspose.Words.Tests.Import.Docx
         }
 
         /// <summary>
-        /// WORDSNET-8935 “FileCorruptedException” exception occurs when try to open encrypted DOCX file.
+        /// Defect 8935 (fixed) - “FileCorruptedException” exception occurs when try to open encrypted DOCX file.
         /// Fixed to throw a proper exception.
         /// </summary>
         [Test, ExpectedException(typeof(IncorrectPasswordException))]

@@ -140,7 +140,7 @@ namespace Aspose.Words.RW.Markdown.Writer
                     case '.':
                     {
                         // See TestListEscaping for more details.
-                        // WORDSNET-25298 Consider 'isNeedEscaping' option.
+                        // FIX 25298. Consider 'isNeedEscaping' option.
                         if (isNeedEscaping &&
                             (GetBlockType(CurrentLine + ".") == BlockType.OrderedListItem) && (!mParagraph.IsListItem))
                         {
@@ -265,7 +265,7 @@ namespace Aspose.Words.RW.Markdown.Writer
                     case BlockType.BulletListItem:
                     case BlockType.OrderedListItem:
                     {
-                        // WORDSNET-24544 A new save option is introduced, consider it.
+                        // FIX 24544. A new save option is introduced, consider it.
                         if (mWriter.SaveOptions.ListExportMode == MarkdownListExportMode.PlainText)
                             break;
 
@@ -304,7 +304,7 @@ namespace Aspose.Words.RW.Markdown.Writer
                     }
                     case BlockType.AtxHeading:
                     {
-                        // WORDSNET-25705 Do not override first occurred Heading style with any possible parent Heading style.
+                        // FIX 25705. Do not override first occurred Heading style with any possible parent Heading style.
                         if (mAtxHeading == null)
                             mAtxHeading = style;
                         break;
@@ -331,7 +331,7 @@ namespace Aspose.Words.RW.Markdown.Writer
                 style = style.GetBaseStyle();
             }
 
-            // WORDSNET-19780 Append BlockQuote defined in HtmlBlock of the paragraph, if any.
+            // FIX 19780. Append BlockQuote defined in HtmlBlock of the paragraph, if any.
             if (mParagraph.HtmlBlockQuoteLevel > 0)
             {
                 mQuoteLevel = mParagraph.HtmlBlockQuoteLevel - 1;
@@ -451,7 +451,7 @@ namespace Aspose.Words.RW.Markdown.Writer
         /// </summary>
         private void UpdateStylesMarkers()
         {
-            // WORDSNET-24544 A new save option is introduced, consider it.
+            // FIX 24544 A new save option is introduced, consider it.
             if (IsMarkdownListItem && (mWriter.SaveOptions.ListExportMode == MarkdownListExportMode.MarkdownSyntax))
             {
                 UpdateListLabels();
@@ -621,7 +621,7 @@ namespace Aspose.Words.RW.Markdown.Writer
             {
                 if (IsInCell)
                 {
-                    // WORDSNET-20407 Headings are not allowed inside cells in markdown.
+                    // FIX 20407. Headings are not allowed inside cells in markdown.
                     // Write them as corresponding <h1>-<h6> HTML tags.
                     WriteHtmlHeading(true);
                 }
@@ -653,12 +653,12 @@ namespace Aspose.Words.RW.Markdown.Writer
             if ((listId == 0) || (mWriter.SaveOptions.ListExportMode == MarkdownListExportMode.PlainText))
                 return "";
 
-            // WORDSNET-22782 Consider style reference.
+            // FIX 22782. Consider style reference.
             List list = Document.Lists.FetchListByListIdResolveStyleReference(listId);
 
             bool isBulletList = (list.ListDef.Levels[0].NumberStyle == NumberStyle.Bullet);
 
-            // WORDSNET-20409 Lists are not allowed inside tables,
+            // FIX 20409. Lists are not allowed inside tables,
             // so take actual list label of the numbered paragraph.
             if (IsInCell && !isBulletList)
             {
@@ -797,14 +797,14 @@ namespace Aspose.Words.RW.Markdown.Writer
         {
             Debug.Assert((contentLine != null) && (contentLine.Length > 0));
 
-            // WORDSNET-20408 Also ignore tables as there cannot be any other markdown features.
+            // FIX 20408. Also ignore tables as there cannot be any other markdown features.
             if (IsFencedCode || IsHorizontalRule || IsInCell)
                 return;
 
             // Avoid possible indentation code.
             StringUtil.TrimStart(contentLine);
 
-            // WORDSNET-20394 Skip completely empty lines as there is nothing to escape.
+            // FIX 20394. Skip completely empty lines as there is nothing to escape.
             if (contentLine.Length == 0)
                 return;
 
@@ -1071,7 +1071,7 @@ namespace Aspose.Words.RW.Markdown.Writer
                 Debug.Assert(IsMarkdownListItem);
 
                 int listId = mParagraph.ParaPr.ListId;
-                // WORDSNET-23981 Get list considering style reference.
+                // FIX 23981. Get list considering style reference.
                 List list = Document.Lists.FetchListByListIdResolveStyleReference(listId);
 
                 return (list.ListDef.Levels[0].NumberStyle == NumberStyle.Arabic);
@@ -1218,7 +1218,7 @@ namespace Aspose.Words.RW.Markdown.Writer
             {
                 if (mDirectListLabel == null)
                 {
-                    // WORDSNET-21727 There can be situation when there are numbered styles, but no one of them is started
+                    // FIX 21727. There can be situation when there are numbered styles, but no one of them is started
                     // from 'List' and no direct listId is specified at the paragraph. In this case the paragraph is
                     // still numbered and we need to set direct list label.
                     if (mParagraph.ParaPr.Contains(ParaAttr.ListId))
@@ -1242,7 +1242,7 @@ namespace Aspose.Words.RW.Markdown.Writer
                                 if (listId == 0)
                                     listId = curListId;
 
-                                // WORDSNET-22782 Check also whether style is set explicitly to not a list item.
+                                // FIX 22782. Check also whether style is set explicitly to not a list item.
                                 if ((curListId == 0) || style.Name.StartsWith(MarkdownUtil.ListStyleName, StringComparison.Ordinal))
                                 {
                                     mDirectListLabel = "";

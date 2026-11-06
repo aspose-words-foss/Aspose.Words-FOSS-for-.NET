@@ -199,7 +199,7 @@ namespace Aspose.Words.Lists
                 return false;
 
             // Compare formatting of linked styles.
-            // WORDSNET-19497 Compare linked styles from existing ones.
+            // FIX 19497. Compare linked styles from existing ones.
             Style linkedStyle = mDocument.Styles.GetByIstd(ParaStyleIstd, false);
             Style levelLinkedStyle = level.mDocument.Styles.GetByIstd(level.ParaStyleIstd, false);
 
@@ -926,7 +926,7 @@ namespace Aspose.Words.Lists
         private int mLegacyIndent;
         private bool mLegacyPrevSpace;
         private bool mLegacyPrev;
-        // WORDSNET-3189 Added the default value, otherwise it was referring to the Normal style.
+        // FIX 3189 Added the default value, otherwise it was referring to the Normal style.
         private int mParaStyleIstd = StyleIndex.Nil;
 
         /// <summary>
@@ -983,7 +983,7 @@ namespace Aspose.Words.Lists
                 return RunPr.GetDefaultAttr(key);
 
             // AM. According to RK comment in ListLabel.FetchInheritedRunAttr don't take decoration from paragraph.
-            // WORDSNET-15727 ListFormat.ListLevel.Font does not report bold attribute properly.
+            // FIX 15727 - ListFormat.ListLevel.Font does not report bold attribute properly.
             // Bold or Italic attributes have to be get from Paragraph if ListLevel is not bullet.
             if (((key == FontAttr.Bold) || (key == FontAttr.Italic)) && (NumberStyle == NumberStyle.Bullet))
                 return RunPr.GetDefaultAttr(key);

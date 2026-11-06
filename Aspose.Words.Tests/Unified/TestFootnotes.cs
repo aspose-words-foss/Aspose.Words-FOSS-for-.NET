@@ -55,7 +55,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// WORDSNET-4993 Footnotes and endnotes with custom marks are not supported.
+        /// Defect 4993 - Footnotes and endnotes with custom marks are not supported.
         /// Added support for footnotes with custom reference mark.
         /// </summary>
         [Test]

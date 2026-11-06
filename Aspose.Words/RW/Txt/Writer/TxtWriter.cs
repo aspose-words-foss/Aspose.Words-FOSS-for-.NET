@@ -26,7 +26,7 @@ namespace Aspose.Words.RW.Txt.Writer
         internal TxtWriter()
         {
             mCachedListLabelsStack = new Stack<ListLabel>();
-            // WORDSNET-455 and 4821 When user calls Run.ToTxt, then this stack is empty and it causes an exception.
+            // FIX 455 and 4821 When user calls Run.ToTxt, then this stack is empty and it causes an exception.
             // The list was populated only when processing paragraph start and of course customer can just call Run.ToTxt.
             // So we push just one dummy item to the stack and it works.
             mCachedListLabelsStack.Push(null);
@@ -44,7 +44,7 @@ namespace Aspose.Words.RW.Txt.Writer
             // the paragraph, null value is also used as a flag that list label has been already written to file.
             mCachedListLabelsStack.Push(paragraph.HasListLabel ? paragraph.ListLabel : null);
 
-            // WORDSNET-19050 Start accumulating text for the paragraph inside a table.
+            // FIX 19050. Start accumulating text for the paragraph inside a table.
             if (SaveOptions.PreserveTableLayout && IsInTable)
                 TableBuilder.StartParagraph(paragraph);
 
@@ -95,9 +95,9 @@ namespace Aspose.Words.RW.Txt.Writer
                     }
                 }
 
-                // WORDSNET-8213 We should add ControlChar.RightToLeftMarkChar before each RtL run.
-                // WORDSNET-16814 AddBidiMarks option is introduced to add RTL control marks only when this option is enabled.
-                // WORDSNET-17853 The algorithm of adding BiDi marks is improved, so that BiDi marks now are wrapping current
+                // FIX 8213. We should add ControlChar.RightToLeftMarkChar before each RtL run.
+                // FIX 16814. AddBidiMarks option is introduced to add RTL control marks only when this option is enabled.
+                // FIX 17853. The algorithm of adding BiDi marks is improved, so that BiDi marks now are wrapping current
                 // run and their type is chosen depending on BiDi property of this and previous/next run and BiDi category
                 // of first/last character of this run.
                 if (SaveOptions.AddBidiMarks)
@@ -145,7 +145,7 @@ namespace Aspose.Words.RW.Txt.Writer
                 if (listLabel != null)
                     AppendText(BuildListLabel(listLabel));
 
-                // WORDSNET-8796 MS Word writes the end of table cell as CR only (not CR+LF).
+                // FIX 8796. MS Word writes the end of table cell as CR only (not CR+LF).
                 AppendText((paragraph.IsEndOfCell && !SaveOptions.PreserveTableLayout)
                     ? ControlChar.Cr
                     : SaveOptions.ParagraphBreak);
@@ -196,7 +196,7 @@ namespace Aspose.Words.RW.Txt.Writer
         {
             if (SaveOptions.PreserveTableLayout)
             {
-                // WORDSNET-6949 The problem occurs because "previous" cells (HorizontalMerge == CellMerge.Previous) were skipped
+                // FIX 6949 - The problem occurs because "previous" cells (HorizontalMerge == CellMerge.Previous) were skipped
                 // but nested tables inside these cells were processed.
                 // Disable processing of the "previous" cells content.
                 if (!TableBuilder.StartCell(cell))
@@ -204,7 +204,7 @@ namespace Aspose.Words.RW.Txt.Writer
             }
             else if (cell.CellPr.IsMergedToPrevious)
             {
-                // WORDSNET-7020 The problem occurs because merged cells aren't skipped when PreserveTableLayout option is false.
+                // FIX 7020 - The problem occurs because merged cells aren't skipped when PreserveTableLayout option is false.
                 // All the merged cells in a range are processed and saved to output. It causes data duplication.
                 // Skip the merged cells to avoid data duplication in an output.
                 return VisitorAction.SkipThisNode;
@@ -221,7 +221,7 @@ namespace Aspose.Words.RW.Txt.Writer
 
         public override VisitorAction VisitCommentStart(Comment comment)
         {
-            // WORDSNET-25287 Put comment into a separate line.
+            // FIX 25287. Put comment into a separate line.
             if ((Builder.Length > 0) && (Builder[Builder.Length - 1] != '\r') && (Builder[Builder.Length - 1] != '\n'))
                 AppendText(SaveOptions.ParagraphBreak);
 
@@ -321,7 +321,7 @@ namespace Aspose.Words.RW.Txt.Writer
             }
             else
             {
-                // WORDSNET-19780 Append BlockQuote defined in HtmlBlock of the paragraph, if any.
+                // FIX 19780. Append BlockQuote defined in HtmlBlock of the paragraph, if any.
                 // IN. I think we should write it only once even when line is split due to limit of max page size.
                 if (IsAtStart && (mBlockQuoteLevel > 0))
                     Builder.Append(string.Format("{0} ", new string('>', mBlockQuoteLevel)));
@@ -528,7 +528,7 @@ namespace Aspose.Words.RW.Txt.Writer
         /// </remarks>
         private string BuildListLabel(ListLabel listLabel)
         {
-            // WORDSNET-17778 The ListIndentation option is introduced.
+            // FIX 17778. The ListIndentation option is introduced.
             string indent = SaveOptions.ListIndentation.GetIndent(listLabel.ListLevel.LevelNumber);
 
             string label = (SaveOptions.SimplifyListLabels)

@@ -45,7 +45,7 @@ namespace Aspose.Words.RW.Html.Css
                 CssDeclaration borderCollapse = declarations["border-collapse"];
                 if ((borderCollapse != null) && borderCollapse.Value.Equals(CssValue.Collapse))
                 {
-                    // WORDSNET-9462 According to w3w we should ignore border-spacing if value of 'border-collapse' equals to 'collapse'.
+                    // FIX 9462 - According to w3w we should ignore border-spacing if value of 'border-collapse' equals to 'collapse'.
                     declarations.AddOrReplace(new CssSpecifiedDeclaration("border-spacing", CssValue.Zero));
                     declarations.MarkUserAgent("border-spacing");
                 }

@@ -194,7 +194,7 @@ namespace  Aspose.Words.Validation
         /// </summary>
         private bool CanRemoveList(int listId)
         {
-            // WORDSNET-18579 If there is only one list and some content has reference to list (even not this one)
+            // FIX 18579. If there is only one list and some content has reference to list (even not this one)
             // treat this list as indirectly referred and do not remove from document.
             if (mUsedLists.Count > 0 && (mDoc.Lists.Count == 1))
                 return false;

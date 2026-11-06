@@ -232,7 +232,7 @@ namespace Aspose.Words.Themes
             AddColor(newDmlColor, colorIndex);
             mIsModified = true;
 
-            // WORDSNET-15915 Update document immediately.
+            // FIX 15915. Update document immediately.
             mTheme.OnChange();
         }
 

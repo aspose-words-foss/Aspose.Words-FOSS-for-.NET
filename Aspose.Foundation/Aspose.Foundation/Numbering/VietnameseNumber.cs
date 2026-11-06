@@ -63,7 +63,7 @@ namespace Aspose.Numbering
             }
 
             // alexnosk: String.Join(string, IEnumerable<string>) overload is available starting from .NET 4.0.
-#if !NET40 || CPLUSPLUS
+#if !NET40 || CPLUSPLUS || JAVA
             return string.Join(Separator, builder.ToArray());
 #else
             // For .NET 4.6.1+, .NET Standard, and .NET 6.0-10.0, we use the more memory-efficient IEnumerable overload.

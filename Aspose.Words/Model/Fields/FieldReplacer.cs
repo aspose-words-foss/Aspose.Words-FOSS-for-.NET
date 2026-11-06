@@ -52,7 +52,7 @@ namespace Aspose.Words.Fields
 
             if (FieldUtil.IsFieldResultInvisible(field))
             {
-                // WORDSNET-7552 Completely remove the field if its result is preserved from being viewed
+                // Jira 7552. Completely remove the field if its result is preserved from being viewed
                 // after all of the dependent fields are updated.
                 if (field.IsUpdating && FieldUtil.ProducesBookmarkAsResult(field.Type))
                 {
@@ -152,7 +152,7 @@ namespace Aspose.Words.Fields
             if (!StringUtil.HasChars(fieldResult) || StringUtil.ContainsAnyWhitespaces(fieldResult))
                 return FieldCharSeparators.DoubleQuotes;
 
-            // WORDSNET-7614, 7390 REWORKED.
+            // FIX 7614, 7390 REWORKED.
             // If the field's result is to be joined with other parent field's code tokens, separate it with whitespaces.
             FieldCharSeparators separators = FieldCharSeparators.None;
             if (!IsSeparateFieldBoundary(field.Start))

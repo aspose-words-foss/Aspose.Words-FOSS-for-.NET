@@ -71,7 +71,7 @@ namespace Aspose.Words.RW.Vml
                 // andrnosk: WORDSNET-8346 (conversion part) According to specification DOCX-ECMA 376 (part4) 6.1.2.14.
                 // The possible values for 'strokeok' attribute are defined by the ST_TrueFalse simple type,
                 // and for this type: 'true', 'false', 'f', 't' are possible values.
-                // WORDSNET-20845 Added resilience for 1 as true and 0 as false.
+                // FIX 20845. Added resilience for 1 as true and 0 as false.
                 case "t":
                 case "true":
                 case "1":

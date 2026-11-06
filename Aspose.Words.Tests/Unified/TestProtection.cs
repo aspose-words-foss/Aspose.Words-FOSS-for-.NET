@@ -250,8 +250,8 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-4278 Support protection password export in RTF.
-        /// WORDSNET-3613 Support proper protection password export in DOCX.
+        /// Defect 4278 (fixed) - Support protection password export in RTF.
+        /// Defect 3613 (fixed) - Support proper protection password export in DOCX.
         /// </summary>
         [Test]
         [TestCaseSource("DefaultTestScenarios")]

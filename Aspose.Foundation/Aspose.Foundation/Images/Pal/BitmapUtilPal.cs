@@ -1,6 +1,6 @@
 ﻿// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
 // 13/06/2012 by Vyacheslav Durin
-#if NETFRAMEWORK
+#if NETFRAMEWORK || JAVA
 using System.Drawing;
 using System.Drawing.Drawing2D;
 using System.Drawing.Imaging;
@@ -49,7 +49,7 @@ namespace Aspose.Images.Pal
                 int newWidth;
                 int newHeight;
 
-                // WORDSNET-22288 The metafile could have very big values for width and height. 
+                // FIX 22288 - The metafile could have very big values for width and height. 
                 // Using these values when creating a bitmap could result in a very big bitmap.
                 // This loop attempts to find suitable bitmap width and height that will not crash the system.
                 while (true)

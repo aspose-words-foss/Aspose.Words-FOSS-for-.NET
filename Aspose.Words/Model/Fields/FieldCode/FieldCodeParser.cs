@@ -259,7 +259,7 @@ namespace Aspose.Words.Fields
                     {
                         // Found the end of the current token, exit.
                         EndProbingSwitch();
-                        // WORDSNET-26152 set the end position after the last token.
+                        // FIX 26152: set the end position after the last token.
                         FinalizeToken();
                         // This can probably move beyond the range.
                         mTokenizer.MoveToNextToken();
@@ -283,7 +283,7 @@ namespace Aspose.Words.Fields
                 mTokenizer.MoveToNextToken();
             }
 
-            // WORDSNET-26152 set the end position after the last token.
+            // FIX 26152: set the end position after the last token.
             FinalizeToken();
 
             mIsEof = true;
@@ -413,8 +413,8 @@ namespace Aspose.Words.Fields
         /// <returns>True if the character delimits a token, false to continue parse.</returns>
         private bool ProcessTextChar(bool isEscaped, bool ignoreSymbolicQuotes)
         {
-            // WORDSNET-4241 the first character of the field code sets the field language.
-            // WORDSNET-4848 Support Japanese formatting picture elements.
+            // FIX 4241 - the first character of the field code sets the field language.
+            // FIX 4848 - Support Japanese formatting picture elements.
             SetLanguages();
 
             char c = mTokenizer.CurrentChar;
@@ -489,7 +489,7 @@ namespace Aspose.Words.Fields
             {
                 // A whitespace after a token, exit.
                 EndProbingSwitch();
-                // WORDSNET-26152 set the end position after the last token.
+                // FIX 26152: set the end position after the last token.
                 FinalizeToken();
 
                 return true;
@@ -522,7 +522,7 @@ namespace Aspose.Words.Fields
                         AppendToken();
                         CloseDoubleQuotes();
 
-                        // WORDSNET-26152 set the end position after the last token.
+                        // FIX 26152: set the end position after the last token.
                         MoveNextAndFinalizeToken();
                     }
                     else
@@ -596,7 +596,7 @@ namespace Aspose.Words.Fields
                     // If we have not collected any argument chars before the switch, make the current token
                     // a switch right away. Otherwise, return the argument first.
                     IsSwitch = !mArgumentBuilder.HasContent;
-                    // WORDSNET-26152 set the end position after the last token.
+                    // FIX 26152: set the end position after the last token.
                     MoveNextAndFinalizeToken();
 
                     return true;

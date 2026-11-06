@@ -212,7 +212,7 @@ namespace Aspose.Words.RW.Html.Css
                 return;
             }
 
-            // WORDSNET-8856 We insert implicit (anonymous) span elements for text inside HTML blocks.
+            // WORDSNET-8856. We insert implicit (anonymous) span elements for text inside HTML blocks.
             // Code like <p style="...">Text</p> is processed as <p style="..."><span>Text</span></p>
             if ((!CurrentElement.IsImplicit) && (!IsMappedToRunElement()))
             {

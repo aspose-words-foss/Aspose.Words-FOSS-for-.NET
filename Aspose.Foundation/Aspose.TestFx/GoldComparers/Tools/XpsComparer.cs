@@ -41,7 +41,7 @@ namespace Aspose.TestFx.GoldComparers
             lock (gIsXpsLockObject)
             {
                 string output;
-                // WORDSNET-7570 Change TEMP folder for isXps.exe to avoid conflict with TeamCity. We can't use Path.GetTempPath() because it returns TC temp folder.
+                // FIX 7570 Change TEMP folder for isXps.exe to avoid conflict with TeamCity. We can't use Path.GetTempPath() because it returns TC temp folder.
                 string tempDir = TestEnvironment.GetLocalAppDataTmp();
                 int exitCode = TestUtilPal.ExecuteProcess(exeName, String.Format(gXps.GetCmdLine1(), xpsFileName), tempDir, out output);
                 if (exitCode != 0)

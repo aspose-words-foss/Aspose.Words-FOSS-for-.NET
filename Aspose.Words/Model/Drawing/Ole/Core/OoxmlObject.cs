@@ -71,7 +71,7 @@ namespace Aspose.Words.Drawing.Core
         /// </summary>
         string IEmbeddedObject.GetFileNameForUser()
         {
-            // WORDSNET-24632 Return file name from the package part.
+            // FIX 24632. Return file name from the package part.
             return Path.GetFileNameWithoutExtension(mPartName);
         }
 

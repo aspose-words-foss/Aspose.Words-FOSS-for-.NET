@@ -87,7 +87,7 @@ namespace Aspose.Words.Validation
             bool leftUpdated = UpdateTwipsFromUnits(para, ParaAttr.LeftIndentUnits);
             bool firstLineUpdated = UpdateTwipsFromUnits(para, ParaAttr.FirstLineIndentUnits);
 
-            // WORDSNET-19909 Update left indent using hanging even if "FirstLineIndentUnits" is not specified.
+            // FIX 19909 - Update left indent using hanging even if "FirstLineIndentUnits" is not specified.
             if (firstLineUpdated || leftUpdated)
                 ApplyHangingToLeftIndent(para.ParaPr, (int)((IParaAttrSource)para).FetchParaAttr(ParaAttr.FirstLineIndent));
 

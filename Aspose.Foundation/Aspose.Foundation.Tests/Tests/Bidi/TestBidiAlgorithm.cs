@@ -296,6 +296,88 @@ namespace Aspose.Tests.Bidi
             CheckBidiRun("1/2+3", false, 0, runs[1]);
         }
 
+        /// <summary>
+        /// Text inserted into the document model keeps its logical order.
+        /// </summary>
+        [Test]
+        public void TestInsertedTextLtrParagraph()
+        {
+            BidiRun[] runs = BidiAlgorithm.ApplyToInsertedText("abc \u05E9\u05DC\u05D5\u05DD def", false);
+
+            Assert.That(runs.Length, Is.EqualTo(3));
+            CheckBidiRun("abc ", false, 0, runs[0]);
+            CheckBidiRun("\u05E9\u05DC\u05D5\u05DD", true, 0, runs[1]);
+            CheckBidiRun(" def", false, 0, runs[2]);
+        }
+
+        /// <summary>
+        /// A right-to-left number with '+', '-' or '/' needs the Hebrew bidi locale, as in <see cref="TestJira13787Hebrew"/>.
+        /// </summary>
+        [Test]
+        public void TestInsertedTextHebrewNumberSeparators()
+        {
+            BidiRun[] runs = BidiAlgorithm.ApplyToInsertedText("\u05E9\u05E0\u05D1 1+2-3/4 \u05D2\u05E7\u05DB", true);
+
+            Assert.That(runs.Length, Is.EqualTo(3));
+            CheckBidiRun("\u05E9\u05E0\u05D1 ", true, 0, runs[0]);
+            CheckBidiRunHebrewRtl("1+2-3/4", 0, runs[1]);
+            CheckBidiRun(" \u05D2\u05E7\u05DB", true, 0, runs[2]);
+        }
+
+        /// <summary>
+        /// Runs of text whose direction differs from the paragraph direction are inserted in reverse order.
+        /// </summary>
+        [Test]
+        public void TestInsertedTextReversedInOppositeParagraph()
+        {
+            // The lowest level of the text is 1 (right-to-left) in a left-to-right paragraph.
+            BidiRun[] runs = BidiAlgorithm.ApplyToInsertedText("\u05D1$1) 3.14%", false);
+
+            Assert.That(runs.Length, Is.EqualTo(4));
+            CheckBidiRun("3.14%", false, 0, runs[0]);
+            CheckBidiRun(") ", true, 0, runs[1]);
+            CheckBidiRun("$1", false, 0, runs[2]);
+            CheckBidiRun("\u05D1", true, 0, runs[3]);
+
+            // The same text in a right-to-left paragraph keeps its order.
+            runs = BidiAlgorithm.ApplyToInsertedText("\u05D1$1) 3.14%", true);
+
+            Assert.That(runs.Length, Is.EqualTo(4));
+            CheckBidiRun("\u05D1", true, 0, runs[0]);
+            CheckBidiRun("$1", false, 0, runs[1]);
+            CheckBidiRun(") ", true, 0, runs[2]);
+            CheckBidiRun("3.14%", false, 0, runs[3]);
+        }
+
+        /// <summary>
+        /// In a field result numbers get the level of the text before them.
+        /// </summary>
+        [Test]
+        public void TestFieldResultNumbers()
+        {
+            BidiRun[] runs = BidiAlgorithm.ApplyToFieldResult("\u05E9\u05E0\u05D1 1+2-3/4 \u05D2\u05E7\u05DB", true);
+
+            Assert.That(runs.Length, Is.EqualTo(1));
+            CheckBidiRun("\u05E9\u05E0\u05D1 1+2-3/4 \u05D2\u05E7\u05DB", true, 0, runs[0]);
+
+            runs = BidiAlgorithm.ApplyToFieldResult("\u05D1$1) 3.14%", false);
+
+            Assert.That(runs.Length, Is.EqualTo(1));
+            CheckBidiRun("\u05D1$1) 3.14%", true, 0, runs[0]);
+        }
+
+        /// <summary>
+        /// Text of embedding characters only gives no runs.
+        /// </summary>
+        [Test]
+        public void TestEmbeddingCharactersOnly()
+        {
+            Assert.That(BidiAlgorithm.ApplyToInsertedText("\u202E", false).Length, Is.EqualTo(0));
+            Assert.That(BidiAlgorithm.ApplyToFieldResult("\u202B\u202C", true).Length, Is.EqualTo(0));
+            Assert.That(BidiAlgorithm.Apply(new BidiSourceRun[] { new BidiSourceRun("\u202D") }, false, false, true).Length,
+                Is.EqualTo(0));
+        }
+
         private static void CheckBidiRun(string expectedText, bool expectedRtl, int expectedSourceRunIndex, BidiRun run)
         {
             Assert.That(run.Text, Is.EqualTo(expectedText));

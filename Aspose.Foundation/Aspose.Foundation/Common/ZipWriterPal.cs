@@ -3,8 +3,8 @@
 
 using System;
 using System.IO;
+using System.IO.Compression;
 using Aspose.JavaAttributes;
-using Aspose.Zip;
 
 namespace Aspose.Common
 {
@@ -26,15 +26,13 @@ namespace Aspose.Common
         /// </summary>
         public ZipWriterPal(Stream dstStream, ZipCompressionLevel compressionLevel, Zip64Option zip64)
         {
-            mZipFile = new ZipFile();
-            mZipFile.UseZip64WhenSaving = zip64;
-            mZipFile.CompressionLevel = (CompressionLevel)compressionLevel;
-            mDstStream = dstStream;
+            mWriter = new ZipArchiveWriter(dstStream, ToCompressionLevel(compressionLevel), zip64);
+            mWriter.SetDeflateLevelFlags(ToDeflateLevelFlags(compressionLevel));
         }
 
         public void Dispose()
         {
-            mZipFile.Dispose();
+            // The writer holds no resources of its own; see the remarks of ZipReaderPal.
         }
 
         /// <summary>
@@ -53,21 +51,13 @@ namespace Aspose.Common
         /// </summary>
         internal void AddEntry(string fileName, Stream srcStream, DateTime entryDateTime)
         {
-            ZipEntry entry = mZipFile.AddEntry(fileName, null, srcStream);
+            // DateTime.MinValue means that entryDateTime wasn't set; the entry then gets the current time, which is
+            // the fixed time of the test mode when tests run.
+            DateTime lastModified = DateTime.MinValue.Equals(entryDateTime)
+                ? DateTimeUtil.GetNow()
+                : entryDateTime.ToLocalTime();
 
-            // This condition means that entryDateTime wasn't set.
-            if (!DateTime.MinValue.Equals(entryDateTime))
-            {
-                entry.LastModified = new DateTime(entryDateTime.ToUniversalTime().Ticks, DateTimeKind.Local);
-            }
-#if CPLUSPLUS
-            else
-            {
-                // C++ ZipFile implementation know nothing about our test mode
-                // Let's initialize it the same way as C# (and as tests expects)
-                entry.LastModified = DateTimeUtil.GetNow().ToUniversalTime();
-            }
-#endif
+            mWriter.AddEntry(fileName, srcStream, lastModified, mCompress);
         }
 
         /// <summary>
@@ -75,8 +65,7 @@ namespace Aspose.Common
         /// </summary>
         public void AddStoredEntry(string fileName, byte[] data)
         {
-            ZipEntry entry = mZipFile.AddEntry(fileName, null, data);
-            entry.CompressionMethod = 0x00; // No compression.
+            mWriter.AddEntry(fileName, new MemoryStream(data, false), DateTimeUtil.GetNow(), false);
         }
 
         /// <summary>
@@ -84,16 +73,41 @@ namespace Aspose.Common
         /// </summary>
         public void Finish()
         {
-            mZipFile.Save(mDstStream);
+            mWriter.Finish();
+        }
+
+        /// <summary>
+        /// Maps the nine zlib levels onto the levels of <see cref="System.IO.Compression.DeflateStream"/>.
+        /// </summary>
+        private CompressionLevel ToCompressionLevel(ZipCompressionLevel level)
+        {
+            mCompress = level != ZipCompressionLevel.None;
+            if (level == ZipCompressionLevel.None)
+                return CompressionLevel.NoCompression;
+            return (level <= ZipCompressionLevel.Level3)
+                ? CompressionLevel.Fastest
+                : CompressionLevel.Optimal;
+        }
+
+        /// <summary>
+        /// The general purpose flag bits with which PKZIP records the deflate level: super fast (1) 0x6, fast (2-3) 0x4,
+        /// normal (4-8) 0x0, maximum (9) 0x2. Kept as the previous ZIP library wrote them (WORDSNET-20169).
+        /// </summary>
+        private static int ToDeflateLevelFlags(ZipCompressionLevel level)
+        {
+            if (level == ZipCompressionLevel.Level1)
+                return 0x0006;
+            if ((level == ZipCompressionLevel.Level2) || (level == ZipCompressionLevel.Level3))
+                return 0x0004;
+            if (level == ZipCompressionLevel.Level9)
+                return 0x0002;
+            return 0;
         }
 
         internal const ZipCompressionLevel DefaultCompressionLevel = ZipCompressionLevel.Level5;
         internal const Zip64Option DefaultZip64Mode = Zip64Option.Never;
 
-        /// <summary>
-        /// Although <see cref="ZipFile"/> is IDisposable, it is not responsible for any resources in our case hence we don't dispose it.
-        /// </summary>
-        private readonly ZipFile mZipFile;
-        private readonly Stream mDstStream;
+        private readonly ZipArchiveWriter mWriter;
+        private bool mCompress;
     }
 }

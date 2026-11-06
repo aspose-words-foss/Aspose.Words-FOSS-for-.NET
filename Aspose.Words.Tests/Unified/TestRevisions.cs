@@ -374,7 +374,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-2078 Accepted revisions still affect HasRevisions.
+        /// Defect 2078 (fixed) - Accepted revisions still affect HasRevisions.
         /// Same as TestRevisionNumberAccepted, but list is set in the style, not in the paragraph.
         /// </summary>
         [Test]
@@ -409,7 +409,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-5515 Enable "Track changes" automatically when protect document with AllowOnlyRevisions protection type.
+        /// Defect 5515 (fixed) - Enable "Track changes" automatically when protect document with AllowOnlyRevisions protection type.
         /// </summary>
         [Test]
         [TestCaseSource("DefaultTestScenarios")]
@@ -432,14 +432,14 @@ namespace Aspose.Words.Tests.Unified
             // When you open this document in MS Word, you should be able to edit it and the track changes will be on.
             TestUtil.SaveOpen(doc, @"Model\Revision\TestAutoUpdateTrackRevisions", lf, sf);
 
-            // WORDSNET-7715 Setting another protection type does not turn it off if tracking is on already.
+            // FIX 7715 Setting another protection type does not turn it off if tracking is on already.
             Assert.That(doc.TrackRevisions, Is.True);
             doc.Protect(ProtectionType.ReadOnly);
             Assert.That(doc.TrackRevisions, Is.True);
         }
 
         /// <summary>
-        /// WORDSNET-5483 Track change disappears after open/save document using Aspose.Words.
+        /// Defect 5483 (fixed) - Track change disappears after open/save document using Aspose.Words.
         /// RK Our DOC importer used to skip zero highlight color for unknown reason. Fixed.
         /// </summary>
         [Test]
@@ -460,7 +460,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-9012 When imported from RTF, TA fields are not deleted when revisions are accepted.
+        /// Defect 9012 - When imported from RTF, TA fields are not deleted when revisions are accepted.
         /// </summary>
         [Test]
         [TestCaseSource("DefaultTestScenarios")]
@@ -495,7 +495,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// WORDSNET-9525 SmartTags are not removed when accept all revisions.
+        /// Defect 9525 (fixed) - SmartTags are not removed when accept all revisions.
         /// Added deletion of smart tags when they become empty after deleting revisions.
         /// </summary>
         [Test]
@@ -569,7 +569,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Relates to WORDSNET-8423
+        /// Relates to WORDSNET-8423.
         /// Tests that PositiveDifference is calculated properly for runs.
         /// </summary>
         [Test]
@@ -595,7 +595,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-8423
+        /// Relates to WORDSNET-8423.
         /// Deep test PositiveDifference calculation if both style and paragraph was revised.
         /// </summary>
         [Test]
@@ -621,7 +621,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-8423
+        /// Relates to WORDSNET-8423.
         /// Tests style PositiveDifference calculation for attribute defined in base style.
         /// </summary>
         [Test]
@@ -656,7 +656,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Relates to WORDSNET-8423
+        /// Relates to WORDSNET-8423.
         /// Shows problem with style format revision and document defaults.
         /// </summary>
         [Test]
@@ -709,7 +709,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-8423
+        /// Relates to WORDSNET-8423.
         /// Test PositiveDifference calculation for inherited styles.
         /// </summary>
         /// <remarks>
@@ -937,7 +937,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Relates to WORDSNET-14309 Issue with cell revision accept/reject.
+        /// Relates to WORDSNET-14309. Issue with cell revision accept/reject.
         /// </summary>
         [Test]
         public void TestCellRevisionAccept()
@@ -1031,7 +1031,7 @@ namespace Aspose.Words.Tests.Unified
         {
             Document doc = TestUtil.Open(@"Model\Revision\TestDataBindingSdtRevision.docx");
 
-            // WORDSNET-16303 When track changes SDT content is updated even for DOCX. Reset this flag to pass this test.
+            // FIX 16303. When track changes SDT content is updated even for DOCX. Reset this flag to pass this test.
             doc.TrackRevisions = false;
             doc = TestUtil.SaveOpen(doc, @"Model\Revision\TestDataBindingSdtRevision", UnifiedScenario.Docx2DocxNoGold);
             Assert.That(doc.Revisions.Count, Is.EqualTo(4));
@@ -1357,7 +1357,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-24550
+        /// Relates to WORDSNET-24550.
         /// Test differs from <see cref="Test24550"/> in one missed attribute in direct "before" run properties.
         /// In this case this attribute should be also missed in revision "after" properties of the run.
         /// </summary>

@@ -167,11 +167,11 @@ namespace Aspose.Words
                     continue;
 
                 // Not sure that we need to join with tables.
-                if ((prevSibling.NodeType == NodeType.Table) || // WORDSNET-13874
-                    (sourceNode.NodeType == NodeType.Table))    // WORDSNET-14353
+                if ((prevSibling.NodeType == NodeType.Table) || // FIX 13874.
+                    (sourceNode.NodeType == NodeType.Table))    // FIX 14353.
                     continue;
 
-                // WORDSNET-15194 Do not join paragraph with StructuredDocumentTag.
+                // FIX 15194. Do not join paragraph with StructuredDocumentTag.
                 if (prevSibling.NodeType == NodeType.StructuredDocumentTag)
                     continue;
 
@@ -241,7 +241,7 @@ namespace Aspose.Words
                 if (joinNode.NodeType == NodeType.StructuredDocumentTag)
                     continue;
 
-                // WORDSNET-25105 Do not join OfficeMath.
+                // FIX 25105. Do not join OfficeMath.
                 if (joinNode.NodeType == NodeType.OfficeMath)
                     continue;
 

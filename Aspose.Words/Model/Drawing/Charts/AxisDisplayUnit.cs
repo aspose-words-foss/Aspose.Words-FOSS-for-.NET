@@ -162,7 +162,7 @@ namespace Aspose.Words.Drawing.Charts
         /// Indicates whether the title of display unit extends beyond the chart space.
         /// </summary>
         /// <remarks>
-        /// WORDSNET-24266 MS Words in some cases renders display unit title outside the chart space.
+        /// FIX WORRDSNET-24266 - MS Words in some cases renders display unit title outside the chart space.
         /// </remarks>
         internal bool DoesGoBeyondChart
         {

@@ -84,7 +84,7 @@ namespace Aspose.Words.RW.Txt.Writer
                 ? text.ToUpper()
                 : text;
 
-            // WORDSNET-25757 Convert text with single character (that is most probably symbol entity (<w:sym> element in DOCX))
+            // FIX 25757. Convert text with single character (that is most probably symbol entity (<w:sym> element in DOCX))
             // with Wingding font from PUA to analogue character from some other Unicode area. This allows to avoid converting
             // it later to Symbol character with FontUtil.UnicodeToSymbol(), as in some cases this is not correct.
             if ((text.Length == 1) && (run.RunPr.ComplexNameAscii.Resolve(run.Document.GetThemeInternal()) == "Wingdings"))

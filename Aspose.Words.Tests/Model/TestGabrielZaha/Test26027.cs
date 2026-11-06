@@ -16,7 +16,7 @@ using NUnit.Framework;
 namespace Aspose.Words.Tests.Model
 {
     /// <summary>
-    /// WORDSNET-26027 (fixed) - Paragraph formatting changed after updating CXP
+    /// WORDSNET-26027 Paragraph formatting changed after updating CXP
     /// XML Mapping logic has been changed.
     /// Tested on Microsoft® Word 2019 MSO (Version 2309 Build 16.0.16827.20166) 32-bit.
     /// </summary>

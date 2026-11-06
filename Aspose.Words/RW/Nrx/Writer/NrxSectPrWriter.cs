@@ -50,7 +50,7 @@ namespace Aspose.Words.RW.Nrx.Writer
                 if (writer.IsDocx)
                     builder.WriteAttribute("w:rsidSect", NrxXmlUtil.IntToHex(sectPr[SectAttr.Rsid]));
 
-                // WORDSNET-25040 Check if we need to additional handling for certain revised attributes.
+                // FIX 25040. Check if we need to additional handling for certain revised attributes.
                 SectPr deltaSectPr = CalculateBeforeChangesDelta(sectPr, afterChanges);
                 if (deltaSectPr.Count > 0)
                 {
@@ -100,7 +100,7 @@ namespace Aspose.Words.RW.Nrx.Writer
         /// </summary>
         /// <remarks>
         /// This methods calculates "compensation" delta to properly handle section revision reading logic
-        /// found per WORDSNET-25040
+        /// found per WORDSNET-25040.
         ///
         /// Actually this methods acts very similar to beforeChanges.Collapse(afterChanges) performed for
         /// certain attributes only.
@@ -211,7 +211,7 @@ namespace Aspose.Words.RW.Nrx.Writer
                         titlePg = value;
                         break;
                     case SectAttr.Unlocked:
-                        // WORDSNET-20831 Value that should be written to DOCX should be !SectAttr.Unlocked.
+                        // FIX 20831. Value that should be written to DOCX should be !SectAttr.Unlocked.
                         formProt = !((bool)value);
                         break;
                     case SectAttr.SuppressEndnotes:
@@ -463,7 +463,7 @@ namespace Aspose.Words.RW.Nrx.Writer
                         builder.WriteElementWithAttributes(
                             "w:col",
                             "w:w", (columns[i].RawWidth > 0) ? (object)columns[i].RawWidth : null,
-                            // WORDSNET-24120 Google Docs cannot open a document in the edit mode, if the space attribute
+                            // FIX 24120. Google Docs cannot open a document in the edit mode, if the space attribute
                             // is not defined when cols/equalWidth is false. Let's always write the attribute.
                             // ISO/IEC 29500 doesn't specify a default value of the attribute; 0 is the default value
                             // in MS Word ([MS-OI29500]).

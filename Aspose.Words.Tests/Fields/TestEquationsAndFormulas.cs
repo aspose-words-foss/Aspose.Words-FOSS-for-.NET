@@ -3,7 +3,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Globalization;
 using System.Threading;
 using Aspose.Common;
@@ -142,7 +141,7 @@ namespace Aspose.Words.Tests.Fields
         }
 
         /// <summary>
-        /// WORDSNET-13542 Test how bookmark references work.
+        /// Defect 13542 (fixed) - Test how bookmark references work.
         /// </summary>
         [Test]
         public void TestBookmarkReference()
@@ -249,7 +248,7 @@ namespace Aspose.Words.Tests.Fields
         }
 
         /// <summary>
-        /// WORDSNET-25839  NullReferenceException when updating a field with SUM(BELOW).
+        /// WORDSNET-25839 NullReferenceException when updating a field with SUM(BELOW).
         /// Table boundaries shall be checked when skipping merged cells.
         /// This test checks a similar problem with SUM(RIGHT).
         /// </summary>

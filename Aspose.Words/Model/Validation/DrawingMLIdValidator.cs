@@ -39,7 +39,7 @@ namespace Aspose.Words.Validation
 
             foreach (ShapeBase dml in mDrawindMls)
             {
-                // WORDSNET-17926 ShapeId might be missing.
+                // FIX 17926. ShapeId might be missing.
                 // Assign any value it will be validated below anyway.
                 int prevId = dml.ShapePr.Contains(ShapeAttr.ShapeId)
                     ? (int)dml.ShapePr[ShapeAttr.ShapeId]
@@ -63,7 +63,7 @@ namespace Aspose.Words.Validation
                     
                     if (dml.IsTopLevel)
                     {
-                        // WORDSNET-19042 Set the image id to get the same results when save the same document.
+                        // FIX 19042. Set the image id to get the same results when save the same document.
                         nvPr.Id = (int)dml.ShapePr[ShapeAttr.ShapeId];
                     }
                     else

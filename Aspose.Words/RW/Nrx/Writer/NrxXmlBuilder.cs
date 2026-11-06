@@ -450,7 +450,7 @@ namespace Aspose.Words.RW.Nrx.Writer
         /// <param name="value">Guid value for the attribute.</param>
         internal void WriteAttribute(string attributeName, Guid value)
         {
-            // WORDSNET-10971 Format string "B" matches to the regular expression pattern
+            // FIX 10971. Format string "B" matches to the regular expression pattern
             // \{[0-9A-F]{8}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{4}-[0-9A-F]{12}\}
             // and corresponds to ST_Guid type of 5.1.12.27, ECMA-376, part 4.
             WriteAttributeString(attributeName, value.ToString("B"));
@@ -470,7 +470,7 @@ namespace Aspose.Words.RW.Nrx.Writer
         /// </remarks>
         internal void WriteAttribute(string attributeName, DateTime value)
         {
-            //WORDSJAVA-2406: if data-time is Local - convert it to UTC.
+            //FIX WORDSJAVA-2406: if data-time is Local - convert it to UTC.
             if (value.Kind == DateTimeKind.Local)
                 value = value.ToUniversalTime();
 
@@ -615,7 +615,7 @@ namespace Aspose.Words.RW.Nrx.Writer
             if (border == null || border.IsInherited)
                 return;
 
-            // WORDSNET-11214 MS Word writes 'DistanceFromText' even when LineStyle is 'None'.
+            // FIX 11214. MS Word writes 'DistanceFromText' even when LineStyle is 'None'.
             if (border.IsNil)
                 WriteElementWithAttributes(elementName, "w:val", "nil");
             else

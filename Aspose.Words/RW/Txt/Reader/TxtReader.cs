@@ -65,7 +65,7 @@ namespace Aspose.Words.RW.Txt.Reader
             bool wasEmptyDocument = mDocument.FirstSection == null;
             mDocumentBuilder = new DocumentBuilder(mDocument);
 
-            // WORDSNET-19067 We have introduced a new DocumentDirection load option and
+            // FIX 19067. We have introduced a new DocumentDirection load option and
             // need to set paragraph BiDi attribute in accordance with it.
             if ((mLoadOptions.DocumentDirection == DocumentDirection.RightToLeft) ||
                 ((mLoadOptions.DocumentDirection == DocumentDirection.Auto) && mHasRtlScript))
@@ -76,7 +76,7 @@ namespace Aspose.Words.RW.Txt.Reader
             mParagraphLists = new Dictionary<TxtParagraph, List>();
             mSpaceWidth = -1;
 
-            // WORDSNET-22891 Implemented TXT loading progress notification.
+            // FIX 22891. Implemented TXT loading progress notification.
             LoadingProgressProcessor progressProcessor = new LoadingProgressProcessor(mDocument, mLoadOptions);
             TxtParagraph[] paragraphs = paragraphReader.Read(progressProcessor);
             foreach (TxtParagraph paragraph in paragraphs)
@@ -90,7 +90,7 @@ namespace Aspose.Words.RW.Txt.Reader
             // If necessary, runs are split to several to assign font.
             mDocumentBuilder.Document.Accept(new TxtFontSetter());
 
-            // WORDSNET-17877 Set locale-dependent default page size.
+            // FIX 17877 Set locale-dependent default page size.
             mDocument.FirstSection.SectPr.SetDefaultPageSize();
         }
 
@@ -196,7 +196,7 @@ namespace Aspose.Words.RW.Txt.Reader
 
             paragraph.Write(mDocumentBuilder, mLoadOptions);
 
-            // WORDSNET-10612 List paragraph could be built from the string, which is ended with page break symbol (0x12).
+            // FIX 10612. List paragraph could be built from the string, which is ended with page break symbol (0x12).
             if (paragraph.IsNewSectionRequested)
                 mDocumentBuilder.InsertSection(SectionStart.NewPage);
         }
@@ -232,7 +232,7 @@ namespace Aspose.Words.RW.Txt.Reader
             mDocumentBuilder.ListFormat.ListLevelNumber = numbering.ListLevelNumber;
             mDocumentBuilder.ListFormat.ListLevel.NumberStyle = numbering.NumberingStyle.NumberStyle;
 
-            // WORDSNET-9968 We should specify font properties for a ListLevel, in case the document starts from a list paragraph.
+            // FIX 9968. We should specify font properties for a ListLevel, in case the document starts from a list paragraph.
             SetFontProperties(mDocumentBuilder.ListFormat.ListLevel.Font);
 
             mDocumentBuilder.ListFormat.ListLevel.NumberFormat =

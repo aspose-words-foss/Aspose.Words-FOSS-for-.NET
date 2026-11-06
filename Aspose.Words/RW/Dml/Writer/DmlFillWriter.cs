@@ -117,7 +117,7 @@ namespace Aspose.Words.RW.Dml.Writer
         internal static void WriteBlipImage(DmlBlip blip, IDmlShapeWriterContext writer)
         {
             NrxXmlBuilder builder = writer.Builder;
-            // WORDSNET-17960 If the length of the embedded image is zero, then there is nothing to write.
+            // FIX 17960 If the length of the embedded image is zero, then there is nothing to write.
             if (blip.HasEmbedImage)
             {
                 string imageId = writer.WriteImageBinData(blip.EmbedImage);
@@ -233,10 +233,10 @@ namespace Aspose.Words.RW.Dml.Writer
             string tagName = string.Format("{0}:solidFill", prefix);
 
             DmlColor color;
-            // WORDSNET-12980 If color was not initialized yet, we should initialize it.
+            // FIX 12980. If color was not initialized yet, we should initialize it.
             // Otherwise we will write empty string for the color and
             // this causes MS Word to crash.
-            // WORDSNET-13497 Except placeholder color.
+            // FIX 13497. Except placeholder color.
             if (solidFill.IsColorEmpty && (solidFill.Color.ColorType != DmlColorType.PlaceholderColor))
             {
                 color = DmlColor.CreateFromDrColor(DrColor.Empty);

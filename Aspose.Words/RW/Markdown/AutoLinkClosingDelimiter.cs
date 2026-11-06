@@ -30,7 +30,7 @@ namespace Aspose.Words.RW.Markdown
                     continue;
                 }
 
-                // WORDSNET-20703 There cannot be nested AutoLinks by spec, so check it and exit if found.     
+                // FIX 20703. There cannot be nested AutoLinks by spec, so check it and exit if found.     
                 if (curDelimiter.Type == DelimiterType.AutoLinkClosing)
                     return null;
 

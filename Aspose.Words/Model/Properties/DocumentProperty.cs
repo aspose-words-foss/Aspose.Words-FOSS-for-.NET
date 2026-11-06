@@ -55,7 +55,7 @@ namespace Aspose.Words.Properties
                     StringBuilder sb = new StringBuilder();
                     foreach (char ch in ((string) value)) // spare parenthesis for java autoporting
                     {
-                        // WORDSNET-12511 Word replaces characters below 0x09 with its HEX representation while displays it in UI.
+                        // FIX 12511. Word replaces characters below 0x09 with its HEX representation while displays it in UI.
                         if (ch <= 0x08)
                             sb.AppendFormat("_x{0:X4}_", (int)ch);
                         else
@@ -169,7 +169,7 @@ namespace Aspose.Words.Properties
                     // Return only the date part since no time part is stored in a date time property.
                     return ((DateTime)ValueInternal).ToShortDateString();
                 case PropertyType.Double:
-                    // TestDocumentInformation.testJira12287Original()
+                    // FIX TestDocumentInformation.testJira12287Original()
                     // .Net formats '1.0' as '1'. Let's Java does the same.
                     return FormatterPal.DoubleToStr((double) ValueInternal);
                 case PropertyType.String:

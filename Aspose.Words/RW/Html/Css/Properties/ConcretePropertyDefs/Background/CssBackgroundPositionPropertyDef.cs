@@ -92,7 +92,7 @@ namespace Aspose.Words.RW.Html.Css
                    cssValue.Equals(CssValue.Left) ||
                    cssValue.Equals(CssValue.Center) ||
                    cssValue.Equals(CssValue.Right) ||
-                   // WORDSNET-10223 We must read 'x' position in number values
+                   // FIX 10223 - We must read 'x' position in number values
                    // which is applied by some browsers in quirks mode.
                    (cssValue.ValueType == CssValueType.Number);
         }
@@ -104,7 +104,7 @@ namespace Aspose.Words.RW.Html.Css
                    cssValue.Equals(CssValue.Top) ||
                    cssValue.Equals(CssValue.Center) ||
                    cssValue.Equals(CssValue.Bottom) ||
-                   // WORDSNET-10223 We must read 'y' position in number values
+                   // FIX 10223 - We must read 'y' position in number values
                    // which is applied by some browsers in quirks mode.
                    (cssValue.ValueType == CssValueType.Number);
         }

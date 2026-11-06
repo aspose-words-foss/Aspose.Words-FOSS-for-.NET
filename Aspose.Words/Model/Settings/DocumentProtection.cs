@@ -98,7 +98,7 @@ namespace Aspose.Words.Settings
             if (result)
                 return true;
 
-            // WORDSNET-12016 If above hash check is failed do additional try using another initial bytes generation method.
+            // FIX 12016. If above hash check is failed do additional try using another initial bytes generation method.
             if (!mPasswordHash.IsEmpty)
                 hash.CalculateWriteProtectionHash(password, mPasswordHash);
 

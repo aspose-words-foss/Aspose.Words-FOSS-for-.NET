@@ -139,7 +139,7 @@ namespace Aspose.Words.RW.Vml
                 }
 
                 // andrnosk: WORDSNET-5188 MSWord simply ignores white spaces, AW should do the same.
-                // WORDSNET-13556 Line breaks are ignored as well.
+                // FIX 13556. Line breaks are ignored as well.
                 else if ((c == ' ') || (c == '\r') || (c == '\n'))
                 {
                     // andrnosk: Do nothing.

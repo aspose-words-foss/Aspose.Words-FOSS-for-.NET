@@ -47,7 +47,7 @@ namespace Aspose.Words
 
             // According to "Office Drawing Extensions to Office Open XML Structure" textbox 'id' is unsignedShort type value,
             // that is why we use half of unsignedShort as a start unique id (ushort.MaxValue / 2).
-            // WORDSNET-22298 Exclude 0x7FFF value from the id's range. In the Word 2019 64 bit this value breaks document layout.
+            // FIX 22298. Exclude 0x7FFF value from the id's range. In the Word 2019 64 bit this value breaks document layout.
             mNextDmlTextBoxId = 32768;
 
             mFontInfos = new FontInfoCollection();
@@ -708,7 +708,7 @@ namespace Aspose.Words
             get { return (BackgroundShape != null) ? BackgroundShape.FillColor : Color.Empty; }
             set
             {
-                // WORDSNET-20068 Color.Empty should remove BackgroundShape.
+                // FIX-20068. Color.Empty should remove BackgroundShape.
                 if (value.IsEmpty)
                 {
                     BackgroundShape = null;

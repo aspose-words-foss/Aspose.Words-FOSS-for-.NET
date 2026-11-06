@@ -3,10 +3,10 @@
 
 using System;
 using System.IO;
+using System.IO.Compression;
 
 using Aspose.IO;
 using Aspose.JavaAttributes;
-using Aspose.Zip;
 
 namespace Aspose.Common
 {
@@ -23,7 +23,23 @@ namespace Aspose.Common
         /// <returns>true if the stream contains a valid zip archive.</returns>
         public static bool IsZipFile(Stream stream)
         {
-            return ZipFile.IsZipFile(stream, false);
+            if (!stream.CanRead || !stream.CanSeek)
+                return false;
+
+            long position = stream.Position;
+            try
+            {
+                new ZipArchiveReader(stream, null);
+                return true;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+            finally
+            {
+                stream.Position = position;
+            }
         }
 
 
@@ -90,7 +106,7 @@ namespace Aspose.Common
         }
 
         /// <summary>
-        /// Compresses a stream into a memory stream. 
+        /// Compresses a stream into a memory stream.
         /// The destination memory stream can be at any position.
         /// </summary>
         /// <param name="srcStream">The original data.</param>
@@ -118,7 +134,9 @@ namespace Aspose.Common
             switch (method)
             {
                 case ZipMethod.Deflate:
-                    return new DeflateStream(stream, compressionMode, true);
+                    return (compressionMode == CompressionMode.Compress)
+                        ? new DeflateStream(stream, CompressionLevel.Optimal, true)
+                        : new DeflateStream(stream, CompressionMode.Decompress, true);
                 case ZipMethod.Zlib:
                     return new ZlibStream(stream, compressionMode, true);
                 default:

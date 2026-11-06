@@ -71,7 +71,7 @@ namespace Aspose.Words.RW.Docx.Writer
 
             dstDoc.WarningCallback = null;
             dstDoc.BuiltInDocumentProperties.Clear();
-            // WORDSNET-23347 At this point all SDTs are updated
+            // FIX 23347. At this point all SDTs are updated
             // and we can remove corresponding CustomXmlParts to mimic Word.
             dstDoc.CustomXmlParts.Clear();
 
@@ -135,7 +135,7 @@ namespace Aspose.Words.RW.Docx.Writer
                     break;
             }
 
-            // WORDSNET-23887 The Word inserts start of bookmarks to the result when bookmarks in the destination are inconsistent.
+            // FIX 23887. The Word inserts start of bookmarks to the result when bookmarks in the destination are inconsistent.
             FixMissingBookmarksStarts(node, dstDoc, importer);
         }
 
@@ -372,7 +372,7 @@ namespace Aspose.Words.RW.Docx.Writer
             {
                 // Actually between cell and imported SDT may be other SDT's. And we should to import
                 // these SDT's, change SDT's levels and remove cell. Skip this logic for a while.
-                // WORDSNET-23220 Iterate through nodes in reverse order.
+                // FIX 23220. Iterate through nodes in reverse order.
                 for (Node cellChild = firstCell.LastChild; cellChild != null; cellChild = firstCell.LastChild)
                     builder.CurrentStory.PrependChild(cellChild);
 

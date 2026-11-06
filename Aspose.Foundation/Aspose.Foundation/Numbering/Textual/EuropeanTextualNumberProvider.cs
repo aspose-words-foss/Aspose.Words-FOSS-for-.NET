@@ -16,7 +16,7 @@ namespace Aspose.Numbering
         {
             if (value < 20)
             {
-                // WORDSNET-4984 Index out of range when converting 100.
+                // FIX 4984 - Index out of range when converting 100.
                 if (value > 0)
                 {
                     AppendHundredFirst19(builder, value, hundreds, isCardinal, hasHigherDigit, hasLowerDigit, isCardinalOriginal, thousands, thousandIndex);

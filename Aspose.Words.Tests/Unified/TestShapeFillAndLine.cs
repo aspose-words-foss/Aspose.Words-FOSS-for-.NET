@@ -117,7 +117,7 @@ namespace Aspose.Words.Tests.Unified
         {
             Document doc = TestUtil.OpenSaveOpen(@"Model\Shape\Fill\TestFillPattern", lf, sf);
 
-            // WORDSNET-1118 Pattern or texture fills are not saved to DOC.
+            // Defect 1118 (fixed) - Pattern or texture fills are not saved to DOC.
             Shape shape = (Shape)doc.GetChild(NodeType.Shape, 0, true);
             Assert.That(shape.Fill.ImageBytes, IsNot.Null());
             // This is PresetTexture.Newspint, but we only store this attribute in DOC and RTF.
@@ -195,7 +195,7 @@ namespace Aspose.Words.Tests.Unified
         {
             Document doc = TestUtil.OpenSaveOpen(@"Model\Shape\Stroke\TestLinePattern", lf, sf);
 
-            // WORDSNET-1118 Pattern or texture fills are not saved to DOC.
+            // Defect 1118 (fixed) - Pattern or texture fills are not saved to DOC.
             Shape shape = (Shape)doc.GetChild(NodeType.Shape, 0, true);
             Assert.That(shape.Stroke.ImageBytes, IsNot.Null());
             // This is PresetTexture.HorizontalBrick, but we only store this attribute in DOC and RTF.

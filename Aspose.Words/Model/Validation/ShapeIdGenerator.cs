@@ -50,7 +50,7 @@ namespace Aspose.Words.Validation
             foreach (ShapeBase shape in mHeaderShapes)
                 UpdateShapeIds(shape, shapeId++);
 
-            // WORDSNET-5295 Update footnote separator's shape id.
+            // FIX 5295. Update footnote separator's shape id.
             // AM. I believe this collection should be small so it won't be expensive task.
             foreach (FootnoteSeparator separator in mSaveInfo.Document.FootnoteSeparators)
             {
@@ -188,7 +188,7 @@ namespace Aspose.Words.Validation
             // AM. I read TextboxTxId for unit testing. Remove it before saving.
             shape.RemoveShapeAttrInternal(ShapeAttr.TextboxTxid);
 
-            // WORDSNET-10647 Shapes both belongs to headers but NextShapeId equal to 1025.
+            // FIX 10647. Shapes both belongs to headers but NextShapeId equal to 1025.
             // Such value belongs to body shape in general and Word ignores such link.
             if (!DocumentBase.HaveSameIdMap(shape.Id, shape.TextboxNextShapeId))
                 shape.RemoveShapeAttrInternal(ShapeAttr.TextboxNextShapeId);
@@ -196,7 +196,7 @@ namespace Aspose.Words.Validation
             // Before renumbering shapes we can encounter shapes with duplicate id. This can happen for example during
             // shape cloning. In this case only the first shape will be stored so only the first shape will be linked.
             // Further shapes with duplicate ids will simply be assigned new ids and will not be linked.
-            // WORDSNET-14369 We can ignore picture bullet shapes.
+            // FIX 14369 We can ignore picture bullet shapes.
             if ((!mPreviousShapeIds.ContainsKey(shape.Id) ||
                     // WORDSNET-27492 Prefer textboxes to be able to resolve TextboxNextShapeId.
                     (!mPreviousShapeIds[shape.Id].IsTextBox && shape.IsTextBox)) &&

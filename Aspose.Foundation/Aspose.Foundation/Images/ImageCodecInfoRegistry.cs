@@ -1,7 +1,7 @@
 ﻿// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
 // 29/07/2011 by Roman Korchagin
 
-#if NETFRAMEWORK
+#if NETFRAMEWORK || JAVA
 
 using System.Drawing.Imaging;
 using Aspose.Collections;

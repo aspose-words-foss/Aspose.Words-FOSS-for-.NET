@@ -748,7 +748,7 @@ namespace Aspose.Words.RW.Doc
                 }
             }
 
-            // WORDSNET-11471 Ensure that ccpText is valid.
+            // FIX 11471. Ensure that ccpText is valid.
             int totalCcp = ccpText + ccpFtn + ccpHdr + ccpMcr + ccpAtn + ccpEdn + ccpTxbx + ccpHdrTxbx + 1;
             if (fExtChar)
                 totalCcp *= 2;

@@ -85,12 +85,12 @@ namespace Aspose.Words.RW
 
                     if (originalListId != finalListId)
                     {
-                        // WORDSNET-14997 Since we remove left indent when list revision accepted we need to preserve
+                        // FIX 14997. Since we remove left indent when list revision accepted we need to preserve
                         // this indent in revised properties.
                         // I believe that we should also preserve all list related attributes:
                         // LeftIndent, FirstLineIndent and TabStops but lets postpone for a while.
                         expandedRevPr.MoveTo(temp, ParaAttr.LeftIndent);
-                        // WORDSNET-19608 Preserve "hanging" attribute in revised properties.
+                        // FIX 19608. Preserve "hanging" attribute in revised properties.
                         expandedRevPr.MoveTo(temp, ParaAttr.FirstLineIndent);
                     }
 
@@ -154,7 +154,7 @@ namespace Aspose.Words.RW
             RunPr beforeRunPr = inlineNode.GetExpandedRunPr_IInline(beforeExpandFlags);
             RunPr afterRunPr = inlineNode.GetExpandedRunPr_IInline(afterExpandFlags);
 
-            // WORDSNET-9784 If the style was applied during a formatting revision we should not perform collapsing.
+            // FIX 9784. If the style was applied during a formatting revision we should not perform collapsing.
             if (afterRunPr.ContainsKey(FontAttr.Istd))
                 return;
 

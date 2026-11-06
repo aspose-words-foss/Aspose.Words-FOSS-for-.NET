@@ -88,7 +88,7 @@ namespace Aspose.Charset
             else if (invalidPercentage > 30) // too many invalid characters most likely it is not UTF-7
                 confidence = 10; //
             else if (numValid > 3 && numValidBase64EncodedStrings > 3)
-                // WORDSNET-24468 Decrease base confidence from 80 to 50 to give more chances for other encodings.
+                // FIX 24468. Decrease base confidence from 80 to 50 to give more chances for other encodings.
                 confidence = 50 - invalidPercentage;
 
             // if there are prohibited chars then it could be mistake but also could be another encoding.

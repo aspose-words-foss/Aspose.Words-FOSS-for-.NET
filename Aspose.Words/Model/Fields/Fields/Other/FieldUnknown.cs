@@ -104,7 +104,7 @@ namespace Aspose.Words.Fields
             FieldType actualFieldType = FieldUtil.GetFieldType(fieldCode);
 
             // Get a surrogate field type from the field start.
-            // WORDSNET-8031 FieldType.FieldRefNoKeyword should be treated as FieldType.FieldNone.
+            // FIX 8031. FieldType.FieldRefNoKeyword should be treated as FieldType.FieldNone.
             FieldType surrogateFieldType = fieldType;
             if (surrogateFieldType == FieldType.FieldRefNoKeyword)
                 surrogateFieldType = FieldType.FieldNone;
@@ -114,7 +114,7 @@ namespace Aspose.Words.Fields
                 return false;
 
             // The field can be treated as a bookmark reference only if a bookmark name is provided through its code.
-            // WORDSNET-10968
+            // WORDSNET-10968:
             // - Bookmark name are limited to 40 characters. All symbols over this limit are ignored.
             // - Bookmark name must contain only alphabetical characters, numbers and underline symbols.
             // - Bookmark name must start with an alphabetical character or an underline symbol.

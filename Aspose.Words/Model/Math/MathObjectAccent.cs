@@ -60,8 +60,8 @@ namespace Aspose.Words.Math
         private static bool IsAdditionalValidAccent(char value)
         {
             return (
-                ((value >= '\u2190') && (value <= '\u21FF')) || // WORDSNET-21728
-                ((value >= '\u2300') && (value <= '\u23FF'))    // WORDSNET-16200
+                ((value >= '\u2190') && (value <= '\u21FF')) || // FIX 21728
+                ((value >= '\u2300') && (value <= '\u23FF'))    // FIX 16200
             );
         }
 

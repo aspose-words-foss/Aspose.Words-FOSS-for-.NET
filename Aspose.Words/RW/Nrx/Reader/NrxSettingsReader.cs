@@ -22,7 +22,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                     case "rsidRoot":
                     {  
                         attrVal = xmlReader.ReadVal();
-                        // WORDSNET-16208 Do not set document properties when attribute "val" is missed in "rsid" or "rsidRoot".
+                        // FIX 16208 - Do not set document properties when attribute "val" is missed in "rsid" or "rsidRoot".
                         if (StringUtil.HasChars(attrVal))
                             docPr.RsidRoot = NrxXmlUtil.HexToInt(attrVal);
                         break;

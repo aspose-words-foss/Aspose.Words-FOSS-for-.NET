@@ -8,7 +8,7 @@ namespace Aspose.Words.RW.Docx.Writer
     /// <summary>
     /// Comparer for sorting opc types in the OOXML formats.
     /// </summary>
-    /// <remarks>The main goal is to sort the first three opc parts. Read more information on WORDSNET-19478</remarks>
+    /// <remarks>The main goal is to sort the first three opc parts. Read more information on WORDSNET-19478.</remarks>
     internal class OpcPartsComparer : IComparer<string>
     {
         public int Compare(string x, string y)

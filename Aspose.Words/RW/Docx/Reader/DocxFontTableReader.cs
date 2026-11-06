@@ -64,7 +64,7 @@ namespace Aspose.Words.RW.Docx.Reader
                     }
                     case "panose1":
                     {
-                        // WORDSNET-20762 Panose can be null, need to check it.
+                        // FIX 20762. Panose can be null, need to check it.
                         string panose = xmlReader.ReadVal();
                         if (StringUtil.HasChars(panose))
                             fontInfo.Panose = NrxXmlUtil.HexToBytes(panose, FontInfo.PanoseLength);
@@ -75,7 +75,7 @@ namespace Aspose.Words.RW.Docx.Reader
                         string charset = xmlReader.ReadVal();
                         if (StringUtil.HasChars(charset))
                         {
-                            // WORDSNET-19353 0x prefix is not allowed. Make format parsable.
+                            // FIX 19353. 0x prefix is not allowed. Make format parsable.
                             fontInfo.Charset = NrxXmlUtil.HexToInt(charset.Replace("x", ""));
                         }
                         else

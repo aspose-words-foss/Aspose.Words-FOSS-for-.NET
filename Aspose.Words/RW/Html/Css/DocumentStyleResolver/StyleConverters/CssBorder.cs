@@ -20,14 +20,19 @@ namespace Aspose.Words.RW.Html.Css
         /// </summary>
         private CssBorder(bool isAwBorder)
         {
+            IsHidden = false;
+            IsNull = false;
+            IsNil = false;
+
             mLineStyle = LineStyle.None;
             mCssLineStyle = string.Empty;
+
             mLineWidth = 0;
             mCssLineWidth = 0;
+
             mColorInternal = DrColor.Empty;
-            mIsHidden = false;
-            mIsUndefined = true;
-            IsNil = false;
+
+            IsUndefined = true;
             IsAwBorder = isAwBorder;
         }
 
@@ -195,11 +200,11 @@ namespace Aspose.Words.RW.Html.Css
         {
             // Rule 1: Borders with the 'border-style' of 'hidden' take precedence over all other conflicting borders.
             // Any border with this value suppresses all borders at this location.
-            if (mIsHidden && !other.IsHidden)
+            if (IsHidden && !other.IsHidden)
                 return 1;
-            if (mIsHidden && other.IsHidden)
+            if (IsHidden && other.IsHidden)
                 return 0;
-            if (!mIsHidden && other.IsHidden)
+            if (!IsHidden && other.IsHidden)
                 return -1;
 
             // Rule 2: Borders with a style of 'none' have the lowest priority. Only if the border properties of all the elements meeting at this
@@ -233,12 +238,78 @@ namespace Aspose.Words.RW.Html.Css
         /// <summary>
         /// Applies CSS border style, width and color styles to a model border.
         /// </summary>
+        /// <remarks>
+        /// This is an older method that applies standard CSS styles only and don't apply custom styles that we use for
+        /// HTML round-trip.
+        /// </remarks>
         internal void ToModelBorder(Border modelBorder)
         {
             modelBorder.LineStyleInternal = mLineStyle;
             modelBorder.SetLineWidthSafe(mLineWidth);
             modelBorder.ColorInternal = mColorInternal;
-            modelBorder.IsNil = IsNil;
+        }
+
+        /// <summary>
+        /// Applies CSS border style, width and color styles to a new model border.
+        /// </summary>
+        /// <remarks>
+        /// This is a newer method that also applies 'null', 'nil', 'none' styles used for HTML round-trip.
+        /// </remarks>
+        /// <returns>
+        /// A model border instance with CSS styling applied. Can be <c>null</c>.
+        /// </returns>
+        internal Border ToModelBorder()
+        {
+            if (!IsVisibleOrAwBorder)
+            {
+                return null;
+            }
+            if (IsAwBorder && IsNull)
+            {
+                return null;
+            }
+
+            Border modelBorder = new Border();
+            if (IsAwBorder)
+            {
+                if (IsNil)
+                {
+                    modelBorder.IsNil = true;
+                    return modelBorder;
+                }
+                if (IsNone)
+                {
+                    modelBorder.LineStyle = LineStyle.None;
+                    return modelBorder;
+                }
+            }
+
+            modelBorder.LineStyleInternal = mLineStyle;
+            modelBorder.SetLineWidthSafe(mLineWidth);
+            modelBorder.ColorInternal = mColorInternal;
+            return modelBorder;
+        }
+
+        /// <summary>
+        /// Applies CSS border style, width and color styles to a new model border and stores that border in the provided
+        /// collection.
+        /// </summary>
+        /// <remarks>
+        /// This is a newer method that also applies 'null', 'nil', 'none' styles used for HTML round-trip.
+        /// If the CSS border style declares a 'null' or invisible border, the specified attribute of the collection will be
+        /// cleared and no border will be created and stored.
+        /// </remarks>
+        internal void ToModelBorder(AttrCollection attrCollection, int key)
+        {
+            Border border = ToModelBorder();
+            if (border != null)
+            {
+                attrCollection.SetAttr(key, border);
+            }
+            else
+            {
+                attrCollection.Remove(key);
+            }
         }
 
         /// <summary>
@@ -246,7 +317,7 @@ namespace Aspose.Words.RW.Html.Css
         /// </summary>
         internal void ToStroke(Stroke stroke)
         {
-            if (mIsHidden)
+            if (IsHidden)
             {
                 stroke.On = false;
                 return;
@@ -521,19 +592,29 @@ namespace Aspose.Words.RW.Html.Css
 
             if (lineStyleValue.FirstValue.Equals(CssValue.Hidden))
             {
-                mIsHidden = true;
-                mIsUndefined = false;
+                IsHidden = true;
+                IsUndefined = false;
             }
-            else if (lineStyleValue.FirstValue.Equals(CssValue.None))
+            else if (lineStyleValue.FirstValue.Equals(CssValue.Null))
             {
+                IsNull = true;
+                IsNil = true;
                 mLineStyle = LineStyle.None;
-                mIsUndefined = false;
+                IsUndefined = false;
             }
             else if (lineStyleValue.FirstValue.Equals(CssValue.Nil))
             {
-                mLineStyle = LineStyle.None;
+                IsNull = false;
                 IsNil = true;
-                mIsUndefined = false;
+                mLineStyle = LineStyle.None;
+                IsUndefined = false;
+            }
+            else if (lineStyleValue.FirstValue.Equals(CssValue.None))
+            {
+                IsNull = false;
+                IsNil = false;
+                mLineStyle = LineStyle.None;
+                IsUndefined = false;
             }
             else
             {
@@ -543,11 +624,11 @@ namespace Aspose.Words.RW.Html.Css
                 if ((mLineStyle != LineStyle.None) &&
                     (!MathUtil.IsZero(mLineWidth) || preserveZeroWidthBorderStyle))
                 {
-                    // WORDSNET-15436 ExportImport: Roundtrip border width
+                    // FIX 15436 - ExportImport: Roundtrip border width
                     if (convertBorderWidthToLineWidth)
                         ConvertBorderWidthToLineWidthAfterImport();
 
-                    mIsUndefined = false;
+                    IsUndefined = false;
                     mColorInternal = color;
                 }
                 else
@@ -687,10 +768,17 @@ namespace Aspose.Words.RW.Html.Css
         /// <summary>
         /// Indicates whether the border style is 'hidden'.
         /// </summary>
-        internal bool IsHidden
-        {
-            get { return mIsHidden; }
-        }
+        internal bool IsHidden { get; private set; }
+
+        /// <summary>
+        /// Indicates whether the border style is 'null'.
+        /// </summary>
+        internal bool IsNull { get; private set; }
+
+        /// <summary>
+        /// Indicates whether the border style is 'nil'.
+        /// </summary>
+        internal bool IsNil { get; private set; }
 
         /// <summary>
         /// Indicates whether the border style is 'none'.
@@ -700,25 +788,25 @@ namespace Aspose.Words.RW.Html.Css
             get { return mLineStyle == LineStyle.None; }
         }
 
-        internal bool IsNil { get; private set; }
-
         /// <summary>
         /// Indicates whether the border is undefined.
         /// </summary>
-        internal bool IsUndefined
-        {
-            get { return mIsUndefined; }
-        }
+        internal bool IsUndefined { get; private set; }
 
         /// <summary>
         /// Indicates whether the border is visible.
         /// </summary>
         internal bool IsVisible
         {
-            get { return !(mIsUndefined || mIsHidden || IsNone); }
+            get { return !(IsUndefined || IsHidden || IsNull || IsNil || IsNone); }
         }
 
         internal bool IsAwBorder { get; private set; }
+
+        internal bool IsVisibleOrAwBorder
+        {
+            get { return IsVisible || IsAwBorder; }
+        }
 
         private static double GetBorderWidthValue(CssValue cssValue)
         {
@@ -791,12 +879,10 @@ namespace Aspose.Words.RW.Html.Css
         private static readonly CssBorder gEmpty = new CssBorder(false);
 
         private LineStyle mLineStyle;
-        private double mLineWidth;
-        private DrColor mColorInternal;
-        private bool mIsHidden;
         private string mCssLineStyle;
-        private bool mIsUndefined;
+        private double mLineWidth;
         private double mCssLineWidth;
         private double mCssBorderWidth;
+        private DrColor mColorInternal;
     }
 }

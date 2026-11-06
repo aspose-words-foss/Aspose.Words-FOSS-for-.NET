@@ -247,7 +247,7 @@ namespace Aspose.Words.Nrx
             if (value == "auto")
                 return DrColor.Empty;
 
-            // RESILIENCY WORDSNET-21462 The problem occurred because there was '#' at the beginning of color code string.
+            // RESILIENCY FIX 21462 - The problem occurred because there was '#' at the beginning of color code string.
             // Color code parser did not recognize such code as valid.
             // Fixed by trimming '#' character from the color code string.
             value = value.Trim(gColorTrimChars);
@@ -346,7 +346,7 @@ namespace Aspose.Words.Nrx
             if (!StringUtil.HasChars(id))
                 return Int32.MinValue;
 
-            // WORDSNET-12060 Id string has value with decimal point.
+            // FIX 12060. Id string has value with decimal point.
             int startIndex = id.Length - 1;
             while ((startIndex >= 0) && (((id[startIndex] >= '0') && (id[startIndex] <= '9')) || id[startIndex] == '.'))
                 startIndex--;
@@ -369,7 +369,7 @@ namespace Aspose.Words.Nrx
                                                ? ComplexFontName.FromTheme(NrxRunEnum.XmlToThemeFont(name))
                                                : ComplexFontName.FromName(name);
 
-                // WORDSNET-22517 If we set theme font, but it is actually not a theme font (for example, theme
+                // FIX 22517. If we set theme font, but it is actually not a theme font (for example, theme
                 // font name is invalid), then we should ignore this name and take it from the global defaults.
                 if (isTheme && !fontName.IsThemeFont)
                 {

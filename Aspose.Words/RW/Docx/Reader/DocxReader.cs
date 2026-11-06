@@ -55,7 +55,7 @@ namespace Aspose.Words.RW.Docx.Reader
             mDoc = doc;
             mLoadOptions = loadOptions;
 
-            // WORDSNET-17739 Mimic Word and use original document size, when retrieving "Bytes" property from the model.
+            // FIX 17739 - Mimic Word and use original document size, when retrieving "Bytes" property from the model.
             // Max size of file MSW can open 512 Mb.
             mDoc.BuiltInDocumentProperties[PropertyName.Bytes].DefaultValueInternal = (int)stream.Length;
 

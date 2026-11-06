@@ -171,7 +171,7 @@ namespace Aspose.Words
 
         /// <summary>
         /// Gets the ID of the style from which this style is cloned.
-        /// It is used in WORDSNET-21097, to revert Hyperlink style to the default ID inside TOC.
+        /// It is used to FIX 21097, to revert Hyperlink style to the default ID inside TOC.
         /// </summary>
         internal StyleIdentifier ClonedFromStyleIdentifier
         {
@@ -527,7 +527,7 @@ namespace Aspose.Words
         {
             get
             {
-                // WORDSNET-23283 DefaultParagraphFont style cannot be based on another style.
+                // FIX 23283. DefaultParagraphFont style cannot be based on another style.
                 return (Istd == StyleIndex.DefaultParagraphFont)
                     ? StyleIndex.Nil
                     : mBasedOnIstd;
@@ -702,7 +702,7 @@ namespace Aspose.Words
 
             lhs.ClearCaches();
 
-            // WORDSNET-21097 Keep track of the source style ID. It is used to revert Hyperlink style to the default ID inside TOC.
+            // FIX 21097 Keep track of the source style ID. It is used to revert Hyperlink style to the default ID inside TOC.
             lhs.mClonedFromSti = this.mSti;
 
             return lhs;
@@ -854,7 +854,7 @@ namespace Aspose.Words
         {
             FixUpShallowCircularReferences();
 
-            // WORDSNET-23283 DefaultParagraphFont style cannot be based on another style.
+            // FIX 23283. DefaultParagraphFont style cannot be based on another style.
             if (Istd == StyleIndex.DefaultParagraphFont)
                 return null;
 
@@ -916,7 +916,7 @@ namespace Aspose.Words
         }
 
         /// <summary>
-        /// WORDSNET-16077 Verifies that the based on style exists, otherwise set it to nil.
+        /// FIX 16077 - Verifies that the based on style exists, otherwise set it to nil.
         /// Call this from <see cref="StyleCollection.FixUpBasedOnStyles"/>.
         /// Do not call this directly when iterating over the styles collection because this method might auto create more styles and invalidate iteration.
         /// </summary>
@@ -943,6 +943,8 @@ namespace Aspose.Words
         /// </summary>
         private bool VerifySuitableAsBaseStyle(Style proposedBaseStyle, bool isThrow)
         {
+            HashSetGeneric<int> alreadyVisited = new HashSetGeneric<int>();
+
             while (proposedBaseStyle != null)
             {
                 // Verify that we are basing on the style of the same type.
@@ -962,6 +964,17 @@ namespace Aspose.Words
 
                     return false;
                 }
+
+                // WORDSNET-29179 Detect circular reference in base style.
+                if (alreadyVisited.Contains(proposedBaseStyle.Istd))
+                {
+                    if (isThrow)
+                        throw new InvalidOperationException("This operation will create a circular reference between styles.");
+
+                    return false;
+                }
+
+                alreadyVisited.Add(proposedBaseStyle.Istd);
 
                 proposedBaseStyle = proposedBaseStyle.GetBaseStyle();
             }
@@ -1012,7 +1025,7 @@ namespace Aspose.Words
 
             if ((flags & ParaPrExpandFlags.NoDirectFormatting) == 0)
             {
-                // WORDSNET-18079 It looks like list id and list level need to be expanded "out of band" because in some
+                // FIX 18079 It looks like list id and list level need to be expanded "out of band" because in some
                 // cases list id can be specified in the based on style and list level in the derived style.
                 // If we don't do that, then we will not be able to find the correct list formatting to apply.
                 //
@@ -1024,7 +1037,7 @@ namespace Aspose.Words
                 dstParaPr.SetAttrIfNotNull(ParaAttr.ListId, thisStyleListId);
                 dstParaPr.SetAttrIfNotNull(ParaAttr.ListLevel, thisStyleListLevel);
 
-                // WORDSNET-28427 In this test we have a derived style that does not specify list formatting
+                // FIX 28427 In this test we have a derived style that does not specify list formatting
                 // and had to add this check to make sure we don't expand list formatting again in the derived style.
                 if ((thisStyleListId != null) || (thisStyleListLevel != null))
                 {
@@ -1069,7 +1082,7 @@ namespace Aspose.Words
                 ExpandRunPrDefaults(dstRunPr, flags);
             }
 
-            // WORDSNET-10695 Word ignores any formatting in "Default Paragraph Font" style.
+            // FIX 10695. Word ignores any formatting in "Default Paragraph Font" style.
             if (StyleIdentifier == StyleIdentifier.DefaultParagraphFont)
             {
                 // AM. Since this style has no base style we can return immediately.
@@ -1099,7 +1112,7 @@ namespace Aspose.Words
                 {
                     sourceRunPr = sourceRunPr.Clone();
 
-                    // WORDSNET-16374 Word does not ignore font size specified in the "Normal" style, when actual attributes
+                    // FIX 16374 - Word does not ignore font size specified in the "Normal" style, when actual attributes
                     // contain size equals to 10 pt.
                     if ((sourceRunPr.Size == 24) && (dstRunPr.Size != 20))
                         sourceRunPr.Remove(FontAttr.Size);
@@ -1168,7 +1181,7 @@ namespace Aspose.Words
             CheckReservedStyleIndex(warningCallback);
             ValidateTableNormal();
 
-            // WORDSNET-9944 If OutlineLevel was not read for style IDs from Heading1 through Heading9,
+            // FIX 9944. If OutlineLevel was not read for style IDs from Heading1 through Heading9,
             // then sets it to a corresponding value between 1 and 9, as MS Word behaves.
             FixUpOutlineLevel();
             ValidateOutlineLevel(warningCallback);
@@ -1255,7 +1268,7 @@ namespace Aspose.Words
         /// </summary>
         private void ValidateOutlineLevel(IWarningCallback warningCallback)
         {
-            // WORDSNET-10141 According to MSW behavior, all incorrect values of OutlineLevel just removed from document.
+            // FIX 10141. According to MSW behavior, all incorrect values of OutlineLevel just removed from document.
             OutlineLevel outlineLevel = ParaPr.OutlineLevel;
             if ((outlineLevel < OutlineLevel.Level1) || (OutlineLevel.BodyText < outlineLevel))
             {
@@ -1282,7 +1295,7 @@ namespace Aspose.Words
             if (LinkedIstd != StyleIndex.Nil)
                 if (Styles.GetByIstd(LinkedIstd, false) == null)
                 {
-                    // WORDSNET-4382 Style.LinkedIstd points to non existent style. This makes MS Word 2007 crash on open.
+                    // FIX 4382 Style.LinkedIstd points to non existent style. This makes MS Word 2007 crash on open.
                     WarnUnexpected(warningCallback, WarningStrings.StyleInvalidReference, Name);
                     LinkedIstd = StyleIndex.Nil;
                 }
@@ -1446,13 +1459,13 @@ namespace Aspose.Words
         /// </summary>
         internal object GetAttrFromReferredList(int key)
         {
-            // WORDSNET-11258 Obviously, the following attributes cannot be defined in ListLevel.
+            // FIX 11258. Obviously, the following attributes cannot be defined in ListLevel.
             // So, let's exit if one of them is requested to prevent from infinite loop
             // when this method is involved in recursion.
             if ((key == ParaAttr.ListId) || (key == ParaAttr.ListLevel))
                 return null;
 
-            // WORDSNET-14454 Should get attribute from the list only if this style has it in a direct attribute collection.
+            // FIX 14454. Should get attribute from the list only if this style has it in a direct attribute collection.
             // We try to get List and corresponding ListLevel from the chain of the base styles,
             // because ListId and ListLevel can be defined in a different base styles (see more details in GetInheritedParaAttr()).
             // Otherwise, there can be a situation when the requested attribute in direct attributes of some base style
@@ -1472,7 +1485,7 @@ namespace Aspose.Words
                 }
                 else if (mParaPr.IsExplicitlyNotListItem)
                 {
-                    // WORDSNET-5623 Consider explicitly no list attribute.
+                    // FIX 5623. Consider explicitly no list attribute.
                     if (ParaPr.IsNoListAttr(key))
                         return 0;
                 }
@@ -1719,7 +1732,7 @@ namespace Aspose.Words
         internal static readonly int[] ComparisonIgnorableKeys = new int[]
         {
             FontAttr.RsidRPr, FontAttr.RsidR, FontAttr.Istd, ParaAttr.Istd, ParaAttr.ListId, ParaAttr.RsidP,
-            // WORDSNET-17538 These unwanted attributes appears in the imported style while copying source formatting to
+            // FIX 17538 - These unwanted attributes appears in the imported style while copying source formatting to
             // destination. Process of copying formatting is complex and uses expand and collapse operations. As the result,
             // initially equal source and destination styles become different during comparison.
             ParaAttr.Sys_Alignment97, ParaAttr.Sys_LeftIndent97,  ParaAttr.Sys_RightIndent97, ParaAttr.Sys_FirstLineIndent97,

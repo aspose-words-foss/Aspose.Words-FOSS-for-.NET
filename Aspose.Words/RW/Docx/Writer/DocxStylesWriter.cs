@@ -97,7 +97,7 @@ namespace Aspose.Words.RW.Docx.Writer
                 if (!StringUtil.HasChars(name))
                     continue;
 
-                // WORDSNET-19842 Used to avoid accepting lot of golds.
+                // FIX 19842. Used to avoid accepting lot of golds.
                 if (!writer.SaveOptions.Write2019LatentStyle &&
                     ((latentStyle.StyleIdentifier == StyleIdentifier.Mention) ||
                      (latentStyle.StyleIdentifier == StyleIdentifier.SmartHyperlink) ||

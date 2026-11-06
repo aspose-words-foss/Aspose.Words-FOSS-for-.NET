@@ -70,7 +70,7 @@ namespace Aspose.Words
         /// <dev>
         /// Fixes a stack overflow exception during large Document deconstruction
         /// Deconstruct children iterative way instead of default recursive way
-        /// WORDSCPP-739 and WORDSCPP-703
+        /// FIX WORDSCPP-739 and WORDSCPP-703
         /// </dev>
         [CodePorting.Translator.Cs2Cpp.CppSkipDefinition(false)]
         ~CompositeNode()
@@ -631,7 +631,7 @@ namespace Aspose.Words
         internal Node AppendChildForLoad(Node newChild)
         {
             Debug.Assert(newChild.ParentNode == null, "The node is already a child of another node.");
-            // WORDSNET-4319 RTF importer creates two Body or two HeaderFooter of the same type for
+            // Defect 4319 - RTF importer creates two Body or two HeaderFooter of the same type for
             // some documents. It is not too bad because it actually deletes the dummy HeaderFooter
             // after processing and extra Body is created for an invalid document.
             // RK But I can't improve RTF importer right now so I have to comment out this check.

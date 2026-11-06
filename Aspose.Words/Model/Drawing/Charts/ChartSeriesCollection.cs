@@ -207,7 +207,7 @@ namespace Aspose.Words.Drawing.Charts
 
             series.SetXValues(CollectDateValues(dates, dmlChart.IsChartEx));
 
-            // WORDSNET-16119 Mark the category axis as date/time. (Except radar chart like MS Word does.)
+            // FIX 16119. Mark the category axis as date/time. (Except radar chart like MS Word does.)
             if (!dmlChart.IsRadarChart)
                 dmlChart.SetXAxisDateCategoryAttribute(true);
 

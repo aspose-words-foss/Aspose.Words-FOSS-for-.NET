@@ -109,7 +109,7 @@ namespace Aspose.Numbering
                 case NumberStyleCore.None:
                     return "";
                 case NumberStyleCore.ThaiLetter:
-                    // WORDSNET-16501 Process "ThaiLetter" number style.
+                    // FIX 16501 - Process "ThaiLetter" number style.
                     return ToLowercaseLetter(value, Language.Thai);
                 case NumberStyleCore.VietCardinalText:
                     return VietnameseNumber.ToVietnameseCardinal(value);
@@ -153,7 +153,7 @@ namespace Aspose.Numbering
         /// </summary>
         public static int ParseExcelColumnName(string text)
         {
-            // WORDSNET-6456 Instead of throwing exception we return a negative value as error indication.
+            // FIX 6456: Instead of throwing exception we return a negative value as error indication.
             // This is needed to mimic Word's behavior.
             if (!StringUtil.HasChars(text) || (text.Length > MaxExcelColumnNameLength))
                 return InvalidColumnIndex;
@@ -181,7 +181,7 @@ namespace Aspose.Numbering
         /// </summary>
         public static string ToExcelColumnName(int value)
         {
-            // WORDSNET-6456 Instead of throwing an exception, we return a null, and process it in the appropriate places.
+            // FIX 6456: Instead of throwing an exception, we return a null, and process it in the appropriate places.
             // This is needed to mimic Word's behavior.
             if (value < 0)
                 return null;
@@ -320,7 +320,7 @@ namespace Aspose.Numbering
         ///  </summary>
         private static string ToAlphabetCore(long value, string alphabet)
         {
-            // WORDSNET-5451 Do not throw here but simply return an empty string.
+            // FIX 5451 Do not throw here but simply return an empty string.
             if (value < 1)
                 return string.Empty;
 

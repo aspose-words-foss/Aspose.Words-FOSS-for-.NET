@@ -53,7 +53,7 @@ namespace Aspose.Words.RW.Html.Reader
                 if ((listItem.ListLevelId.ListLevelNumber >= modelList.StartedAtListLevelNumber) &&
                     listItem.CanAddToList(modelList))
                 {
-                    // WORDSNET-27415 - Raise priority of the last used list.
+                    // WORDSNET-27415 Raise priority of the last used list.
                     modelLists.Remove(modelList);
                     modelLists.Add(modelList);
 

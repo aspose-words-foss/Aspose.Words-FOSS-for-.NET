@@ -138,21 +138,6 @@ namespace Aspose.Tests.Base
             Assert.That(MathUtil.Divide(500, 1000), Is.EqualTo(1));
         }
 
-        /// <summary>
-        /// Test case from metafile in TestJira12446.
-        /// </summary>
-        [Test]
-        public void TestDecomposeMatrixBug()
-        {
-            DrMatrix matrix = new DrMatrix(9.5229E-17f, 1.138952f, -1.5521f, 6.974E-17f, 975.2505f, 431.4603f);
-            float[] components = matrix.DecomposeMatrix();
-            Assert.That(components[0], Is.EqualTo(1.138952f));
-            Assert.That(components[1], Is.EqualTo(1.5521f));
-            Assert.That(components[3], Is.EqualTo(90f));
-            Assert.That(components[4], Is.EqualTo(975.2505f));
-            Assert.That(components[5], Is.EqualTo(431.4603f));
-        }
-
         [Test]
         [TestCase(3, 6)]
         [TestCase(4, 24)]

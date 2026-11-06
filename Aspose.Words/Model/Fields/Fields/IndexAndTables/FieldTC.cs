@@ -29,7 +29,7 @@ namespace Aspose.Words.Fields
             // Set a flag indicating if the entry shows in TOC
             mShowInToc = (text != null) && (text.GetNormalizedText().Length > 0);
 
-            // WORDSNET-22419 NullReferenceException occurs during UpdateFields.
+            // FIX 22419 - NullReferenceException occurs during UpdateFields.
             // Even if the entry does not show it TOC, the correct argument range is needed for document conversion.
             TextRange = FieldCodeCache.GetArgumentRange(TextArgumentIndex);
 

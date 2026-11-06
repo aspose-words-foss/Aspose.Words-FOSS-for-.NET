@@ -638,7 +638,7 @@ namespace Aspose.Words.Tests.Unified
 
         /// <summary>
         /// Test importing BuildIn styles upon appending document.
-        /// Expect Word 2007 styles in case of UseDestinationStyles specified. See WORDSNET-9188
+        /// Expect Word 2007 styles in case of UseDestinationStyles specified. See WORDSNET-9188.
         /// </summary>
         [Test]
         public void TestStyleImport()
@@ -1252,7 +1252,7 @@ namespace Aspose.Words.Tests.Unified
 
         /// <summary>
         /// WORDSNET-14429 Document based on a template loses normal style after saving with Aspose.Words.
-        /// This issue duplicates WORDSNET-14467
+        /// This issue duplicates WORDSNET-14467.
         /// </summary>
         [Test]
         public void TestJira14429()
@@ -1276,7 +1276,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Core method for testing WORDSNET-14467 and WORDSNET-14429
+        /// Core method for testing WORDSNET-14467 and WORDSNET-14429.
         /// Checks some significant for these tests properties of 'Normal' style.
         /// </summary>
         private static void TestJira14467Core(Document doc)
@@ -1373,7 +1373,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates with WORDSNET-16374
+        /// Relates with WORDSNET-16374.
         /// Checks cases with sizes of the "rtl" content, while expanding properties of runs.
         /// </summary>
         [Test]

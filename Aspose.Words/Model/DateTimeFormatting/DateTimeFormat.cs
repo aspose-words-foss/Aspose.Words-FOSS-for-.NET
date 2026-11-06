@@ -233,7 +233,7 @@ namespace Aspose.Words
         {
             string currentFormatSubstring = wordFormat.Substring(charIdx).ToUpper();
 
-            // WORDSNET-7025 Added "tt" pattern for backward compatibility.
+            // FIX 7025: Added "tt" pattern for backward compatibility.
             string[] languageSpecificPictureElements = { "AM/PM", "PM/AM", "A/P", "P/A", "TT" };
 
             int pictureElementLength = TryAmpmPictureElements(currentFormatSubstring, languageSpecificPictureElements, false);

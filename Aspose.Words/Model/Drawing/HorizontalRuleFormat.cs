@@ -11,7 +11,7 @@ namespace Aspose.Words.Drawing
     /// <para>To learn more, visit the <a href="https://docs.aspose.com/words/net/working-with-shapes/">Working with Shapes</a> documentation article.</para>
     /// </summary>
     /// <dev>
-    /// WORDSNET-18182 This class has been added to provide public horizontal rule properties.
+    /// FIX 18182. This class has been added to provide public horizontal rule properties.
     /// </dev>
     public class HorizontalRuleFormat
     {

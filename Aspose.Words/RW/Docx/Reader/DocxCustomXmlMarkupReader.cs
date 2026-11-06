@@ -33,7 +33,7 @@ namespace Aspose.Words.RW.Docx.Reader
         /// <param name="reader">DocxReader to read from. Should be positioned to element start.</param>
         internal void Read(NrxDocumentReaderBase reader)
         {
-            // WORDSNET-10749 CustomXml is no longer supported.
+            // FIX 10749. CustomXml is no longer supported.
             reader.Warn(WarningType.DataLoss, WarningSource.Docx, WarningStrings.ViolationI4I);
             
             NrxXmlReader xmlReader = reader.XmlReader;
@@ -45,7 +45,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 switch (xmlReader.LocalName)
                 {
                     case "customXmlPr":
-                        // WORDSNET-10749 We are not reading CustomXml now and should skip reading its properties too.
+                        // FIX 10749. We are not reading CustomXml now and should skip reading its properties too.
                         break;
                     default:
                         ReadCustomXmlContent(reader);

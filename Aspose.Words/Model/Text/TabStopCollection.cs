@@ -404,7 +404,7 @@ namespace Aspose.Words
             {
                 TabStop srcTabStop = this[i];
 
-                // WORDSNET-23264 Override existing legacy TabStop instead of just adding a new one.
+                // FIX 23264. Override existing legacy TabStop instead of just adding a new one.
                 if (srcTabStop.IsLegacyTab && (dstLegacyTabStopIdx != -1))
                 {
                     dstTabStops.RemoveByIndex(dstLegacyTabStopIdx);

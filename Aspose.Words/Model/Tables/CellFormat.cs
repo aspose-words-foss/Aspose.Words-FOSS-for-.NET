@@ -21,7 +21,7 @@ namespace Aspose.Words.Tables
         /// </summary>
         public void ClearFormatting()
         {
-            // WORDSNET-1277 Clearing cell format should not really change the cell width.
+            // FIX 1277 - Clearing cell format should not really change the cell width.
             object savedWidth = mParent.GetDirectCellAttr(CellAttr.Width);
             object savedPreferredWidth = mParent.GetDirectCellAttr(CellAttr.PreferredWidth);
 

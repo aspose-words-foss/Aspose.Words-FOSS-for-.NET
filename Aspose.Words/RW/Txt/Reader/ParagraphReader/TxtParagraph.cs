@@ -85,7 +85,7 @@ namespace Aspose.Words.RW.Txt.Reader
             string text = mStringBuilder.ToString();
 
             int i = 0;
-            // WORDSNET-25529 Check hyperlink text to store it in model as HyperlinkField.
+            // FIX 25529. Check hyperlink text to store it in model as HyperlinkField.
             if (options.DetectHyperlinks)
             {
                 string uri;

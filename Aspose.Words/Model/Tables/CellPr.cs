@@ -131,7 +131,7 @@ namespace Aspose.Words.Tables
             }
             else
             {
-                // WORDSNET-21986 Do not create format revision if new value equals to original.
+                // FIX 21986. Do not create format revision if new value equals to original.
                 object originalValue = FetchAttr(key, view);
                 if (object.Equals(originalValue, value))
                     return;

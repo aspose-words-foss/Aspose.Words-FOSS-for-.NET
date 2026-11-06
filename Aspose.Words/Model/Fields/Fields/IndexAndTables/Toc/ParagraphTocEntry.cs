@@ -316,7 +316,7 @@ namespace Aspose.Words.Fields
 
             while ((currentNode != null) && !isLastEntryNodeProcessed)
             {
-                // WORDSNET-6150 Field start and end are valid nodes for TOC entry's start or end.
+                // FIX 6150 Field start and end are valid nodes for TOC entry's start or end.
                 switch (currentNode.NodeType)
                 {
                     case NodeType.FieldStart:
@@ -354,7 +354,7 @@ namespace Aspose.Words.Fields
 
                         Run run = (Run)currentNode;
 
-                        // WORDSNET-20677 Deleted and hidden runs are skipped.
+                        // FIX 20677 Deleted and hidden runs are skipped.
                         if (!run.IsHiddenOrDeleted)
                         {
                             int validCharPosition = FindValidChar(run.Text, step);
@@ -385,7 +385,7 @@ namespace Aspose.Words.Fields
 
                         break;
                     }
-                    // WORDSNET-7297 TOC entry can include Shape, GroupShape or DrawingML nodes at the beginning or end.
+                    // FIX 7297 TOC entry can include Shape, GroupShape or DrawingML nodes at the beginning or end.
                     case NodeType.Shape:
                     {
                         if (((Shape)currentNode).IsInline)

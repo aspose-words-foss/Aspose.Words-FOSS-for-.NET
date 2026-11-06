@@ -23,7 +23,7 @@ namespace Aspose.Words.Fields
 
         internal override FieldUpdateAction UpdateCore()
         {
-            // WORDSNET-6330 Exception is thrown on bookmark seek if name of bookmark is not specified.
+            // Jira 6330 Exception is thrown on bookmark seek if name of bookmark is not specified.
             if (!StringUtil.HasChars(BookmarkName))
                 return new FieldUpdateActionInsertErrorMessage(this, NoBookmarkNameGivenErrorMessage);
 

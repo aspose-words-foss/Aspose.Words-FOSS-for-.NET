@@ -3,7 +3,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Xml;
@@ -95,7 +94,7 @@ namespace Aspose.Words.Tests.Unified
             else if (sf == SaveFormat.Rtf)
             {
                 // Original file is DOC.
-                // WORDSNET-3480 Paragraph is split at carriage return. Line2 goes to separate paragraph.
+                // FIX 3480 Paragraph is split at carriage return. Line2 goes to separate paragraph.
                 Assert.That(para.GetText(), Is.EqualTo("Line 1 ends with a carriage return, not a paragraph break.\r"));
             }
             else
@@ -475,7 +474,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-803 Setting LocaleID does not influence the language setting,
+        /// Defect 803 (fixed) - Setting LocaleID does not influence the language setting,
         /// seeing in statusbar of MS Word.
         /// Test creating a document and specifying locale id for runs.
         /// </summary>
@@ -551,7 +550,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-4653 Font.HighlightColor doesn’t work for DOCX documents.
+        /// Defect 4653 (fixed) - Font.HighlightColor doesn’t work for DOCX documents.
         /// Export of highlight was incorrect.
         /// </summary>
         [Test]
@@ -1101,7 +1100,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Relates to WORDSNET-11841 Additional check for run split logic.
+        /// Relates to WORDSNET-11841. Additional check for run split logic.
         /// </summary>
         [Test]
         public void TestJira11841Text()
@@ -1203,7 +1202,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-4136 Tests various alignment.
+        /// Relates to WORDSNET-4136. Tests various alignment.
         /// </summary>
         [Test]
         public void TestRubyAlignment()
@@ -1382,7 +1381,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Additional test for WORDSNET-13910 Tests that Ruby has 30 chars limit for its parts.
+        /// Additional test for WORDSNET-13910. Tests that Ruby has 30 chars limit for its parts.
         /// </summary>
         [Test]
         public void TestJira13910C()
@@ -1436,7 +1435,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Simplified case for WORDSNET-20144
+        /// Simplified case for WORDSNET-20144.
         /// </summary>
         [Test]
         public void Test20144A()
@@ -1468,7 +1467,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Case for WORDSNET-13983
+        /// Case for WORDSNET-13983.
         /// Check the emphasis mark inheritance from the specified style.
         /// </summary>
         [Test]
@@ -1518,7 +1517,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-25173
+        /// Relates to WORDSNET-25173.
         /// Tests when Run is not a phonetic guide.
         /// </summary>
         [Test]

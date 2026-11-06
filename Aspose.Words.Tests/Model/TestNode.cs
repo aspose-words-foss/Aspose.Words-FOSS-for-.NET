@@ -154,7 +154,7 @@ namespace Aspose.Words.Tests.Model
             Paragraph par = (Paragraph)doc.GetChild(NodeType.Paragraph, 1, true);
 
             // The second child is Run:
-            // WORDSNET-10749 There is now CustomXml in document now. Hence, FirstChild is Run itself.
+            // FIX 10749. There is now CustomXml in document now. Hence, FirstChild is Run itself.
             Node firstChild = par.FirstChild;
             Assert.That(firstChild.NodeType, Is.EqualTo(NodeType.Run));
 
@@ -258,7 +258,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-17082 Checks links for inserted node without tracking revisions and with it.
+        /// Relates to WORDSNET-17082. Checks links for inserted node without tracking revisions and with it.
         /// </summary>
         [Test]
         public void TestJira17082()

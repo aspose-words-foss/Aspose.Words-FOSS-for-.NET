@@ -67,14 +67,14 @@ namespace Aspose.Words.RW.Docx.Reader
             Paragraph para = new Paragraph(reader.Document);
             reader.AddAndPushContainer(para);
 
-            // WORDSNET-10436 "w:br" element might be read, so flush the run before reading paragraph content.
+            // FIX 10436. "w:br" element might be read, so flush the run before reading paragraph content.
             NrxRunReaderBase.FlushRun(reader, new RunPr());
 
             reader.FlushPendingInlines();
             reader.FlushPendingCrossStructureAnnotations();
             reader.FlushPendingMarkup(para);
 
-            // WORDSNET-10994 Flush formatting collected outside paragraph element.
+            // FIX 10994. Flush formatting collected outside paragraph element.
             if (reader.GlobalParaPr.Count > 0)
             {
                 reader.GlobalParaPr.ExpandTo(para.ParaPr);
@@ -101,7 +101,7 @@ namespace Aspose.Words.RW.Docx.Reader
                         break;
                     case "rPr":
                     {
-                        // WORDSNET-22764 The document contains 'rPr' element in 'p'. MS Word reads it to
+                        // FIX 22764. The document contains 'rPr' element in 'p'. MS Word reads it to
                         // para.ParagraphBreakRunPr.
                         DocxReaderFactory.RunReader.ReadTextLevelElement(reader, para.ParagraphBreakRunPr);
                         break;
@@ -112,7 +112,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 }
             }
 
-            // WORDSNET-22587 When Normal is not default paragraph style and there is no style defined at the paragraph,
+            // FIX 22587. When Normal is not default paragraph style and there is no style defined at the paragraph,
             // Word applies default style to this paragraph explicitly.
             reader.ApplyDefaultStyle(para.ParaPr, StyleType.Paragraph);
 
@@ -144,8 +144,8 @@ namespace Aspose.Words.RW.Docx.Reader
                     case "paraId":
                     {
                         int paraId = NrxXmlUtil.TryHexToInt(xmlReader.Value);
-                        // WORDSNET-22313 Store ParaId and resolve the duplicate ParaIds used in comments if necessary.
-                        // WORDSNET-24100 Word ignores negative ParaId.
+                        // FIX 22313. Store ParaId and resolve the duplicate ParaIds used in comments if necessary.
+                        // FIX 24100. Word ignores negative ParaId.
                         if(paraId > 0)
                             (reader as DocxDocumentReaderBase).MapParaId(paraId, para);
                         break;

@@ -45,6 +45,11 @@ namespace Aspose.Words.RW.Dml.Reader
 
                 return mShape;
             }
+            catch (NotSupportedException)
+            {
+                // Not a broken shape: the caller asked for something this build cannot do.
+                throw;
+            }
             catch (Exception e)
             {
                 // We are failed to read shape from xml.

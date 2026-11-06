@@ -39,7 +39,7 @@ namespace Aspose.Words.RW.Dml.Writer
 
         internal static void WriteSampleData(string rootTagName, DmlDiagramDataModel data, DocxDocumentWriterBase writer)
         {
-            // WORDSNET-17927 According to OOXML spec "sampData", "styleData", "clrData" may be absent. So, skip these items when
+            // FIX-17927 - According to OOXML spec "sampData", "styleData", "clrData" may be absent. So, skip these items when
             // appropriate properties are null.
             if (data != null)
             {

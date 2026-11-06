@@ -189,7 +189,7 @@ namespace Aspose.Words.Revisions
             {
                 mCurrentNode = value;
 
-                // WORDSNET-18519 Comment node can contain move revision.
+                // FIX 18519 - Comment node can contain move revision.
                 IMoveTrackableNode trackable = value as IMoveTrackableNode;
                 CurrentMoveRange =
                     ((trackable != null) && ((trackable.MoveFromRevision != null) || (trackable.MoveToRevision != null)))

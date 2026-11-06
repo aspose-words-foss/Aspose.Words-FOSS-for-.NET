@@ -80,7 +80,7 @@ namespace Aspose.Fonts.TrueType
 
         private static List<string> SelectNamesList(List<TTFontNameRecord> names)
         {
-            // WORDSNET-10040 Experiments shows that MW prefers Windows platform and ignores other platform entries if it is available.
+            // FIX 10040: Experiments shows that MW prefers Windows platform and ignores other platform entries if it is available.
             // Follow the MW logic and use only single platform names in following order: MS, Mac, Unicode.
             List<string> result = GetPlatformNames(names, Cmap.PlatformIdMicrosoft);
             if (result.Count == 0)

@@ -117,7 +117,7 @@ namespace Aspose.Words.RW.Vml
                         SetBoolAttribute(shape, ShapeAttr.TDKeyHarsh, value);
                         break;
                     case "lightharsh2":
-                        // WORDSNET-19213 Added handling of invalid values.
+                        // FIX 19213. Added handling of invalid values.
                         SetBoolAttributeForce(shape, ShapeAttr.TDFillHarsh, value);
                         break;
                     default:

@@ -198,7 +198,7 @@ namespace Aspose.Words.RW.Nrx
                     for (int i = 0; i < columnCount; i++)
                         tableGrid.Add(totalWidth / columnCount);
                 }
-                // WORDSNET-11185 If table with insufficient grid cols has layout type 'fixed',
+                // FIX 11185. If table with insufficient grid cols has layout type 'fixed',
                 // then MS Word adds an extra grid cols with fixed width.
                 else
                 {

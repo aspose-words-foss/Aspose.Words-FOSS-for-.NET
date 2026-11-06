@@ -1089,6 +1089,14 @@ namespace Aspose.Words.Drawing.Charts
         }
 
         /// <summary>
+        /// Returns the series of <see cref="ChartDataLabel"/>
+        /// </summary>
+        internal ChartSeries Series
+        {
+            get { return mSeries; }
+        }
+
+        /// <summary>
         /// Indicates that <see cref="DmlChartNumFormat"/> is not null and is not linked to the source.
         /// </summary>
         private bool IsNumFmtUsed

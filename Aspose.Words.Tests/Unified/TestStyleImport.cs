@@ -195,7 +195,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-3658 "Cannot add a style because a style with the same name already exists”
+        /// Defect 3658 (fixed) - "Cannot add a style because a style with the same name already exists”
         /// exception occurs during inserting one document into another.
         /// RK The problem occurs when destination document contains a user defined style with a name
         /// of a built in style.
@@ -221,7 +221,7 @@ namespace Aspose.Words.Tests.Unified
             Paragraph para = (Paragraph)dstDoc.GetChild(NodeType.Paragraph, 0, true);
             Assert.That(para.GetText(), Is.EqualTo("Balloon Text\x000c"));
             // A new user defined style is created, because the destination document already contains a style with this name.
-            // WORDSNET-14587 All properties are expanded into direct paragraph formatting
+            // FIX 14587. All properties are expanded into direct paragraph formatting
             // and style of paragraph is changed to Normal.
             Assert.That(para.ParagraphFormat.StyleName, Is.EqualTo("Normal"));
             Assert.That(para.ParagraphFormat.StyleIdentifier, Is.EqualTo(StyleIdentifier.Normal));
@@ -295,7 +295,7 @@ namespace Aspose.Words.Tests.Unified
 
             // This run has no attributes. So "Book Antiqua (Body)" font should applied to this run.
             // Because themes are different this difference should be applied to imported paragraph style as normal font name.
-            // WORDSNET-14587 Actually, Word expands all properties into direct paragraph/run formatting and removes style from them.
+            // FIX 14587. Actually, Word expands all properties into direct paragraph/run formatting and removes style from them.
             Run run = para.Runs[0];
             Style style = dst.Styles.GetByIstd(para.ParaPr.Istd, false);
             Assert.That(style.Name, Is.EqualTo("Normal"));
@@ -339,7 +339,7 @@ namespace Aspose.Words.Tests.Unified
             Document src = TestUtil.Open(@"Model\Style\TestJira8863.docx");
             dst.AppendDocument(src, ImportFormatMode.KeepSourceFormatting);
 
-            // WORDSNET-14587 Style properties had to be expanded into direct run properties.
+            // FIX 14587. Style properties had to be expanded into direct run properties.
             Paragraph para = dst.Sections[1].Body.LastParagraph;
             // The problematic run with the text "Intense".
             // The customer complains about the font is changed from 'Calibri' to 'Georgia'.
@@ -376,7 +376,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-10697 Test that special base styles are handled differently during style import.
+        /// WORDSNET-10697. Test that special base styles are handled differently during style import.
         /// e.g. DefaultParagraphFont.
         /// </summary>
         [Test]
@@ -407,7 +407,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-10697 Test that styles with same original names from multiple document get reused.
+        /// WORDSNET-10697. Test that styles with same original names from multiple document get reused.
         /// </summary>
         [Test]
         public void TestJira11294_2()
@@ -443,7 +443,7 @@ namespace Aspose.Words.Tests.Unified
 
         /// <summary>
         /// WORDSNET-21218 Left Indent lost after Appending Document.
-        /// This issue duplicates a part of WORDSNET-20704
+        /// This issue duplicates a part of WORDSNET-20704.
         /// </summary>
         [Test]
         public void Test21218()

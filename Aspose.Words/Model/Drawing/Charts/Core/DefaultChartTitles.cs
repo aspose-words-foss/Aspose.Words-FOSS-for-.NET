@@ -2,7 +2,6 @@
 // 24/08/2018 by Victor Moskvitin
 
 using System.Collections.Generic;
-using Aspose.Common;
 
 namespace Aspose.Words.Drawing.Charts.Core
 {
@@ -10,15 +9,17 @@ namespace Aspose.Words.Drawing.Charts.Core
     {
         static DefaultChartTitles()
         {
-            gTitles.Add("en", EnglishTitleLabel);    // English
-            gTitles.Add("ru", "Название диаграммы"); // Russian
-            gTitles.Add("ja", "グラフ タイトル");     // Japanese
-            gTitles.Add("zh", "图表标题");           // ChineseChina
-            gTitles.Add("zh-cn", "图表标题");        // ChineseChina
-            gTitles.Add("zh-tw", "圖表標題");        // ChineseTaiwan
-            gTitles.Add("fr", "Titre du graphique");// French
-            gTitles.Add("es", "Título del gráfico");// Spanish
-            gTitles.Add("pt", "Título do gráfico"); // Portuguese
+            gChartTitles[DmlChartUtil.EnglishCulture] = "Chart Title";// English
+            gChartTitles["ru"] = "Название диаграммы";      // Russian
+            gChartTitles["ja"] = "グラフ タイトル";          // Japanese
+            gChartTitles["zh"] = "图表标题";                // ChineseChina
+            gChartTitles["zh-tw"] = "圖表標題";             // ChineseTaiwan
+            gChartTitles["fr"] = "Titre du graphique";     // French
+            gChartTitles["es"] = "Título del gráfico";     // Spanish
+            gChartTitles["pt"] = "Título do gráfico";      // Portuguese
+            gChartTitles["it"] = "Titolo del grafico";     // Italian
+            gChartTitles["de"] = "Diagrammtitel";          // German
+            gChartTitles["ko"] = "차트 제목";               // Korean
         }
 
         /// <summary>
@@ -26,25 +27,10 @@ namespace Aspose.Words.Drawing.Charts.Core
         /// </summary>
         internal static string GetTitle()
         {
-            string cultureName = SystemPal.GetCurrentCultureName().ToLower();
-
-            if (cultureName == null)
-                return EnglishTitleLabel;
-
-            if (gTitles.ContainsKey(cultureName))
-                return gTitles[cultureName];
-
-            string langOnly = cultureName.Split(gSeparator)[0].ToLower();
-
-            if (gTitles.ContainsKey(langOnly))
-                return gTitles[langOnly];
-
-            return EnglishTitleLabel;
+            return DmlChartUtil.GetTitle(gChartTitles);
         }
-       
-        private static readonly Dictionary<string, string> gTitles =
-            new Dictionary<string, string>();
-        private static readonly char[] gSeparator = new char[] { '-', '_' };
-        private const string EnglishTitleLabel = "Chart Title";
+
+        private static readonly Dictionary<string, string> gChartTitles =
+            new Dictionary<string, string>(System.StringComparer.OrdinalIgnoreCase);
     }
 }

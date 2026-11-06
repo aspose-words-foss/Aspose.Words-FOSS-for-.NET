@@ -311,7 +311,7 @@ namespace Aspose.Words.Tables
                                 firstMergedCell.CellPr.Width = firstMergedCell.CellPr.Width + cell.CellPr.Width;
                                 firstMergedCell.CellPr.GridSpan += cell.CellPr.GridSpan;
 
-                                // WORDSNET-7089 Update fixed preferred width.
+                                // FIX 7089. Update fixed preferred width.
                                 // AM Maybe we should try to add up cell preferred width for percents as well?
                                 // andrnosk: WORDSNET-7654 Do not update preferred width if current cell width equals zero.
                                 // This case is possible upon HTML import only.
@@ -324,7 +324,7 @@ namespace Aspose.Words.Tables
                                     firstMergedCell.CellPr.PreferredWidth = PreferredWidth.FromTwipsSafe(twips);
                                 }
 
-                                // WORDSNET-7644 Move right border of the last cell in a merge to the result merged cell.
+                                // FIX 7644. Move right border of the last cell in a merge to the result merged cell.
                                 if ((cell.NextCell == null) ||
                                     (cell.NextCell.CellPr.HorizontalMerge != CellMerge.Previous))
                                 {
@@ -421,21 +421,21 @@ namespace Aspose.Words.Tables
                         if (IntToIntDictionary.IsNullSubstitute(previousGridSpan))
                             previousGridSpan = cell.CellPr.GridSpan;
 
-                        // WORDSNET-19247 Use grid span of previous merged cell to compare with current cell "GridSpan" property.
+                        // FIX 19247 - Use grid span of previous merged cell to compare with current cell "GridSpan" property.
                         int prevMergedGridSpan = previousRowMergedCells.ContainsKey(currentGridPosition) ?
                             previousRowMergedCells[currentGridPosition].CellPr.GridSpan : previousGridSpan;
 
                         // Merged regions should start at the same grid position and span the same number of grid columns.
                         // Otherwise consider the cell as the first in a vertically merged region.
-                        // WORDSNET-16216 gridSpan can be equal 0 if this cell is merged in previous cell,
+                        // FIX 16216. gridSpan can be equal 0 if this cell is merged in previous cell,
                         // in this case compare with cells GridSpan property, it has right value.
-                        // WORDSNET-23156 The Word allows vertical merge when the grid span of an upper cell greater than current one.
+                        // FIX 23156. The Word allows vertical merge when the grid span of an upper cell greater than current one.
                         if ((previousGridSpan < gridSpan) && (prevMergedGridSpan < cell.CellPr.GridSpan))
                         {
                             cell.CellPr.SetAttrRevisionAware(CellAttr.VerticalMerge, CellMerge.First, view);
                         }
 
-                        // WORDSNET-8818 If it is a one-column row without RowHeightRule, we should specify RowHeightRule.
+                        // FIX 8818 If it is a one-column row without RowHeightRule, we should specify RowHeightRule.
                         // WORDSNET-25744 The explicitly set HeightRule.Auto shall also be processed.
                         bool heightRuleNeedsSpecifying = (row.TablePr.HeightRule == HeightRule.Auto) && (row.Cells.Count == 1);
                         if (heightRuleNeedsSpecifying)
@@ -496,7 +496,7 @@ namespace Aspose.Words.Tables
 
             FixNestedTableAutoFit();
 
-            // WORDSNET-19655 Nested tables cannot have negative indents.
+            // FIX 19655. Nested tables cannot have negative indents.
             FixNestedTableNegativeLefIndent();
         }
 
@@ -512,7 +512,7 @@ namespace Aspose.Words.Tables
             bool parentAutoFit = containingTable.AllowAutoFit;
             if (parentAutoFit != AllowAutoFit)
             {
-                // Dmatv: An UpdateLayout() call that was added per 13636 but caused 19798 was removed when working on WORDSNET-23611
+                // Dmatv: An UpdateLayout() call that was added per 13636 but caused 19798 was removed when working on WORDSNET-23611.
                 AllowAutoFit = parentAutoFit;
             }
         }
@@ -624,7 +624,7 @@ namespace Aspose.Words.Tables
         {
             get
             {
-                // WORDSNET-9691 If this table was created by node cloning, then it's parent is null
+                // WORDSNET-9691. If this table was created by node cloning, then it's parent is null
                 // and access to its parent is not allowed.
                 // Also, if table has no parent, then we should treat it as not nested.
                 if (FirstNonMarkupParentNode == null)
@@ -641,7 +641,7 @@ namespace Aspose.Words.Tables
         {
             Debug.Assert(ParentNode != null, "The table must already be added to the document.");
 
-            // WORDSNET-12534 Word ignores floating inside textbox.
+            // FIX 12534. Word ignores floating inside textbox.
             if (GetAncestor(NodeType.Shape) != null)
                 return null;
 
@@ -817,7 +817,7 @@ namespace Aspose.Words.Tables
             get { return ConvertUtilCore.TwipToPoint((int)FetchFirstRowAttr(TableAttr.LeftIndent)); }
             set
             {
-                // WORDSNET-19655 Nested tables cannot have negative indents.
+                // FIX 19655. Nested tables cannot have negative indents.
                 if (IsNested && (value < 0))
                     return;
 

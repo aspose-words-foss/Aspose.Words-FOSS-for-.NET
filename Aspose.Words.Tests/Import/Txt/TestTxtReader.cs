@@ -232,7 +232,7 @@ namespace Aspose.Words.Tests.Import.Txt
 
 
         /// <summary>
-        /// WORDSNET-8072 An ArgumentNullException exception occurs if encoding is null.
+        /// Defect Jira 8072 (fixed)- An ArgumentNullException exception occurs if encoding is null.
         /// Encoding can be null now, it will trigger autodetection.
         /// </summary>
         [Test]
@@ -250,7 +250,7 @@ namespace Aspose.Words.Tests.Import.Txt
         }
 
         /// <summary>
-        /// WORDSNET-7677 Line breaks issue in text files.
+        /// WORDSNET - 7677 Line breaks issue in text files.
         /// When a text file is loaded, single line breaks disappear from the output file.
         /// </summary>
         [Test]
@@ -453,8 +453,8 @@ namespace Aspose.Words.Tests.Import.Txt
         }
 
         /// <summary>
-        /// WORDSNET-15894 UTF8 encoding Text to PDF rendering issue
-        /// WORDSNET-15720 DOCX to PDF conversion issue with Khmer text
+        /// FIXED WORDSNET-15894 UTF8 encoding Text to PDF rendering issue
+        /// FIXED WORDSNET-15720 DOCX to PDF conversion issue with Khmer text
         /// Check mongolian, ethiopic, runic, russian, thai, khmer fonts in docx from txt
         /// </summary>
         [Test]
@@ -645,7 +645,7 @@ namespace Aspose.Words.Tests.Import.Txt
 
 
         /// <summary>
-        /// Relates to WORDSNET-23562
+        /// Relates to WORDSNET-23562.
         /// Tests another customer`s input document.
         /// </summary>
         [TestCase(true)]
@@ -661,7 +661,7 @@ namespace Aspose.Words.Tests.Import.Txt
 
 
         /// <summary>
-        /// Relates to WORDSNET-24408
+        /// Relates to WORDSNET-24408.
         /// Checks that .docx, .odt and .sxw formats don't fallback to .txt format when they are detected as unknown.
         /// </summary>
         [TestCase("Test24408.docx")]
@@ -675,7 +675,7 @@ namespace Aspose.Words.Tests.Import.Txt
 
 
         /// <summary>
-        /// Relates to WORDSNET-25529
+        /// Relates to WORDSNET-25529.
         /// Tests <see cref="TxtLoadOptions.HyperlinksColor"/> and
         /// <see cref="TxtLoadOptions.HyperlinksUnderline"/> options.
         /// </summary>

@@ -42,7 +42,7 @@ namespace Aspose.Words.Fields
 
             if (!ModifyInlineNode(referenceNode, nodeToModify))
             {
-                // WORDSNET-18798 modify SDT nested inline nodes.
+                // WORDSNET-18798: modify SDT nested inline nodes.
                 if (referenceNode.NodeType == NodeType.StructuredDocumentTag)
                 {
                     NodeEnumerator referenceRange = (NodeEnumerator)new NodeRange(referenceNode, referenceNode).GetEnumerator();
@@ -167,7 +167,7 @@ namespace Aspose.Words.Fields
         {
             // It seems like font size specified directly is always ignored when building an INDEX, TOC or TOA.
             return (attrKey == FontAttr.Size) || (attrKey == FontAttr.SizeBi)
-                // WORDSNET-25674 TOC items inherit style formatting after update fields.
+                // FIX 25674 - TOC items inherit style formatting after update fields.
                 || (attrKey == FontAttr.Istd);
         }
 

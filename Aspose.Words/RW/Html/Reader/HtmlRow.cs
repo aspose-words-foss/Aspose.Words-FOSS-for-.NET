@@ -122,7 +122,7 @@ namespace Aspose.Words.RW.Html.Reader
 
         private static bool IsEmpty(HtmlCell cell)
         {
-            // Vertically merged cells are also treated as non-empty and are not affected by the fix applied in WORDSNET-20250
+            // Vertically merged cells are also treated as non-empty and are not affected by the fix applied in WORDSNET-20250.
             // We've added this restriction in order to preserve behavior that had been covered by tests.
             return (cell == null) ||
                 ((cell.Node == null) && (cell.VerticalMerge == CellMerge.None));

@@ -408,7 +408,7 @@ namespace Aspose.Xml
         /// </summary>
         public string ReadOuterXml(IXmlUpdater xmlUpdater, XmlTextReaderNamespaceStorage namespaceStorage)
         {
-            // WORDSJAVA-944 Charts in Docx xml markup: xml attribute order changed.
+            // FIX WORDSJAVA-944: Charts in Docx xml markup: xml attribute order changed.
             string result = XmlUtilPal.ReadOuterXml(mReader, xmlUpdater, namespaceStorage);
 
             // Ideally, we only need to skip ignorable whitespace after the end till the next node.
@@ -416,8 +416,8 @@ namespace Aspose.Xml
             // This is a reasonably safe autoportable hack that has no effect in .NET but helps Java to skip till the next node correctly.
             while ((mReader.NodeType == XmlNodeType.Whitespace) ||
                     (mReader.NodeType == XmlNodeType.Text) ||
-                    (mReader.NodeType == XmlNodeType.Comment) || // WORDSNET-7199
-                    (mReader.NodeType == XmlNodeType.SignificantWhitespace)) // WORDSNET-13242
+                    (mReader.NodeType == XmlNodeType.Comment) || // FIX 7199.
+                    (mReader.NodeType == XmlNodeType.SignificantWhitespace)) // WORDSNET-13242.
             {
                 mReader.Read();
             }

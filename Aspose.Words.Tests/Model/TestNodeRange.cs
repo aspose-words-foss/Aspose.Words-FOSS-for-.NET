@@ -321,7 +321,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-16667 Checks that Range is updating in real-time.
+        /// Relates to WORDSNET-16667. Checks that Range is updating in real-time.
         /// </summary>
         [Test]
         public void TestJira16667()

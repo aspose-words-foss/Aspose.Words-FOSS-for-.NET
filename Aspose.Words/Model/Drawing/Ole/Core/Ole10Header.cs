@@ -30,7 +30,7 @@ namespace Aspose.Words.Drawing.Core
 
                 switch (Header2)
                 {
-                        // WORDSNET-10087 Ole10NativeStream ends with filename2 if header2 is 0x0001, so there is no content.
+                        // FIX 10087 - Ole10NativeStream ends with filename2 if header2 is 0x0001, so there is no content.
                     case 0x0001:
                     {
                         // read 2 more bytes, which should be 01 00

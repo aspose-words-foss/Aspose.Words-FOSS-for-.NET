@@ -61,6 +61,50 @@ namespace Aspose.Bidi
         }
 
         /// <summary>
+        /// Processes text of a single paragraph with the Unicode bidirectional algorithm the way MS Word forms a field result.
+        /// </summary>
+        /// <remarks>
+        /// MS Word does not raise a number above the level of its context: every European or Arabic number gets the embedding
+        /// level of the character before it, or the paragraph level at the start of the text, although rules I1 and I2
+        /// of the algorithm say otherwise.
+        /// </remarks>
+        /// <param name="text">The text to process. Must not contain paragraph separators.</param>
+        /// <param name="isRtlParagraph">
+        /// Indicates the direction of the paragraph that the text belongs to.
+        /// <c>false</c> - left-to-right (LTR), <c>true</c> - right-to-left (RTL).
+        /// </param>
+        /// <returns>The text split into an array of runs by embedding level, in logical order.</returns>
+        public static BidiRun[] ApplyToFieldResult(string text, bool isRtlParagraph)
+        {
+            BidiAlgorithm algorithm = new BidiAlgorithm(new BidiSourceRun[] { new BidiSourceRun(text) }, isRtlParagraph,
+                false, false, true, false);
+            algorithm.Apply();
+            return algorithm.GetResult();
+        }
+
+        /// <summary>
+        /// Processes text of a single paragraph with the Unicode bidirectional algorithm to insert it into the document model.
+        /// </summary>
+        /// <remarks>
+        /// Numeric runs are put into adjacent runs as described for <see cref="Apply(BidiSourceRun[],bool,bool,bool)"/>.
+        /// Unlike that method, the runs keep their logical order: they are only reversed as a whole, when the direction
+        /// of the text differs from the direction of the paragraph.
+        /// </remarks>
+        /// <param name="text">The text to process. Must not contain paragraph separators.</param>
+        /// <param name="isRtlParagraph">
+        /// Indicates the direction of the paragraph that the text belongs to.
+        /// <c>false</c> - left-to-right (LTR), <c>true</c> - right-to-left (RTL).
+        /// </param>
+        /// <returns>The text split into an array of runs.</returns>
+        public static BidiRun[] ApplyToInsertedText(string text, bool isRtlParagraph)
+        {
+            BidiAlgorithm algorithm = new BidiAlgorithm(new BidiSourceRun[] { new BidiSourceRun(text) }, isRtlParagraph,
+                false, true, false, true);
+            algorithm.Apply();
+            return algorithm.GetResult();
+        }
+
+        /// <summary>
         /// Determines implicit paragraph level of text.
         /// </summary>
         /// <remarks>
@@ -118,13 +162,28 @@ namespace Aspose.Bidi
         /// </param>
         /// <returns>The text split into an array of runs by bidirectional embedding level.</returns>
         private BidiAlgorithm(BidiSourceRun[] sourceRuns, bool isRtlParagraph, bool isVisuallyOrdered, bool convertToMsWordOrder)
+            : this(sourceRuns, isRtlParagraph, isVisuallyOrdered, convertToMsWordOrder, false, false)
+        {
+            // Empty constructor.
+        }
+
+        /// <param name="numbersTakePrecedingLevel">
+        /// Indicates whether numbers get the embedding level of the preceding text, see <see cref="ApplyToFieldResult"/>.
+        /// </param>
+        /// <param name="keepLogicalOrder">
+        /// Indicates whether runs in MS Word order keep their logical order, see <see cref="ApplyToInsertedText"/>.
+        /// </param>
+        private BidiAlgorithm(BidiSourceRun[] sourceRuns, bool isRtlParagraph, bool isVisuallyOrdered, bool convertToMsWordOrder,
+            bool numbersTakePrecedingLevel, bool keepLogicalOrder)
         {
             mConvertVisualToLogicalOrder = isVisuallyOrdered;
             mConvertToMsWordOrder = convertToMsWordOrder;
+            mNumbersTakePrecedingLevel = numbersTakePrecedingLevel;
+            mKeepLogicalOrder = keepLogicalOrder;
             mIsRtlParagraph = isRtlParagraph;
 
             // Set the paragraph embedding level.
-            // WORDSNET-7347 Visually ordered text is an RTL text which includes some LTR fragments,
+            // WORDSNET-7347 : Visually ordered text is an RTL text which includes some LTR fragments,
             // so it should be processed as an RTL text by the bidirectional algorithm.
             mParagraphEmbeddingLevel = (isRtlParagraph || mConvertVisualToLogicalOrder) ? 1 : 0;
 
@@ -273,15 +332,6 @@ namespace Aspose.Bidi
             SetEmbeddingLevel(index, 0);
             SetSourceRunIndex(index, sourceRunIndex);
             SetUseHebrewSeparators(index, useHebrewSeparators);
-
-            if ((bidiType == BidiCharacterType.AL) || (bidiType == BidiCharacterType.AN))
-            {
-                mHasArabic = true;
-            }
-            if (bidiType == BidiCharacterType.NSM)
-            {
-                mHasNsm = true;
-            }
         }
 
         private char GetChar(int index)
@@ -381,113 +431,7 @@ namespace Aspose.Bidi
                 return;
             }
 
-            #region rules X1 - X9
-            // X1
-            int lastCharEmbeddingLevel = mParagraphEmbeddingLevel;
-            int embeddingLevel = mParagraphEmbeddingLevel;
-            DirectionalOverrideStatus dos = DirectionalOverrideStatus.Neutral;
-            IntStack dosStack = new IntStack();
-            IntList elStack = new IntList();
-            for (int i = 0; i < mData.Length; ++i)
-            {
-                BidiCharacterType bidiType = GetBidiType(i);
-
-                #region rules X2 - X5
-                // X2. With each RLE, compute the least greater odd embedding level.
-                // X4. With each RLO, compute the least greater odd embedding level.
-                if ((bidiType == BidiCharacterType.RLE) || (bidiType == BidiCharacterType.RLO))
-                {
-                    SetEmbeddingLevel(i, lastCharEmbeddingLevel);
-                    if (embeddingLevel < 60)
-                    {
-                        elStack.Add(embeddingLevel);
-                        dosStack.Push((int)dos);
-
-                        ++embeddingLevel;
-                        embeddingLevel |= 1;
-
-                        dos = (bidiType == BidiCharacterType.RLE)
-                            ? DirectionalOverrideStatus.Neutral
-                            : DirectionalOverrideStatus.RTL;
-                    }
-                }
-                // X3. With each LRE, compute the least greater even embedding level.
-                // X5. With each LRO, compute the least greater even embedding level.
-                else if ((bidiType == BidiCharacterType.LRE) || (bidiType == BidiCharacterType.LRO))
-                {
-                    SetEmbeddingLevel(i, lastCharEmbeddingLevel);
-                    if (embeddingLevel < 59)
-                    {
-                        elStack.Add(embeddingLevel);
-                        dosStack.Push((int)dos);
-
-                        embeddingLevel |= 1;
-                        ++embeddingLevel;
-
-                        dos = bidiType == BidiCharacterType.LRE
-                            ? DirectionalOverrideStatus.Neutral
-                            : DirectionalOverrideStatus.LTR;
-                    }
-                }
-                #endregion
-
-                #region rule X6
-                // X6. For all types besides RLE, LRE, RLO, LRO, and PDF: (...)
-                // Added From Revision #23 
-                // For all types besides BN, RLE, LRE, RLO, LRO, and PDF: (...)
-                if (bidiType != BidiCharacterType.B)
-                {
-                    if (!IsControlChar(GetChar(i)) && (bidiType != BidiCharacterType.BN))
-                    {
-                        // a. Set the level of the current character to the current embedding level.
-                        SetEmbeddingLevel(i, embeddingLevel);
-                        lastCharEmbeddingLevel = embeddingLevel;
-
-                        //b. Whenever the directional override status is not neutral,
-                        //reset the current character type to the directional override status.
-                        if (dos == DirectionalOverrideStatus.LTR)
-                            SetBidiType(i, BidiCharacterType.L);
-                        else if (dos == DirectionalOverrideStatus.RTL)
-                            SetBidiType(i, BidiCharacterType.R);
-                    }
-                    else
-                    {
-                        // The bidi control characters are no longer needed for text processing. However, we do not remove
-                        // them (removing would require reallocation of all data structures) but mark all the control characters
-                        // with the boundary neutral (BN) bidi type.
-                        SetEmbeddingLevel(i, lastCharEmbeddingLevel);
-                        SetBidiType(i, BidiCharacterType.BN);
-                    }
-                }
-
-                #endregion
-
-                #region rule X7
-                //Terminating Embeddings and Overrides
-                // X7. With each PDF, determine the matching embedding or override code.
-                // If there was a valid matching code, restore (pop) the last remembered (pushed)
-                // embedding level and directional override.
-                if (bidiType == BidiCharacterType.PDF && (elStack.Count > 0))
-                {
-                    embeddingLevel = elStack[elStack.Count - 1];
-                    elStack.RemoveAt(elStack.Count - 1);
-                    dos = (DirectionalOverrideStatus)(dosStack.Pop());
-                }
-                #endregion
-
-                // X8. All explicit directional embeddings and overrides are completely
-                // terminated at the end of each paragraph. Paragraph separators are not
-                // included in the embedding.
-                if (bidiType == BidiCharacterType.B)
-                {
-                    SetEmbeddingLevel(i, mParagraphEmbeddingLevel);
-                    embeddingLevel = mParagraphEmbeddingLevel;
-                    dos = DirectionalOverrideStatus.Neutral;
-                    elStack.Clear();
-                    dosStack.Clear();
-                }
-            }
-            #endregion
+            ResolveExplicitLevels();
 
             // X10. The remaining rules are applied to each sequence of characters at the same level.
             List<Sequence> sequences = new List<Sequence>();
@@ -522,8 +466,8 @@ namespace Aspose.Bidi
                     }
                 }
 
-                BidiCharacterType sor = TypeForLevel(Math.Max(prevLevel, level));
-                BidiCharacterType eor = TypeForLevel(Math.Max(nextLevel, level));
+                BidiCharacterType sor = GetDirectionOfLevel(Math.Max(prevLevel, level));
+                BidiCharacterType eor = GetDirectionOfLevel(Math.Max(nextLevel, level));
 
                 sequences.Add(new Sequence(start, limit, sor, eor, level));
                 start = limit;
@@ -534,7 +478,12 @@ namespace Aspose.Bidi
                 ResolveNeutralTypes(sequence);
             }
 
-            ResolveImplicitTypes();
+            ResolveImplicitLevels();
+
+            if (mNumbersTakePrecedingLevel)
+            {
+                PutNumbersOnPrecedingLevel();
+            }
 
             ResolveSeparators();
 
@@ -553,358 +502,431 @@ namespace Aspose.Bidi
         }
 
         /// <summary>
-        /// 3.3.3 Resolving Weak Types
+        /// Resolves the explicit embedding levels of the characters (rules X1-X9).
         /// </summary>
-        private void ResolveWeakTypes(Sequence sequence)
+        /// <remarks>
+        /// Embedding, override and PDF characters and characters of the BN class stay in the text: they get the level
+        /// of the last character that got a level of its own and become BN, as section 5.2 of the algorithm
+        /// ("Retaining BNs and Explicit Formatting Characters") describes.
+        /// </remarks>
+        private void ResolveExplicitLevels()
         {
-            int i;
+            // The current embedding: its level and its directional override (L or R, or ON when there is none).
+            int currentLevel = mParagraphEmbeddingLevel;
+            BidiCharacterType currentOverride = BidiCharacterType.ON;
 
-            #region rule W1
-            // W1. Examine each nonspacing mark (NSM) in the level run, and change the type of the NSM
-            // to the type of the previous character. If the NSM is at the start of the level run, it will get the type of sor.
-            if (mHasNsm)
-            {
-                BidiCharacterType preceedingCharacterType = sequence.StartOfSequence;
-                for (i = sequence.Start; i < sequence.Limit; ++i)
-                {
-                    BidiCharacterType t = GetBidiType(i);
-                    if (t == BidiCharacterType.NSM)
-                    {
-                        SetBidiType(i, preceedingCharacterType);
-                    }
-                    else if (t != BidiCharacterType.BN)
-                    {
-                        preceedingCharacterType = t;
-                    }
-                }
-            }
-            #endregion
+            // The embeddings enclosing the current one, the innermost last. Every item packs a level and an override.
+            IntList enclosingEmbeddings = new IntList();
 
-            #region rule W2
-            // W2. Search backward from each instance of a European number until the first strong type (R, L, AL, or sor)
-            // is found. If an AL is found, change the type of the European number to Arabic number.
-
-            BidiCharacterType t_w2 = BidiCharacterType.EN;
-            for (i = sequence.Start; i < sequence.Limit; ++i)
-            {
-                BidiCharacterType bidiType = GetBidiType(i);
-                if ((bidiType == BidiCharacterType.L) || (bidiType == BidiCharacterType.R))
-                    t_w2 = BidiCharacterType.EN;
-                else if (bidiType == BidiCharacterType.AL)
-                    t_w2 = BidiCharacterType.AN;
-                else if (bidiType == BidiCharacterType.EN)
-                    SetBidiType(i, t_w2);
-            }
-            #endregion
-
-            #region rule #3
-            // W3. Change all ALs to R.
-            if (mHasArabic)
-            {
-                for (i = sequence.Start; i < sequence.Limit; ++i)
-                {
-                    if (GetBidiType(i) == BidiCharacterType.AL)
-                        SetBidiType(i, BidiCharacterType.R);
-                }
-            }
-            #endregion
-
-            #region rule W4
-            // W4. A single European separator between two European numbers changes to a European number.
-            // A single common separator between two numbers of the same type changes to that type.
-
-            // Since there must be values on both sides for this rule to have an
-            // effect, the scan skips the first and last value.
-            //
-            // Although the scan proceeds left to right, and changes the type values
-            // in a way that would appear to affect the computations later in the scan,
-            // there is actually no problem.  A change in the current value can only
-            // affect the value to its immediate right, and only affect it if it is
-            // ES or CS.  But the current value can only change if the value to its
-            // right is not ES or CS.  Thus either the current value will not change,
-            // or its change will have no effect on the remainder of the analysis.
-
-            for (i = sequence.Start + 1; i < sequence.Limit - 1; ++i)
-            {
-                BidiCharacterType separatorBidiType = GetBidiType(i);
-
-                // Search for separator characters in the sequence.
-                if ((separatorBidiType != BidiCharacterType.ES) && (separatorBidiType != BidiCharacterType.CS))
-                {
-                    continue;
-                }
-
-                // Found a separator (ES or CS). Look backward for a number (EN or AN) skipping BN characters.
-                int runStart = i - 1;
-                while ((runStart >= sequence.Start) && (GetBidiType(runStart) == BidiCharacterType.BN))
-                {
-                    --runStart;
-                }
-                if (runStart < sequence.Start)
-                {
-                    // Reached the start of the sequence and no number found. This separator should be left as is.
-                    continue;
-                }
-                BidiCharacterType numberBidiType = GetBidiType(runStart);
-                if ((numberBidiType != BidiCharacterType.EN) &&
-                    ((numberBidiType != BidiCharacterType.AN) || (separatorBidiType != BidiCharacterType.CS)))
-                {
-                    continue;
-                }
-
-                // Found a number. Look forward for a number of the same type skipping BN characters.
-                int runEnd = i + 1;
-                while ((runEnd < sequence.Limit) && (GetBidiType(runEnd) == BidiCharacterType.BN))
-                {
-                    ++runEnd;
-                }
-                if ((runEnd >= sequence.Limit) || (GetBidiType(runEnd) != numberBidiType))
-                {
-                    // Reached the end of the sequence. No number of the same type found.
-                    continue;
-                }
-
-                // Do not consider '+', '-', '/' as number separators in Rtl paragraph if current or one of around characters
-                // do not require this.
-                bool isBlockedHebrewSeparator = false;
-                if (mIsRtlParagraph && IsHebrewNumberSeparator(GetChar(i)))
-                {
-                    for (int j = runStart; j <= runEnd; j++)
-                    {
-                        if (!GetUseHebrewSeparators(j))
-                        {
-                            isBlockedHebrewSeparator = true;
-                            break;
-                        }
-                    }
-                }
-
-                if (!isBlockedHebrewSeparator)
-                {
-                    // The first and the last characters are numbers and have already been checked to have the expected bidi
-                    // type (EN or AN).
-                    for (int j = runStart + 1; j <= runEnd - 1; j++)
-                    {
-                        // Change the type of the separator and adjacent BN characters to match the type of surrounding numbers.
-                        // In other words, make the separator a part of the number.
-                        SetBidiType(j, numberBidiType);
-                    }
-                }
-            }
-            #endregion
-
-            #region rule W5
-            // W5. A sequence of European terminators adjacent to European numbers changes to all European numbers.
-            i = sequence.Start;
-            while (i < sequence.Limit)
-            {
-                if ((GetBidiType(i) == BidiCharacterType.ET) || (GetBidiType(i) == BidiCharacterType.BN))
-                {
-                    bool sequenceContainsOnlyBn = (GetBidiType(i) == BidiCharacterType.BN);
-
-                    // locate end of sequence
-                    int runstart = i;
-                    int runlimit = i;
-                    while ((runlimit < sequence.Limit) &&
-                        ((GetBidiType(runlimit) == BidiCharacterType.ET) || (GetBidiType(runlimit) == BidiCharacterType.BN)))
-                    {
-                        if (GetBidiType(runlimit) != BidiCharacterType.BN)
-                        {
-                            sequenceContainsOnlyBn = false;
-                        }
-                        ++runlimit;
-                    }
-
-                    if (!sequenceContainsOnlyBn)
-                    {
-                        // check values at ends of sequence
-                        BidiCharacterType t = (runstart == sequence.Start)
-                            ? sequence.StartOfSequence
-                            : GetBidiType(runstart - 1);
-
-                        if (t != BidiCharacterType.EN)
-                        {
-                            t = (runlimit == sequence.Limit)
-                                ? sequence.EndOfSequence
-                                : GetBidiType(runlimit);
-                        }
-
-                        if (t == BidiCharacterType.EN)
-                        {
-                            for (int j = runstart; j < runlimit; ++j)
-                                SetBidiType(j, BidiCharacterType.EN);
-                        }
-                    }
-
-                    // continue at end of sequence
-                    i = runlimit;
-                }
-
-                ++i;
-            }
-            #endregion
-
-            #region rule W6
-            // W6. Otherwise, separators and terminators change to Other Neutral.
-            for (i = sequence.Start; i < sequence.Limit; ++i)
-            {
-                BidiCharacterType t = GetBidiType(i);
-                if (IsSeparatorOrTerminator(GetBidiType(i)))
-                {
-                    bool runContainsOnlyBn = (t == BidiCharacterType.BN);
-
-                    int runStart = i;
-                    int runLimit = i + 1;
-                    while ((runLimit < sequence.Limit) && IsSeparatorOrTerminator(GetBidiType(runLimit)))
-                    {
-                        if (GetBidiType(runLimit) != BidiCharacterType.BN)
-                        {
-                            runContainsOnlyBn = false;
-                        }
-                        ++runLimit;
-                    }
-
-                    if (!runContainsOnlyBn)
-                    {
-                        for (int j = runStart; j < runLimit; j++)
-                        {
-                            SetBidiType(j, BidiCharacterType.ON);
-                        }
-                    }
-                }
-            }
-            #endregion
-
-            #region rule W7
-            // W7. Search backward from each instance of a European number until the first strong type (R, L, or sor) is found.
-            //     If an L is found, then change the type of the European number to L.
-
-            BidiCharacterType t_w7 = (sequence.StartOfSequence == BidiCharacterType.L)
-                ? BidiCharacterType.L
-                : BidiCharacterType.EN;
-            for (i = sequence.Start; i < sequence.Limit; ++i)
-            {
-                BidiCharacterType bidiType = GetBidiType(i);
-                if (bidiType == BidiCharacterType.R)
-                    t_w7 = BidiCharacterType.EN;
-                else if (bidiType == BidiCharacterType.L)
-                    t_w7 = BidiCharacterType.L;
-                else if (bidiType == BidiCharacterType.EN)
-                    SetBidiType(i, t_w7);
-            }
-            #endregion
-        }
-
-        /// <summary>
-        /// 3.3.4 Resolving Neutral Types
-        /// </summary>
-        private void ResolveNeutralTypes(Sequence sequence)
-        {
-            // N1. A sequence of neutrals takes the direction of the surrounding strong text if the text on both sides has the same direction. 
-            //     European and Arabic numbers act as if they were R in terms of their influence on neutrals.
-            //     Start-of-level-run (sor) and end-of-level-run (eor) are used at level run boundaries.
-            // N2. Any remaining neutrals take the embedding direction.
-
-            int i = sequence.Start;
-            while (i < sequence.Limit)
-            {
-                if (IsNeutral(GetBidiType(i)))
-                {
-                    // find bounds of run of neutrals
-                    int runstart = i;
-                    int runlimit = i;
-                    while (runlimit < sequence.Limit)
-                    {
-                        if (!IsNeutral(GetBidiType(runlimit)))
-                        {
-                            break;
-                        }
-                        ++runlimit;
-                    }
-
-                    // determine effective types at ends of run
-                    BidiCharacterType leadingType;
-                    BidiCharacterType trailingType;
-
-                    if (runstart == sequence.Start)
-                        leadingType = sequence.StartOfSequence;
-                    else
-                    {
-                        leadingType = GetBidiType(runstart - 1);
-                        if ((leadingType == BidiCharacterType.AN) || (leadingType == BidiCharacterType.EN))
-                            leadingType = BidiCharacterType.R;
-                    }
-
-                    if (runlimit == sequence.Limit)
-                        trailingType = sequence.EndOfSequence;
-                    else
-                    {
-                        trailingType = GetBidiType(runlimit);
-                        if ((trailingType == BidiCharacterType.AN) || (trailingType == BidiCharacterType.EN))
-                            trailingType = BidiCharacterType.R;
-                    }
-
-                    BidiCharacterType resolvedType;
-                    if (leadingType == trailingType)
-                    {
-                        // Rule N1.
-                        resolvedType = leadingType;
-                    }
-                    else
-                    {
-                        // Rule N2.
-                        // Notice the embedding level of the run is used, not
-                        // the paragraph embedding level.
-                        resolvedType = TypeForLevel(sequence.EmbeddingLevel);
-                    }
-
-                    for (int j = runstart; j < runlimit; ++j)
-                    {
-                        SetBidiType(j, resolvedType);
-                    }
-
-                    // skip over run of (former) neutrals
-                    i = runlimit;
-                }
-
-                ++i;
-            }
-        }
-
-        /// <summary>
-        /// 3.3.5 Resolving Implicit Levels
-        /// </summary>
-        private void ResolveImplicitTypes()
-        {
-            // I1. For all characters with an even (left-to-right) embedding direction, those of type R go up one level
-            //     and those of type AN or EN go up two levels.
-            // I2. For all characters with an odd (right-to-left) embedding direction, those of type L, EN or AN go up one level.
+            // The level for retained formatting characters.
+            int lastOwnLevel = mParagraphEmbeddingLevel;
 
             for (int i = 0; i < mData.Length; i++)
             {
                 BidiCharacterType bidiType = GetBidiType(i);
-                int embeddingLevel = GetEmbeddingLevel(i);
-                if ((embeddingLevel % 2) == 0) // even level
+
+                if (bidiType == BidiCharacterType.B)
                 {
-                    // Rule I1.
-                    if (bidiType == BidiCharacterType.R)
+                    // X8. A paragraph separator gets the paragraph level and ends all embeddings and overrides.
+                    SetEmbeddingLevel(i, mParagraphEmbeddingLevel);
+                    currentLevel = mParagraphEmbeddingLevel;
+                    currentOverride = BidiCharacterType.ON;
+                    enclosingEmbeddings.Clear();
+                    continue;
+                }
+
+                if (IsEmbeddingStart(bidiType))
+                {
+                    // X2-X5. Start an embedding one or two levels higher: at an odd level for RLE and RLO, at an even
+                    // level for LRE and LRO. An embedding that would go too deep is ignored.
+                    bool isRtl = (bidiType == BidiCharacterType.RLE) || (bidiType == BidiCharacterType.RLO);
+                    int maxEnclosingLevel = isRtl
+                        ? MaxLevelBelowRtlEmbedding
+                        : MaxLevelBelowLtrEmbedding;
+                    if (currentLevel <= maxEnclosingLevel)
                     {
-                        SetEmbeddingLevel(i, embeddingLevel + 1);
+                        enclosingEmbeddings.Add((currentLevel << 8) | (int)currentOverride);
+
+                        currentLevel = isRtl
+                            ? (currentLevel + 1) | 1
+                            : (currentLevel + 2) & ~1;
+
+                        if (bidiType == BidiCharacterType.RLO)
+                            currentOverride = BidiCharacterType.R;
+                        else if (bidiType == BidiCharacterType.LRO)
+                            currentOverride = BidiCharacterType.L;
+                        else
+                            currentOverride = BidiCharacterType.ON;
                     }
-                    else if ((bidiType == BidiCharacterType.AN) || (bidiType == BidiCharacterType.EN))
-                    {
-                        SetEmbeddingLevel(i, embeddingLevel + 2);
-                    }
+                }
+                else if ((bidiType == BidiCharacterType.PDF) && (enclosingEmbeddings.Count > 0))
+                {
+                    // X7. PDF returns to the enclosing embedding, if there is one.
+                    int enclosing = enclosingEmbeddings[enclosingEmbeddings.Count - 1];
+                    enclosingEmbeddings.RemoveAt(enclosingEmbeddings.Count - 1);
+                    currentLevel = enclosing >> 8;
+                    currentOverride = (BidiCharacterType)(enclosing & 0xFF);
+                }
+
+                if (IsEmbeddingStart(bidiType) || (bidiType == BidiCharacterType.PDF) || (bidiType == BidiCharacterType.BN))
+                {
+                    // Retained formatting character (X9 removes it in the plain algorithm).
+                    SetEmbeddingLevel(i, lastOwnLevel);
+                    SetBidiType(i, BidiCharacterType.BN);
                 }
                 else
                 {
-                    // Rule I2.
-                    if ((bidiType == BidiCharacterType.L) ||
-                        (bidiType == BidiCharacterType.AN) ||
-                        (bidiType == BidiCharacterType.EN))
-                    {
-                        SetEmbeddingLevel(i, embeddingLevel + 1);
-                    }
+                    // X6. Any other character gets the current level and, under an override, the override direction.
+                    SetEmbeddingLevel(i, currentLevel);
+                    lastOwnLevel = currentLevel;
+                    if (currentOverride != BidiCharacterType.ON)
+                        SetBidiType(i, currentOverride);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Resolves the weak types of a level run (rules W1-W7).
+        /// </summary>
+        /// <remarks>
+        /// Retained BN characters are skipped when the rules look for adjacent characters, and they join the numbers,
+        /// terminators and separators next to them.
+        /// </remarks>
+        private void ResolveWeakTypes(Sequence sequence)
+        {
+            ResolveNonspacingMarks(sequence);
+            ResolveEuropeanNumbersAfterArabicLetters(sequence);
+            ReplaceTypes(sequence, BidiCharacterType.AL, BidiCharacterType.R); // W3
+            ResolveSeparatorsBetweenNumbers(sequence);
+            ResolveTerminatorsNextToEuropeanNumbers(sequence);
+            ResolveRemainingSeparatorsAndTerminators(sequence);
+            ResolveEuropeanNumbersAfterLeftToRightText(sequence);
+        }
+
+        /// <summary>
+        /// W1. A nonspacing mark takes the type of the character before it, or the start-of-sequence type.
+        /// </summary>
+        private void ResolveNonspacingMarks(Sequence sequence)
+        {
+            BidiCharacterType typeBefore = sequence.StartOfSequence;
+            for (int i = sequence.Start; i < sequence.Limit; i++)
+            {
+                BidiCharacterType bidiType = GetBidiType(i);
+                if (bidiType == BidiCharacterType.NSM)
+                {
+                    SetBidiType(i, typeBefore);
+                }
+                else if (bidiType != BidiCharacterType.BN)
+                {
+                    typeBefore = bidiType;
+                }
+            }
+        }
+
+        /// <summary>
+        /// W2. A European number preceded by an Arabic letter (the closest strong character before it) is an Arabic number.
+        /// </summary>
+        private void ResolveEuropeanNumbersAfterArabicLetters(Sequence sequence)
+        {
+            BidiCharacterType lastStrongType = sequence.StartOfSequence;
+            for (int i = sequence.Start; i < sequence.Limit; i++)
+            {
+                BidiCharacterType bidiType = GetBidiType(i);
+                if ((bidiType == BidiCharacterType.L) || (bidiType == BidiCharacterType.R) || (bidiType == BidiCharacterType.AL))
+                {
+                    lastStrongType = bidiType;
+                }
+                else if ((bidiType == BidiCharacterType.EN) && (lastStrongType == BidiCharacterType.AL))
+                {
+                    SetBidiType(i, BidiCharacterType.AN);
+                }
+            }
+        }
+
+        /// <summary>
+        /// W4. A single European separator between two European numbers, or a single common separator between two numbers
+        /// of the same type, becomes part of the numbers.
+        /// </summary>
+        /// <remarks>
+        /// In a right-to-left paragraph '+', '-' and '/' join numbers only if all the characters involved allow it
+        /// (see <see cref="BidiSourceRun.UseHebrewNumberSeparators"/>).
+        /// </remarks>
+        private void ResolveSeparatorsBetweenNumbers(Sequence sequence)
+        {
+            for (int i = sequence.Start + 1; i < sequence.Limit - 1; i++)
+            {
+                BidiCharacterType separatorType = GetBidiType(i);
+                if ((separatorType != BidiCharacterType.ES) && (separatorType != BidiCharacterType.CS))
+                    continue;
+
+                int numberBefore = FindNonBoundaryNeutral(i - 1, -1, sequence);
+                int numberAfter = FindNonBoundaryNeutral(i + 1, 1, sequence);
+                if ((numberBefore < 0) || (numberAfter < 0))
+                    continue;
+
+                BidiCharacterType numberType = GetBidiType(numberBefore);
+                bool isSeparatorOfNumberType = (numberType == BidiCharacterType.EN) ||
+                    ((numberType == BidiCharacterType.AN) && (separatorType == BidiCharacterType.CS));
+                if (!isSeparatorOfNumberType || (GetBidiType(numberAfter) != numberType))
+                    continue;
+
+                if (mIsRtlParagraph && IsHebrewNumberSeparator(GetChar(i)) && !UseHebrewSeparators(numberBefore, numberAfter))
+                    continue;
+
+                SetBidiTypes(numberBefore + 1, numberAfter, numberType);
+            }
+        }
+
+        /// <summary>
+        /// Returns <c>true</c>, if all characters in the specified inclusive range may use Hebrew number separators.
+        /// </summary>
+        private bool UseHebrewSeparators(int first, int last)
+        {
+            for (int i = first; i <= last; i++)
+            {
+                if (!GetUseHebrewSeparators(i))
+                    return false;
+            }
+            return true;
+        }
+
+        /// <summary>
+        /// W5. A sequence of European terminators next to a European number becomes part of the number.
+        /// </summary>
+        private void ResolveTerminatorsNextToEuropeanNumbers(Sequence sequence)
+        {
+            int i = sequence.Start;
+            while (i < sequence.Limit)
+            {
+                BidiCharacterType bidiType = GetBidiType(i);
+                if ((bidiType != BidiCharacterType.ET) && (bidiType != BidiCharacterType.BN))
+                {
+                    ++i;
+                    continue;
+                }
+
+                int end = i;
+                bool hasTerminator = false;
+                while ((end < sequence.Limit) &&
+                    ((GetBidiType(end) == BidiCharacterType.ET) || (GetBidiType(end) == BidiCharacterType.BN)))
+                {
+                    hasTerminator |= GetBidiType(end) == BidiCharacterType.ET;
+                    ++end;
+                }
+
+                // The start-of-sequence and end-of-sequence types are never European numbers.
+                bool isNextToNumber = ((i > sequence.Start) && (GetBidiType(i - 1) == BidiCharacterType.EN)) ||
+                    ((end < sequence.Limit) && (GetBidiType(end) == BidiCharacterType.EN));
+                if (hasTerminator && isNextToNumber)
+                    SetBidiTypes(i, end, BidiCharacterType.EN);
+
+                i = end;
+            }
+        }
+
+        /// <summary>
+        /// W6. Separators and terminators that are left become other neutrals.
+        /// </summary>
+        private void ResolveRemainingSeparatorsAndTerminators(Sequence sequence)
+        {
+            int i = sequence.Start;
+            while (i < sequence.Limit)
+            {
+                if (!IsSeparatorTerminatorOrBoundaryNeutral(GetBidiType(i)))
+                {
+                    ++i;
+                    continue;
+                }
+
+                // Retained BN characters are resolved together with adjacent separators and terminators, if there are any.
+                int end = i;
+                bool hasSeparatorOrTerminator = false;
+                while ((end < sequence.Limit) && IsSeparatorTerminatorOrBoundaryNeutral(GetBidiType(end)))
+                {
+                    hasSeparatorOrTerminator |= GetBidiType(end) != BidiCharacterType.BN;
+                    ++end;
+                }
+
+                if (hasSeparatorOrTerminator)
+                    SetBidiTypes(i, end, BidiCharacterType.ON);
+
+                i = end;
+            }
+        }
+
+        /// <summary>
+        /// W7. A European number preceded by left-to-right text (the closest strong character before it) becomes L.
+        /// </summary>
+        private void ResolveEuropeanNumbersAfterLeftToRightText(Sequence sequence)
+        {
+            BidiCharacterType lastStrongType = sequence.StartOfSequence;
+            for (int i = sequence.Start; i < sequence.Limit; i++)
+            {
+                BidiCharacterType bidiType = GetBidiType(i);
+                if ((bidiType == BidiCharacterType.L) || (bidiType == BidiCharacterType.R))
+                {
+                    lastStrongType = bidiType;
+                }
+                else if ((bidiType == BidiCharacterType.EN) && (lastStrongType == BidiCharacterType.L))
+                {
+                    SetBidiType(i, BidiCharacterType.L);
+                }
+            }
+        }
+
+        /// <summary>
+        /// Resolves the neutral types of a level run (rules N1 and N2).
+        /// </summary>
+        /// <remarks>
+        /// N1. Neutrals between two characters of the same direction take that direction; numbers count as right-to-left.
+        /// N2. Other neutrals take the direction of the level run.
+        /// </remarks>
+        private void ResolveNeutralTypes(Sequence sequence)
+        {
+            int i = sequence.Start;
+            while (i < sequence.Limit)
+            {
+                if (!IsNeutralOrBoundaryNeutral(GetBidiType(i)))
+                {
+                    ++i;
+                    continue;
+                }
+
+                int end = i;
+                while ((end < sequence.Limit) && IsNeutralOrBoundaryNeutral(GetBidiType(end)))
+                {
+                    ++end;
+                }
+
+                BidiCharacterType directionBefore = (i == sequence.Start)
+                    ? sequence.StartOfSequence
+                    : GetDirectionForNeutrals(GetBidiType(i - 1));
+                BidiCharacterType directionAfter = (end == sequence.Limit)
+                    ? sequence.EndOfSequence
+                    : GetDirectionForNeutrals(GetBidiType(end));
+
+                SetBidiTypes(i, end, (directionBefore == directionAfter)
+                    ? directionBefore
+                    : GetDirectionOfLevel(sequence.EmbeddingLevel));
+
+                i = end;
+            }
+        }
+
+        /// <summary>
+        /// Returns the direction that a character of a resolved strong or number type gives to adjacent neutrals.
+        /// </summary>
+        private static BidiCharacterType GetDirectionForNeutrals(BidiCharacterType bidiType)
+        {
+            return ((bidiType == BidiCharacterType.EN) || (bidiType == BidiCharacterType.AN))
+                ? BidiCharacterType.R
+                : bidiType;
+        }
+
+        /// <summary>
+        /// Resolves the implicit embedding levels of the characters (rules I1 and I2).
+        /// </summary>
+        /// <remarks>
+        /// I1. On an even level, right-to-left characters go one level up and numbers go two levels up.
+        /// I2. On an odd level, left-to-right characters and numbers go one level up.
+        /// </remarks>
+        private void ResolveImplicitLevels()
+        {
+            for (int i = 0; i < mData.Length; i++)
+            {
+                BidiCharacterType bidiType = GetBidiType(i);
+                bool isNumber = (bidiType == BidiCharacterType.EN) || (bidiType == BidiCharacterType.AN);
+                int level = GetEmbeddingLevel(i);
+
+                int increase;
+                if ((level % 2) == 0)
+                {
+                    if (bidiType == BidiCharacterType.R)
+                        increase = 1;
+                    else if (isNumber)
+                        increase = 2;
+                    else
+                        increase = 0;
+                }
+                else
+                {
+                    increase = ((bidiType == BidiCharacterType.L) || isNumber)
+                        ? 1
+                        : 0;
+                }
+
+                if (increase > 0)
+                    SetEmbeddingLevel(i, level + increase);
+            }
+        }
+
+        /// <summary>
+        /// Replaces the specified type with another one within the level run.
+        /// </summary>
+        private void ReplaceTypes(Sequence sequence, BidiCharacterType oldType, BidiCharacterType newType)
+        {
+            for (int i = sequence.Start; i < sequence.Limit; i++)
+            {
+                if (GetBidiType(i) == oldType)
+                    SetBidiType(i, newType);
+            }
+        }
+
+        /// <summary>
+        /// Sets the type of the characters from start (inclusive) to end (exclusive).
+        /// </summary>
+        private void SetBidiTypes(int start, int end, BidiCharacterType bidiType)
+        {
+            for (int i = start; i < end; i++)
+            {
+                SetBidiType(i, bidiType);
+            }
+        }
+
+        /// <summary>
+        /// Starting from the specified index and moving in the specified direction (1 or -1), finds the first character
+        /// of the level run that is not a retained BN character. Returns -1, if there is none.
+        /// </summary>
+        private int FindNonBoundaryNeutral(int index, int step, Sequence sequence)
+        {
+            for (int i = index; (i >= sequence.Start) && (i < sequence.Limit); i += step)
+            {
+                if (GetBidiType(i) != BidiCharacterType.BN)
+                    return i;
+            }
+            return -1;
+        }
+
+        /// <summary>
+        /// Indicates whether the embedding levels of separators and of whitespace before them and at the end of the text are
+        /// reset to the paragraph level (rule L1).
+        /// </summary>
+        /// <remarks>
+        /// Rule L1 prepares a line for display. Text that is inserted into the document model as runs
+        /// (<see cref="ApplyToInsertedText"/>, <see cref="ApplyToFieldResult"/>) keeps the levels of these characters.
+        /// </remarks>
+        private bool AppliesRuleL1
+        {
+            get { return !mKeepLogicalOrder && !mNumbersTakePrecedingLevel; }
+        }
+
+        /// <summary>
+        /// Gives every character resolved as a European or Arabic number the embedding level of the character before it,
+        /// or the paragraph embedding level if there is none.
+        /// </summary>
+        private void PutNumbersOnPrecedingLevel()
+        {
+            int precedingLevel = mParagraphEmbeddingLevel;
+            for (int i = 0; i < mData.Length; i++)
+            {
+                BidiCharacterType bidiType = GetBidiType(i);
+                if ((bidiType == BidiCharacterType.EN) || (bidiType == BidiCharacterType.AN))
+                {
+                    SetEmbeddingLevel(i, precedingLevel);
+                }
+                else
+                {
+                    precedingLevel = GetEmbeddingLevel(i);
                 }
             }
         }
@@ -923,8 +945,8 @@ namespace Aspose.Bidi
             for (int i = 0; i < mData.Length; i++)
             {
                 BidiCharacterType originalBidiType = UnicodeCharacterDataResolver.GetBidiCharacterType(GetChar(i));
-                if ((originalBidiType == BidiCharacterType.B) ||
-                    (originalBidiType == BidiCharacterType.S))
+                if (AppliesRuleL1 &&
+                    ((originalBidiType == BidiCharacterType.B) || (originalBidiType == BidiCharacterType.S)))
                 {
                     // Reset the embedding level of the separator character.
                     SetEmbeddingLevel(i, mParagraphEmbeddingLevel);
@@ -957,6 +979,11 @@ namespace Aspose.Bidi
                 {
                     lastNonWhitespaceLevel = GetEmbeddingLevel(i);
                 }
+            }
+
+            if (!AppliesRuleL1)
+            {
+                return;
             }
 
             // Reset the embedding level of any sequence of whitespace characters or control characters at the end of the line
@@ -1216,17 +1243,8 @@ namespace Aspose.Bidi
                 {
                     if (rangeText.Length > 0)
                     {
-                        BidiRun newRun = new BidiRun(rangeText.ToString(), GetEmbeddingLevel(rangeStartIndex),
-                            GetSourceRunIndex(rangeStartIndex));
-
-                        newRun.BidiCharacterType = GetBidiType(rangeStartIndex);
-
-                        if (GetRequiresHebrewLocale(rangeStartIndex))
-                        {
-                            newRun.IsNumber = true;
-                            newRun.HasHebrewNumberSeparators = true;
-                        }
-                        resultRuns.Add(newRun);
+                        resultRuns.Add(new BidiRun(rangeText.ToString(), GetEmbeddingLevel(rangeStartIndex),
+                            GetSourceRunIndex(rangeStartIndex), GetRequiresHebrewLocale(rangeStartIndex)));
                     }
                     rangeCharProperties = currentCharProperties;
                     rangeStartIndex = i;
@@ -1238,7 +1256,14 @@ namespace Aspose.Bidi
             BidiRun[] result = resultRuns.ToArray();
             if (mConvertToMsWordOrder)
             {
-                FlatternEmbeddingLevels(result, mParagraphEmbeddingLevel);
+                if (mKeepLogicalOrder)
+                {
+                    ReverseIfDirectionDiffers(result, mParagraphEmbeddingLevel);
+                }
+                else
+                {
+                    FlatternEmbeddingLevels(result, mParagraphEmbeddingLevel);
+                }
             }
             return result;
         }
@@ -1254,6 +1279,12 @@ namespace Aspose.Bidi
         private static void FlatternEmbeddingLevels(BidiRun[] runs, int paragraphEmbeddingLevel)
         {
             Debug.Assert(paragraphEmbeddingLevel >= 0);
+
+            // Text that consists of bidi control characters only gives no runs.
+            if (runs.Length == 0)
+            {
+                return;
+            }
 
             int minEmbeddingLevel = int.MaxValue;
             int maxEmbeddingLevel = int.MinValue;
@@ -1306,6 +1337,29 @@ namespace Aspose.Bidi
             int textDirection = minEmbeddingLevel % 2;
             int paragraphDirection = paragraphEmbeddingLevel % 2;
             if (textDirection != paragraphDirection)
+            {
+                ReverseRuns(runs, 0, runs.Length);
+            }
+        }
+
+        /// <summary>
+        /// Reverses the order of the runs if the direction of the text, given by the lowest embedding level of the runs,
+        /// differs from the paragraph direction.
+        /// </summary>
+        private static void ReverseIfDirectionDiffers(BidiRun[] runs, int paragraphEmbeddingLevel)
+        {
+            if (runs.Length <= 1)
+            {
+                return;
+            }
+
+            int minEmbeddingLevel = runs[0].Level;
+            foreach (BidiRun run in runs)
+            {
+                minEmbeddingLevel = Math.Min(minEmbeddingLevel, run.Level);
+            }
+
+            if ((minEmbeddingLevel % 2) != (paragraphEmbeddingLevel % 2))
             {
                 ReverseRuns(runs, 0, runs.Length);
             }
@@ -1370,7 +1424,15 @@ namespace Aspose.Bidi
             Array.Copy(reorderedRuns, 0, runs, start, length);
         }
 
-        private static bool IsSeparatorOrTerminator(BidiCharacterType bidiType)
+        private static bool IsEmbeddingStart(BidiCharacterType bidiType)
+        {
+            return (bidiType == BidiCharacterType.LRE) ||
+                (bidiType == BidiCharacterType.RLE) ||
+                (bidiType == BidiCharacterType.LRO) ||
+                (bidiType == BidiCharacterType.RLO);
+        }
+
+        private static bool IsSeparatorTerminatorOrBoundaryNeutral(BidiCharacterType bidiType)
         {
             return (bidiType == BidiCharacterType.ES) ||
                 (bidiType == BidiCharacterType.ET) ||
@@ -1378,7 +1440,7 @@ namespace Aspose.Bidi
                 (bidiType == BidiCharacterType.BN);
         }
 
-        private static bool IsNeutral(BidiCharacterType bidiType)
+        private static bool IsNeutralOrBoundaryNeutral(BidiCharacterType bidiType)
         {
             return (bidiType == BidiCharacterType.WS) ||
                 (bidiType == BidiCharacterType.ON) ||
@@ -1402,11 +1464,9 @@ namespace Aspose.Bidi
         }
 
         /// <summary>
-        /// Return the strong type (L or R) corresponding to the embedding level.
+        /// Returns the direction of the specified embedding level: L for even levels, R for odd ones.
         /// </summary>
-        /// <param name="level">The embedding level to check.</param>
-        /// <returns></returns>
-        private static BidiCharacterType TypeForLevel(int level)
+        private static BidiCharacterType GetDirectionOfLevel(int level)
         {
             return ((level % 2) == 0)
                 ? BidiCharacterType.L
@@ -1509,6 +1569,20 @@ namespace Aspose.Bidi
         /// JAVA-changed from unsigned long to (signed) long for autoportability to Java.
         private static readonly long[] gFieldMasks;
         private static readonly int[] gFieldShifts;
+        /// <summary>
+        /// The highest level at which RLE and RLO still start an embedding.
+        /// </summary>
+        /// <remarks>
+        /// Together with <see cref="MaxLevelBelowLtrEmbedding"/> keeps explicit levels within 61, the maximum depth
+        /// of the algorithm. Both limits are one level stricter than the algorithm requires.
+        /// </remarks>
+        private const int MaxLevelBelowRtlEmbedding = 59;
+
+        /// <summary>
+        /// The highest level at which LRE and LRO still start an embedding.
+        /// </summary>
+        private const int MaxLevelBelowLtrEmbedding = 58;
+
         private const int CharFieldIndex = 0;
         private const int RequiresHebrewLocaleFieldIndex = 1;
         private const int BidiTypeFieldIndex = 2;
@@ -1533,6 +1607,8 @@ namespace Aspose.Bidi
         private readonly int mParagraphEmbeddingLevel;
         private readonly bool mConvertVisualToLogicalOrder;
         private readonly bool mConvertToMsWordOrder;
+        private readonly bool mNumbersTakePrecedingLevel;
+        private readonly bool mKeepLogicalOrder;
 
         private readonly bool mIsRtlParagraph;
 
@@ -1540,8 +1616,5 @@ namespace Aspose.Bidi
         /// Indicates whether the Unicode bidirectional algorithm has been applied to the text.
         /// </summary>
         private bool mAlgorithmIsApplied;
-
-        private bool mHasNsm;
-        private bool mHasArabic;
     }
 }

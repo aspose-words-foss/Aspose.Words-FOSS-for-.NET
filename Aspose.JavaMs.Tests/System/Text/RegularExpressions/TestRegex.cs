@@ -156,7 +156,7 @@ namespace Aspose.JavaMs.Tests.System.Text.RegularExpressions
         }
 
         /// <summary>
-        /// WORDSJAVA-1422
+        /// WORDSJAVA-1422.
         /// Tests if Java can handle not escaped {} in case they are not repetition expression.
         /// </summary>
         [TestCase("\\{([^}]*.?)}", "\\{([^}]*.?)}")]

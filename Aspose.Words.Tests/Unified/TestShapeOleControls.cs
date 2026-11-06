@@ -949,7 +949,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-25165
+        /// Relates to WORDSNET-25165.
         /// Tests default value and setting null value.
         /// </summary>
         [Test, ExpectedException(typeof(ArgumentNullException),

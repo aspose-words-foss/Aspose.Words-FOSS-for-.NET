@@ -16,8 +16,8 @@ namespace Aspose.Words.RW.Html.Css
             : base(
                 name,
                 false,
-                CssValue.None,
-                // nil |
+                null,
+                // null | nil | none |
                 // single | thick | double | hairline | dot | dash-large-gap |
                 // dot-dash | dot-dot-dash | triple | thin-thick-small-gap | thick-thin-small-gap |
                 // thin-thick-thin-small-gap | thin-thick-medium-gap | thick-thin-medium-gap |
@@ -25,7 +25,9 @@ namespace Aspose.Words.RW.Html.Css
                 // thin-thick-thin-large-gap | wave | double-wave | dash-small-gap | dash-dot-stroker |
                 // emboss3d | engrave3d | outset
                 CssValueFilter.Values(
+                    CssValue.Null,
                     CssValue.Nil,
+                    CssValue.None,
                     CssValue.Single,
                     CssValue.Thick,
                     CssValue.DoubleId,

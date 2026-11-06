@@ -29,11 +29,11 @@ namespace Aspose.Words.Markup
         /// </summary>
         internal static void ReplaceContentWithPlaceholder(StructuredDocumentTag sdt)
         {
-            // WORDSNET-9881 Quick fix to remove regression introduced by WORDSNET-9337
+            // FIX 9881 Quick fix to remove regression introduced by WORDSNET-9337
             if (sdt.Level != MarkupLevel.Inline)
                 return;
 
-            // WORDSNET-12052 MS Word does not replace sdt content if 'showingPlcHdr' element set to true.
+            // FIX 12052. MS Word does not replace sdt content if 'showingPlcHdr' element set to true.
             if ((sdt.Placeholder != null) && !sdt.IsShowingPlaceholderText)
             {
                 Body placeholderBody = (Body)sdt.Placeholder.GetChild(NodeType.Body, 0, true);
@@ -118,7 +118,7 @@ namespace Aspose.Words.Markup
             {
                 NodeCollection childNodes = sdt.GetChildNodes(content.NodeType, true);
 
-                // WORDSNET-21562 We need to insert updated sdt content to the proper position. If referenceNode is null
+                // FIX 21562. We need to insert updated sdt content to the proper position. If referenceNode is null
                 // it will be added to the end of the sdt child nodes collection (default behavior).
                 if (childNodes.Count != 0)
                     referenceNode = childNodes[childNodes.Count - 1].NextSibling;
@@ -134,7 +134,7 @@ namespace Aspose.Words.Markup
                     break;
                 case MarkupLevel.Block:
                     newNode = sdt.Document.ImportNode(content, true);
-                    InsertBlockContent(sdt, newNode);
+                    InsertBlockContent(sdt, newNode, referenceNode);
                     break;
                 case MarkupLevel.Cell:
                 case MarkupLevel.Row:
@@ -424,16 +424,16 @@ namespace Aspose.Words.Markup
             bool canOverrideAttrs = CanOverrideAttrs(lastPara);
 
             // AM. Some of the below comments may be not relevant due to logic changes.
-            // WORDSNET-21636 Word deletes the last paragraph if it's empty, so do we.
-            // WORDSNET-23213 Word treats numbered paragraphs as non-empty.
-            // WORDSNET-23284 Word also doesn't remove an empty paragraph when it has some built-in style.
+            // FIX 21636 Word deletes the last paragraph if it's empty, so do we.
+            // FIX 23213 Word treats numbered paragraphs as non-empty.
+            // FIX 23284 Word also doesn't remove an empty paragraph when it has some built-in style.
 
-            // WORDSNET-22815 Microsoft has changed XmlMapping logic and now last paragraph is not deleted except
+            // FIX 22815. Microsoft has changed XmlMapping logic and now last paragraph is not deleted except
             // the case with empty document. We need to insert placeholder, that's why paragraph should be removed.
             if (IsDocumentEmpty(doc))
                 lastPara.Remove();
 
-            // WORDSNET-25442 Move out SDT in case of updating inline SDT from multiline document.
+            // FIX 25442 Move out SDT in case of updating inline SDT from multiline document.
             bool movedOut = false;
             if ((sdt.Level == MarkupLevel.Inline) && (sdt.SdtType == SdtType.RichText) && IsMultilineDocument(doc))
             {
@@ -469,7 +469,7 @@ namespace Aspose.Words.Markup
 
             ImportFormatOptions importOptions = new ImportFormatOptions
             {
-                // WORDSNET-23889 Use "UseExistingLists" to avoid creating new lists each time an SDT is updated.
+                // FIX 23889 Use "UseExistingLists" to avoid creating new lists each time an SDT is updated.
                 UseExistingLists = true,
                 RenameDuplicateBookmarks = false
             };
@@ -479,7 +479,7 @@ namespace Aspose.Words.Markup
 
             Node newNode = builder.InsertDocument(doc, ImportFormatMode.UseDestinationStyles, importOptions);
 
-            // WORDSNET-23284 Word overrides attributes of last paragraph only when this paragraph is not deleted,
+            // FIX 23284. Word overrides attributes of last paragraph only when this paragraph is not deleted,
             // is not numbered and its style is not built-in.
             if (IsCellOrBlockLevel(sdt.Level) && canOverrideAttrs && !lastPara.IsRemoved)
             {
@@ -491,22 +491,22 @@ namespace Aspose.Words.Markup
                 {
                     Paragraph refPara = (Paragraph)refNode;
 
-                    // WORDSNET-21636 Copy formatting only if there is at least one property. In other words, we do should
+                    // FIX 21636. Copy formatting only if there is at least one property. In other words, we do should
                     // not reset formatting. Setting empty ParaPr actually is the same as remove all formatting.
-                    // WORDSNET-23284 Actually, there seems more complex behavior in Word. Something similar to
+                    // FIX 23284. Actually, there seems more complex behavior in Word. Something similar to
                     // importing document with KeepSourceFormatting mode. But at the moment, we just copy attributes.
                     if (movedOut)
                         CopyProperties(refPara, para);
 
-                    // WORDSNET-21436 Copying ParaId and TextId.
+                    // FIX 21436. Copying ParaId and TextId.
                     CopyIdentifiers(refPara, para);
                 }
             }
 
-            // WORDSNET-22091 Keep the referenceNode if the previous node is a table.
+            // FIX 22091. Keep the referenceNode if the previous node is a table.
             if (!(refNode.PrevNode is Table))
             {
-                // WORDSNET-23284 Word has special logic when removing reference node in a cell-level SDT.
+                // FIX 23284. Word has special logic when removing reference node in a cell-level SDT.
                 if (sdt.Level == MarkupLevel.Cell)
                 {
                     if (!lastPara.IsRemoved && canOverrideAttrs)
@@ -516,7 +516,7 @@ namespace Aspose.Words.Markup
                 {
                     if (IsOnlyParagraphInSection(refNode))
                     {
-                        // WORDSNET-23370 Keep reference paragraph to ensure that section has at least one.
+                        // FIX 23370. Keep reference paragraph to ensure that section has at least one.
                         //
                         // AM. There is total mess in which paragraph we delete or keep,
                         // it could be reference or last paragraph in document being inserted,
@@ -669,7 +669,7 @@ namespace Aspose.Words.Markup
                     return ReplaceChildrenWithNode(sdt, new Run(sdt.Document));
                 case MarkupLevel.Cell:
                 {
-                    // WORDSNET-21138 We need to remove all child nodes from the Cell
+                    // FIX 21138. We need to remove all child nodes from the Cell
                     // but keep the properties of the last paragraph (if it exists).
                     return ReplaceChildrenWithParagraph((CompositeNode)sdt.GetChild(NodeType.Cell, 0, false));
                 }
@@ -719,7 +719,7 @@ namespace Aspose.Words.Markup
 
             bool isRowLevel = (sdt.Level == MarkupLevel.Row);
 
-            // WORDSNET-21607 We need to use the same logic as when inserting a document.
+            // FIX 21607. We need to use the same logic as when inserting a document.
             Node refNode = isRowLevel ? null : CreateReferenceNode(sdt);
 
             foreach (Paragraph para in sdt.Placeholder.FirstSection.Body.Paragraphs)
@@ -735,7 +735,7 @@ namespace Aspose.Words.Markup
                     Node newNode = InsertContent(sdt, paraClone, clearChildNodes);
 
                     // Copy the 'refNode' properties and identifiers to the last paragraph.
-                    // WORDSNET-24116 Apply formatting AFTER content has been imported.
+                    // FIX 24116. Apply formatting AFTER content has been imported.
                     if (IsCellOrBlockLevel(sdt.Level) && (refNode != null))
                     {
                         Paragraph refPara = (Paragraph)refNode;
@@ -777,7 +777,7 @@ namespace Aspose.Words.Markup
             {
                 CompositeNode node = (CompositeNode)content;
 
-                // WORDSNET-11759 Fixed situation when Placeholder contains paragraph but doesn't contain run with content.
+                // WORDSNET-11759. fixed situation when Placeholder contains paragraph but doesn't contain run with content.
                 if (node.FirstChild != null)
                 {
                     newNode = sdt.Document.ImportNode(node.FirstChild, false);
@@ -800,7 +800,7 @@ namespace Aspose.Words.Markup
             return newNode;
         }
 
-        private static void InsertBlockContent(StructuredDocumentTag sdt, Node content)
+        private static void InsertBlockContent(StructuredDocumentTag sdt, Node content, Node referenceNode)
         {
             if (NodeUtil.IsBlockLevelNode(content))
             {
@@ -808,7 +808,7 @@ namespace Aspose.Words.Markup
             }
             else if (NodeUtil.IsInlineLevelNode(content))
             {
-                InsertInlineNode(content, sdt);
+                InsertInlineNode(content, sdt, referenceNode);
             }
             else
             {
@@ -863,7 +863,7 @@ namespace Aspose.Words.Markup
             }
             else if (NodeUtil.IsInlineLevelNode(content))
             {
-                InsertInlineNode(content, sdt);
+                InsertInlineNode(content, sdt, null);
             }
             else
             {
@@ -874,7 +874,7 @@ namespace Aspose.Words.Markup
         /// <summary>
         /// Inserts inline node into the paragraph if it exists. If not, creates new paragraph and inserts node into it.
         /// </summary>
-        private static void InsertInlineNode(Node content, StructuredDocumentTag sdt)
+        private static void InsertInlineNode(Node content, StructuredDocumentTag sdt, Node referenceNode)
         {
             // Only inline content nodes is expected.
             if (NodeUtil.IsBlockLevelNode(content) && !NodeUtil.IsInlineLevelNode(content))
@@ -888,8 +888,8 @@ namespace Aspose.Words.Markup
             }
 
             // WORDSNET-26045 Try to append content BiDi aware.
-            if (!AppendRunBiDiAware(paragraph, content as Run))
-                paragraph.AppendChild(content);
+            if (!AppendRunBiDiAware(paragraph, content as Run, referenceNode))
+                paragraph.InsertBefore(content, referenceNode);
         }
 
         /// <summary>
@@ -900,7 +900,7 @@ namespace Aspose.Words.Markup
         /// splits by <see cref="CharacterClassifier.IsRtlScript"/> attribute to mimic Word behavior.
         /// </remarks>
         /// <returns>True, if appended successfully.</returns>
-        private static bool AppendRunBiDiAware(Paragraph paragraph, Run run)
+        private static bool AppendRunBiDiAware(Paragraph paragraph, Run run, Node referenceNode)
         {
             if (run == null)
                 return false;
@@ -920,7 +920,7 @@ namespace Aspose.Words.Markup
                         // Set BiDi property only if it has been changed to avoid writing of extra BiDi property.
                         if (bidiAwareRun.RunPr.Bidi.ToBool() != subRun.Rtl)
                             bidiAwareRun.RunPr.Bidi = AttrBoolEx.FromBool(subRun.Rtl);
-                        paragraph.AppendChild(bidiAwareRun);
+                        paragraph.InsertBefore(bidiAwareRun, referenceNode);
                     }
                 }
                 else
@@ -929,7 +929,7 @@ namespace Aspose.Words.Markup
                     // Set BiDi property only if it has been changed to avoid writing of extra BiDi property.
                     if (bidiAwareRun.RunPr.Bidi.ToBool() != bidiRun.Rtl)
                         bidiAwareRun.RunPr.Bidi = AttrBoolEx.FromBool(bidiRun.Rtl);
-                    paragraph.AppendChild(bidiAwareRun);
+                    paragraph.InsertBefore(bidiAwareRun, referenceNode);
                 }
             }
 
@@ -1028,11 +1028,11 @@ namespace Aspose.Words.Markup
         private static string ConvertFormatString(string format)
         {
             // Note date is converted to local time as Word does.
-            // WORDSNET-10270 The "tt" custom format specifier represents the entire AM/PM designator.
+            // FIX 10270. The "tt" custom format specifier represents the entire AM/PM designator.
             // Also, replace it case-insensitive.
             string result = Regex.Replace(format, "AM/PM", "tt", RegexOptions.IgnoreCase);
 
-            // WORDSNET-25629 Spec allows a case insensitive year format.
+            // FIX 25629. Spec allows a case insensitive year format.
             result = result.Replace("YY", "yy");
 
             return result;

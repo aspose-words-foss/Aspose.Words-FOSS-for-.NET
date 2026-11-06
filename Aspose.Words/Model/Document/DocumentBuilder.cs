@@ -150,7 +150,7 @@ namespace Aspose.Words
         {
             MoveTo(-1, StoryType.MainText, -1, -1);
 
-            // WORDSNET-4487 We should not move inside footnotes.
+            // FIX 4487. We should not move inside footnotes.
             Footnote curFootnote = (Footnote)CurrentParagraph.GetAncestor(NodeType.Footnote);
             if (curFootnote != null)
                 MoveTo(curFootnote.ParentParagraph);
@@ -296,7 +296,7 @@ namespace Aspose.Words
 
         private bool MoveToField(Field field, bool isAfter, bool isDeleteField)
         {
-            // WORDSNET-1489 Merge fields lose formatting.
+            // FIX 1489 - Merge fields lose formatting.
             // Although the above call to MoveTo has already set font formatting, we are better off
             // by setting it to be like at the beginning of the field result.
             IFieldResultFormatProvider formatProvider = field.Format.GetFieldResultFormatProvider();
@@ -645,7 +645,7 @@ namespace Aspose.Words
                 while ((curNode != null) && !(curNode is Inline))
                     curNode = curNode.PreviousSibling;
 
-                // WORDSNET-23920 Get formatting from a parent SDT like MS Word does.
+                // FIX 23920. Get formatting from a parent SDT like MS Word does.
                 if ((curNode == null) && (Cursor.ParentNode.NodeType == NodeType.StructuredDocumentTag))
                 {
                     SetFont(((StructuredDocumentTag)Cursor.ParentNode).ContentsRunPr, true);
@@ -773,7 +773,7 @@ namespace Aspose.Words
         /// <returns>The paragraph node that was just inserted. It is the same node as <see cref="CurrentParagraph"/>.</returns>
         public Paragraph InsertParagraph()
         {
-            // WORDSNET-24033 Disallow inserting if the cursor is inside an inline-level SDT.
+            // FIX 24033. Disallow inserting if the cursor is inside an inline-level SDT.
             if ((Cursor != null) &&
                 (Cursor.NodeLevel == NodeLevel.Inline) &&
                 (IsAtEndOfStructuredDocumentTag || (Cursor.ParentNode is StructuredDocumentTag)))
@@ -1052,7 +1052,7 @@ namespace Aspose.Words
 
                     InsertRun(ControlChar.PageBreak);
 
-                    // WORDSNET-22834 Add paragraph after the page break depending from the compatibility options.
+                    // FIX 22834. Add paragraph after the page break depending from the compatibility options.
                     CompatibilityOptions compatOptions = Document.CompatibilityOptions;
                     if (inTheParaStart && (!compatOptions.SplitPgBreakAndParaMark || compatOptions.IsWord2013OrLaterCompatible))
                         InsertBreakCore(BreakType.ParagraphBreak, throwOnError);
@@ -1301,7 +1301,7 @@ namespace Aspose.Words
             formField.Result = fieldValue;
             formField.MaxLength = maxLength;
 
-            // WORDSNET-5287 Cursor must be right after the inserted FormField nodes.
+            // FIX 5287. Cursor must be right after the inserted FormField nodes.
             MoveTo((Paragraph)lastInsertedNode.FirstNonMarkupParentNode, lastInsertedNode.NextSibling);
 
             return formField;
@@ -1519,7 +1519,7 @@ namespace Aspose.Words
         /// </remarks>
         /// <javaName>com.aspose.words.Shape insertImage(java.io.InputStream stream)</javaName>
         // JAVA: the first public api change map will be used: Stream -> java.io.InputStream
-        // WORDSJAVA-25686 - Loading from InputStream always load into memory first
+        // WORDSJAVA-25686 Loading from InputStream always load into memory first
         public Shape InsertImage([CppIOStreamWrapper(IOStreamType.IStream)] Stream stream)
         {
             return InsertImage(stream, -1, -1);
@@ -1586,7 +1586,7 @@ namespace Aspose.Words
         /// </remarks>
         /// <javaName>com.aspose.words.Shape insertImage(java.io.InputStream stream,double width,double height)</javaName>
         // JAVA: the first public api change map will be used: Stream -> java.io.InputStream
-        // WORDSJAVA-25686 - Loading from InputStream always load into memory first
+        // WORDSJAVA-25686 Loading from InputStream always load into memory first
         public Shape InsertImage([CppIOStreamWrapper(IOStreamType.IStream)] Stream stream, double width, double height)
         {
             return InsertImage(stream,
@@ -1702,7 +1702,7 @@ namespace Aspose.Words
         /// </remarks>
         /// <javaName>com.aspose.words.Shape insertImage(java.io.InputStream stream,int horzPos,double left,int vertPos,double top,double width,double height,int wrapType)</javaName>
         // JAVA: the first public api change map will be used: Stream -> java.io.InputStream
-        // WORDSJAVA-25686 - Loading from InputStream always load into memory first
+        // WORDSJAVA-25686 Loading from InputStream always load into memory first
         public Shape InsertImage(
             [CppIOStreamWrapper(IOStreamType.IStream)] Stream stream,
             RelativeHorizontalPosition horzPos,
@@ -1788,7 +1788,7 @@ namespace Aspose.Words
                 // Dml shape requires NvDrawingProperties.Id.
                 DmlNvPrPicture nvPrPicture = new DmlNvPrPicture();
 
-                // WORDSNET-18867 Use unique value for "cNvPr" identifier which differ from identifier of the shape.
+                // FIX 18867 - Use unique value for "cNvPr" identifier which differ from identifier of the shape.
                 nvPrPicture.NvDrawingProperties = new DmlNvDrawingProperties(mDoc.GetNextShapeId(), "");
                 nvPrPicture.CNvProperties = new DmlCnvPrPicture();
                 picture.NonVisualPr = nvPrPicture;
@@ -1834,7 +1834,7 @@ namespace Aspose.Words
             // for the shape size validation below to work properly.
             InsertNode(shape);
 
-            // WORDSNET-22466 Update shape orientation according to EXIF data for DML shape.
+            // FIX 22466 - Update shape orientation according to EXIF data for DML shape.
             // Note: Word does not change shape orientation while document import. See, test for issue 20914.
             // Perhaps, when loading progress will be implemented then it will be possible to remove "importMode" flag.
             double rotationAng = 0.0d;
@@ -2436,7 +2436,7 @@ namespace Aspose.Words
 
             Row row = CurTableBuilder.EndRow();
 
-            // WORDSNET-13772 Update row hidden attribute to get unified behavior.
+            // FIX 13772. Update row hidden attribute to get unified behavior.
             if ((mFont != null) && mFont.Hidden)
                 row.TablePr.Hidden = true;
 
@@ -2818,7 +2818,7 @@ namespace Aspose.Words
         /// <seealso cref="PopFont"/>
         public void PushFont()
         {
-            // WORDSNET-19483 ParagraphBreakRunPr should be considered.
+            // FIX 19483. ParagraphBreakRunPr should be considered.
             RunPr paraBreakRunPr = (CurrentParagraph != null)
                 ? CurrentParagraph.ParagraphBreakRunPr.Clone()
                 : GetRunPrCopy();
@@ -3239,13 +3239,7 @@ namespace Aspose.Words
         {
             if (IsNeedBidiExplicitly(text))
             {
-                // We are not using BidiParagraph.BidiRuns here, because this performs compatibility text normalization
-                // which replaces some special characters. As we prepare the text for output to a document and not
-                // to a screen, we are using BidiParagraph.GetBidiRunsInMsWordOrder(), which allows to specify canonical normalization
-                // for the text in Unicode BiDi algorithm explicitly and therefore leaves characters unchanged.
-                // See http://www.unicode.org/reports/tr15/ for more information about text normalization.
-                BidiParagraph bidiParagraph = new BidiParagraph(text, ParagraphFormat.Bidi ? 1 : 0, null);
-                foreach (BidiRun bidiRun in bidiParagraph.GetBidiRunsInMsWordOrder(ParagraphFormat.Bidi))
+                foreach (BidiRun bidiRun in BidiAlgorithm.ApplyToInsertedText(text, ParagraphFormat.Bidi))
                 {
                     AttrBoolEx newBidi = AttrBoolEx.FromBool(bidiRun.Rtl);
 
@@ -3808,7 +3802,7 @@ namespace Aspose.Words
             if (CurrentParagraph == null)
                 return;
 
-            // WORDSNET-10765 MS Word clears paragraph break when cursor is at the end of paragraph or it is empty.
+            // FIX 10765. MS Word clears paragraph break when cursor is at the end of paragraph or it is empty.
             if (IsAtEndOfParagraph || CurrentParagraph.IsEmptyOrContainsOnlyCrossAnnotation)
                 CurrentParagraph.ParagraphBreakRunPr.Clear();
         }
@@ -3890,7 +3884,7 @@ namespace Aspose.Words
 
         void IRowAttrSource.ResetToDefaultAttrs()
         {
-            // WORDSNET-5727 reset to default attributes. Clearing attributes results in ugly rendering.
+            // FIX 5727: reset to default attributes. Clearing attributes results in ugly rendering.
             TablePr.Clear();
             TablePr.CreateMSWordLooking().ExpandTo(TablePr);
 
@@ -3955,7 +3949,7 @@ namespace Aspose.Words
         /// Provides safe cursor position. In case of cursor node was removed, tries to get its parent as cursor.
         /// </summary>
         /// <remarks>
-        /// WORDSNET-6144 This workaround tries to recover cursor position
+        /// AM. FIX6144. This workaround tries to recover cursor position
         /// if node at cursor is removed by external procedure.
         /// In this CR node is removed by field merge operation but I think
         /// there are many possible way to do this.

@@ -1,6 +1,12 @@
 ﻿// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
 // 04/08/2014 by nislamov
 
+// Parts of this file are derived, by Aspose, from .NET Framework code. Microsoft publishes that source
+// under the MIT License at https://github.com/microsoft/referencesource : mscorlib/system/string.cs
+//
+// Those parts: Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License, see THIRD-PARTY-NOTICES.md in the root of this repository.
+
 using System;
 using System.IO;
 using System.Reflection;
@@ -1218,7 +1224,7 @@ namespace Aspose
         /// <param name="c"></param>
         public static bool IsWordBreakChar(char c)
         {
-            // WORDSNET-7593 MS Word treats punctuation characters as word breaks.
+            // Jira 7593. MS Word treats punctuation characters as word breaks.
             // It seems like the right way here is to return Char.IsWhiteSpace(c) || Char.IsPunctuation(c) || Char.IsSymbol(c)
             // but (!Char.IsLetterOrDigit(c)) is more perfomant although it might be not right in some rare cases.
             return !char.IsLetterOrDigit(c);

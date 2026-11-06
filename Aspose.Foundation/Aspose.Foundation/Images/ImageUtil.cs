@@ -126,7 +126,7 @@ namespace Aspose.Images
             }
             catch
             {
-                // WORDSNET-4996 Just ignore all unexpected troubles recognizing the image type.
+                // FIX 4996. Just ignore all unexpected troubles recognizing the image type.
             }
 
             stream.Position = savePos;
@@ -344,8 +344,8 @@ namespace Aspose.Images
                 // Let's don't check this otherwise we would have to guess what format version it is.
                 reader.ReadUInt32();
 
-                // I saw a file with image failing this condition. WORDSNET-4899.
-                // Do we need a more precise test? First guess is no, since we hadn't trouble before WORDSNET-4899.
+                // I saw a file with image failing this condition. See #4899.
+                // Do we need a more precise test? First guess is no, since we hadn't trouble before #4899.
                 uint dataOffset = reader.ReadUInt32();
                 if ((fileSize != 0) && (dataOffset > fileSize))
                     return false;
@@ -477,7 +477,7 @@ namespace Aspose.Images
                 {
                     case 0x0111:
                     {
-                        // WORDSJAVA-1142 Missing ODT chart while saving to Png.
+                        // FIX WORDSJAVA-1142: Missing ODT chart while saving to Png.
                         // It's not enough to check only version operator and version number for PICT V1.0, because it can
                         // return true for PNG format.
                         // So check picFrame (PICT v1.0) additionally.
@@ -614,7 +614,7 @@ namespace Aspose.Images
         {
             Debug.Assert(imageStream != null);
 
-            // WORDSNET-7011 Resilience against too short image bytes.
+            // FIX 7011. Resilience against too short image bytes.
             const int metafileDetectionChunkSize = 18;
             if (imageStream.Length < metafileDetectionChunkSize)
                 return false;
@@ -875,7 +875,7 @@ namespace Aspose.Images
         /// <summary>
         /// Reads a DIB-bitmap from a reader into a byte array and prepends it with a BMP header.
         ///
-        /// WORDSJAVA-1333 Inline image not displayed.
+        /// FIX WORSDJAVA-1333: Inline image not displayed.
         /// For some reason image height, specified in ico header is different from image height, specified in dib header.
         /// It seems that ico header contains a correct size 16x16, rather than 16x32 as specified in dib header.
         /// So, for dib rasters extracted from ico files, we should specify image size explicitly.
@@ -958,7 +958,7 @@ namespace Aspose.Images
             if (planes != 1)
                 throw new InvalidOperationException("Expected 1 plane only here.");
 
-            // WORDSNET-22980 Do not throw but ignore non-monochrome images like MS Word does.
+            // FIX 22980. Do not throw but ignore non-monochrome images like MS Word does.
             if (bitsPerPixel != 1)
                 return null;
 
@@ -1212,10 +1212,10 @@ namespace Aspose.Images
                 // Advance by the length of the chunk + CRC.
                 uint shift = chunkLength + 4;
 
-                // WORDSNET-17482
+                // WORDSNET-17482.
                 // If the minimum data for calculating the size were successfully obtained,
                 // the corrupted chunk length may be ignored, since this is not of interest for this method.
-                // WORDSNET-18931
+                // WORDSNET-18931.
                 // 8 bytes should be considered as the data containing the chunk length and chunk type
                 // for the next step of the loop.
                 if (isSizeSet && (stream.Position + shift + 8 >= stream.Length))
@@ -1352,7 +1352,7 @@ namespace Aspose.Images
                     jpegReader.GoToNextMarker();
                 }
 
-                // WORDSNET-24845 Some images detected as PixelFormat.PixelFormat32bppCMYK in GDI.
+                // WORDSNET-24845: Some images detected as PixelFormat.PixelFormat32bppCMYK in GDI.
                 // But this value not exist in System.Drawing Enum and PixelFormat property is defined as 8207.
                 // There are no exceptions with such Jpeg images processing in .Net Framework,
                 // but such pictures are damaged in SkiaSharp. This method should recognize such pictures as CMYK(marker == 0xFFC2).
@@ -1470,7 +1470,7 @@ namespace Aspose.Images
             {
                 using (MemoryStream stream = new MemoryStream())
                 {
-                    // WORDSNET-3898 The system library method Image.Save() incorrectly exports images from the
+                    // FIX 3898. The system library method Image.Save() incorrectly exports images from the
                     // 'Tiff' format with 16-bit per sample RGB color model to the 'Png' format.
                     // However, it exports correctly such images to 'Bmp' format.
                     if (is16BppRgbTiff)
@@ -1592,7 +1592,7 @@ namespace Aspose.Images
                     double imageXResolution = dataReader.ImageXResolution;
                     double imageYResolution = dataReader.ImageYResolution;
 
-                    // WORDSNET-10356 If resolution units read from 'EXIF' are centimeters,
+                    // FIX 10356. If resolution units read from 'EXIF' are centimeters,
                     // then we should convert it to inches for storing in the model.
                     // In addition, we should take into account that relationship between
                     // image size and resolution is inversed.
@@ -1797,7 +1797,7 @@ namespace Aspose.Images
         public static bool IsBitmapTooBigForSystem(int width, int height)
         {
             const int MaxPixels = 20 * 1024 * 1024;
-            // WORDSNET-25310 Used long to avoid the loss of senior discharges
+            // WORDSNET-25310: Used long to avoid the loss of senior discharges
             long size = (long)width * height;
             return (size > MaxPixels);
         }
@@ -1948,7 +1948,7 @@ namespace Aspose.Images
         }
 
         /// <summary>
-        /// WORDSNET-12001 MONO. Fix for PNG codec skips writing image resolution to PNG data.
+        /// FIX 12001 MONO. Fix for PNG codec skips writing image resolution to PNG data.
         /// Add (if not exist) PNG resolution information to PNG data in a stream.
         /// </summary>
         /// <param name="inputStream">Input stream object with the original PNG data</param>

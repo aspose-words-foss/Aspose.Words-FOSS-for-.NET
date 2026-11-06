@@ -24,7 +24,7 @@ namespace Aspose.Words.TableLayout
             // Resolve tblw in percent units.
             if ((table.PreferredWidth.IsPercent) && (table.PreferredWidth.ValueRaw > 0))
             {
-                // WORDSNET-19625 Add back table indent for calculation of table preferred width in percent units.
+                // WORDSNET-19625: Add back table indent for calculation of table preferred width in percent units.
                 tableWidth += ConvertUtilCore.PointToTwip(table.LeftIndent);
                 tableWidth = (int)System.Math.Round(tableWidth * table.PreferredWidth.Value / 100d);
             }
@@ -56,7 +56,7 @@ namespace Aspose.Words.TableLayout
         /// for the legacy table layouter.
         /// </summary>
         /// <remarks>
-        /// When spacing was implemented per WORDSNET-4794, it turned out that the result of old table layouter
+        /// When spacing was implemented per #WORDSNET-4794, it turned out that the result of old table layouter
         /// may look worse if metrics that take spacing into accounts are used.
         /// So this method preserves the old logic to avoid possible breakages older table layout logic.
         /// </remarks>

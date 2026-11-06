@@ -462,7 +462,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14046
+        /// Relates to WORDSNET-14046.
         /// Tests that content cell break character replacement is correctly handled.
         /// </summary>
         [Test]
@@ -633,7 +633,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-614 This used to throw object reference not set.
+        /// Defect 614 (fixed) - This used to throw object reference not set.
         /// </summary>
         [Test]
         public void TestDefect614()
@@ -735,7 +735,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-12530 ArgumentOutOfRangeException may occur during replacement when forward
+        /// WORDSNET-12530. ArgumentOutOfRangeException may occur during replacement when forward
         /// direction is used and length of replcement string is different than length of searching string.
         /// </summary>
         [Test]
@@ -988,7 +988,7 @@ namespace Aspose.Words.Tests.Unified
 
         /// <summary>
         /// WORDSNET-22200 Regression: Range.Replace is causing memory leak.
-        /// The issue duplicates WORDSNET-22179
+        /// The issue duplicates WORDSNET-22179.
         /// </summary>
         [Test]
         public void Test22200()
@@ -1013,7 +1013,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-22632 Checks insertion revision.
+        /// Relates to WORDSNET-22632. Checks insertion revision.
         /// </summary>
         [Test]
         public void Test22632InsertRevision()
@@ -1046,7 +1046,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// WORDSJAVA-2910 - Incorrect behavior of regular expression while searching a sentence ending by a dot.
+        /// WORDSJAVA-2910 Incorrect behavior of regular expression while searching a sentence ending by a dot.
         /// </summary>
         [Test]
         public void TestJava2910()
@@ -1112,7 +1112,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// The core test method for WORDSNET-22632
+        /// The core test method for WORDSNET-22632.
         /// </summary>
         private static void Test22632Core(Document doc, FindReplaceOptions options)
         {

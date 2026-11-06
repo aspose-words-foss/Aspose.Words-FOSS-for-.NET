@@ -74,7 +74,7 @@ namespace Aspose.Words.Drawing.Ole
         internal override void Read(MemoryStorage storage)
         {
             MemoryStream contentsStream = storage.GetStreamZeroPositioned("contents");
-            // WORDSNET-18787 Check ActiveX control has content stream.
+            // FIX 18787. Check ActiveX control has content stream.
             if (contentsStream != null)
                 Read(new BinaryReader(contentsStream));
         }

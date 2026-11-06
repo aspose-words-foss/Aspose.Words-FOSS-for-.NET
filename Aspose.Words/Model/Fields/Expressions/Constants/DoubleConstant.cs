@@ -171,7 +171,7 @@ namespace Aspose.Words.Fields.Expressions
 
             double value = FormatterPal.TryParseCurrencyCurrent(s);
 
-            // WORDSNET-5321 The numeric string can be in exponential notation. Need to check this out.
+            // FIX 5321: The numeric string can be in exponential notation. Need to check this out.
             if (double.IsNaN(value))
                 value = FormatterPal.TryParseDoubleCurrent(s);
 
@@ -248,7 +248,7 @@ namespace Aspose.Words.Fields.Expressions
 
         private static string RemoveCurrencySymbol(string s, out bool isCurrency)
         {
-            // WORDSNET-3679 For "fr-CH" culture might be set either of the two currency symbols - "SFr." or (optional) "fr.".
+            // FIX 3679: For "fr-CH" culture might be set either of the two currency symbols - "SFr." or (optional) "fr.".
             // WORDSNET-17864 For "fr-CH" culture the currency symbol is "CHF" in .NET 4.0 and above.
             s = FormatterPal.NormalizeCurrencySymbols(s);
 

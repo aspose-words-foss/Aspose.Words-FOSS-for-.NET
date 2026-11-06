@@ -35,7 +35,7 @@ namespace Aspose.Xml
         public static XmlTextReader CreateXmlTextReader(Stream stream)
         {
             XmlTextReader reader = new XmlTextReader(stream);
-            // WORDSNET-21674 Investigate and fix XXE vulnerabilities in Aspose.Words.Net.
+            // WORDSNET-21674: Investigate and fix XXE vulnerabilities in Aspose.Words.Net.
             // By default in .NetFramework 4.5 and earlier, the XmlTextReader uses the XmlUrlResolver which
             // will parse Dtds included in the XML document. To prohibit this, set the XmlResolver = null.
             reader.XmlResolver = null;
@@ -69,7 +69,7 @@ namespace Aspose.Xml
             XmlParserContext context = new XmlParserContext(nt, nsMgr, null, XmlSpace.Default);
 
             XmlTextReader reader = new XmlTextReader(xml, XmlNodeType.Document, context);
-            // WORDSNET-21674 Investigate and fix XXE vulnerabilities in Aspose.Words.Net.
+            // WORDSNET-21674: Investigate and fix XXE vulnerabilities in Aspose.Words.Net.
             // By default in .NetFramework 4.5 and earlier, the XmlTextReader uses the XmlUrlResolver which
             // will parse Dtds included in the XML document. To prohibit this, set the XmlResolver = null.
             reader.XmlResolver = null;
@@ -83,7 +83,7 @@ namespace Aspose.Xml
         public static XmlDocument LoadXml(string xml, bool preserveWhitespace)
         {
             XmlDocument xmlDoc = new XmlDocument();
-            // WORDSNET-21674 Investigate and fix XXE vulnerabilities in Aspose.Words.Net.
+            // WORDSNET-21674: Investigate and fix XXE vulnerabilities in Aspose.Words.Net.
             // By default in .NetFramework 4.5 and earlier, the XmlDocument uses the XmlUrlResolver which
             // will parse Dtds included in the XML document. To prohibit this, set the XmlResolver = null.
             xmlDoc.XmlResolver = null;
@@ -99,7 +99,7 @@ namespace Aspose.Xml
         public static XmlDocument LoadXml(Stream stream, bool preserveWhitespace)
         {
             XmlDocument xmlDoc = new XmlDocument();
-            // WORDSNET-21674 Investigate and fix XXE vulnerabilities in Aspose.Words.Net.
+            // WORDSNET-21674: Investigate and fix XXE vulnerabilities in Aspose.Words.Net.
             // By default in .NetFramework 4.5 and earlier, the XmlDocument uses the XmlUrlResolver which
             // will parse Dtds included in the XML document. To prohibit this, set the XmlResolver = null.
             xmlDoc.XmlResolver = null;

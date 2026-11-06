@@ -1058,7 +1058,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-9984 List label is generated incorrectly for list levels marked with IsLegal.
+        /// Defect 9984 (fixed) - List label is generated incorrectly for list levels marked with IsLegal.
         /// (Don't forget calling numGen.ProcessListItem on any preceding list items for proper tesing results.)
         /// </summary>
         [Test]
@@ -1125,7 +1125,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-4284 Enumeration of multilevel list is exported from WML to DOC not properly.
+        /// Defect 4284 (fixed) - Enumeration of multilevel list is exported from WML to DOC not properly.
         /// </summary>
         [Test]
         [TestCaseSource("DefaultTestScenarios")]
@@ -1294,7 +1294,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// <para>Defect 18603 Output list labels to various formats.</para>
+        /// <para>Defect 18603 (fixed) - Output list labels to various formats.</para>
         /// <para>List labels for lists with the same id but in different document areas
         /// (see enum <see cref="ListLabelUpdater.ListNumberingArea"/>) were not exported correctly, fixed.</para>
         /// </summary>
@@ -1536,7 +1536,7 @@ namespace Aspose.Words.Tests.Unified
             Assert.That(para.ListLabel.LabelString, Is.EqualTo(""));
 
             // Section 4.
-            // WORDSNET-4826 AW does not support section inside markup so SDT node is deleted and content partially moved to next section.
+            // FIX 4826. AW does not support section inside markup so SDT node is deleted and content partially moved to next section.
 
             paras = doc.Sections[3].Body.GetChildNodes(NodeType.Paragraph, true);
             Assert.That(paras.Count, Is.EqualTo(1));
@@ -1629,7 +1629,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-18137 Aspose.Words returns incorrect LeftIndent of paragraph.
+        /// WORDSNET-18137: Aspose.Words returns incorrect LeftIndent of paragraph.
         /// Fixed. Turned out to be same earlier fixed 1545, but this one was not fixed in the bottom-up attribute expansion.
         /// The problem was that when a paragraph is explicitly marked as non list item, then MS Word resets its indents
         /// to zero in the attribute expansion algorithm just before expanding the direct formatting.
@@ -1828,7 +1828,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-10219
+        /// Relates to WORDSNET-10219.
         /// Checks that we expose inherited copy properly in ListFormat.ListLevel.
         /// </summary>
         [Test]
@@ -2292,7 +2292,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Test is concerned with WORDSNET-14504
+        /// Test is concerned with WORDSNET-14504.
         /// Checks that imported paragraph reuses the list in the destination.
         /// However, hanging of the list level in the destination is not the same as in the source.
         /// So, expected that additional formatting will be applied to imported paragraph.
@@ -2318,7 +2318,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Test is concerned with WORDSNET-14504
+        /// Test is concerned with WORDSNET-14504.
         /// Checks that imported paragraph reuses the list in the destination.
         /// However, tabs positions of the list level in the destination is not the same as in the source.
         /// So, also it checks how tab positions move from source definition to destination paragraph level.
@@ -2350,7 +2350,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Test is concerned with WORDSNET-14504
+        /// Test is concerned with WORDSNET-14504.
         /// Checks that difference between list definitions attributes of the source and destinations
         /// calculates and moves to paragraph level only when list definitions were reused.
         /// </summary>
@@ -2377,7 +2377,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Test is concerned with WORDSNET-14504
+        /// Test is concerned with WORDSNET-14504.
         /// Checks that imported paragraphs reuse the list in the destination.
         /// However, indentions of the list levels in the destination is not the same as in the source.
         /// So, also it checks how indentions of paragraphs from source definition merge with destination values.
@@ -2415,7 +2415,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Test is concerned with WORDSNET-14504
+        /// Test is concerned with WORDSNET-14504.
         /// Checks how indentation of the previous not empty paragraph of the list item influences to list reusing.
         /// Source document has empty paragraph and left indent + first line indent of the not empty paragraph
         /// greater then the left indent + first line indent of the list item. So, list definition will be reused.
@@ -2456,7 +2456,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Test is concerned with WORDSNET-14504
+        /// Test is concerned with WORDSNET-14504.
         /// Checks how indentation of the previous not empty paragraph of the list item influences to list reusing.
         /// Source document has non empty paragraph with left indent less then left indent of the list item.
         /// However, left indent + first line indent of the not empty paragraph greater then the
@@ -2474,7 +2474,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Test is concerned with WORDSNET-14504
+        /// Test is concerned with WORDSNET-14504.
         /// Checks how indention of the previous not empty paragraph of the list item influences to list reusing.
         /// Source document has empty paragraph and left indent + first line indent of the not empty paragraph
         /// less then the left indent + first line indent of the list item. So, list definition will not be reused.
@@ -2491,7 +2491,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Test is concerned with WORDSNET-14504
+        /// Test is concerned with WORDSNET-14504.
         /// Checks how indention of the previous not empty paragraph of the list item influences to list reusing.
         /// Source document has non empty paragraph with first line greater then first line of the list item.
         /// However, left indent + first line indent of the not empty paragraph greater then the
@@ -2509,7 +2509,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Test is concerned with WORDSNET-14504
+        /// Test is concerned with WORDSNET-14504.
         /// Checks how indention of the previous not empty paragraph of the list item influences to list reusing.
         /// Source document has non empty paragraph with first line and left indent equal to first line and left
         /// indent of the list item. Expected that list definition will be reused.
@@ -2526,7 +2526,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Test is concerned with WORDSNET-14504
+        /// Test is concerned with WORDSNET-14504.
         /// Checks how indention of the previous not empty paragraph of the list item influences to list reusing.
         /// Source document has non empty paragraph which contains value of the left indent equal to absolute value
         /// of the first line of the list item and absolute value of the first line of the paragraph equal to
@@ -2544,7 +2544,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Test is concerned with WORDSNET-14504
+        /// Test is concerned with WORDSNET-14504.
         /// Checks how indention of the previous not empty paragraph of the list item influences to list reusing.
         /// Source document has non empty paragraph only with a picture and left indent + first line indent of the
         /// not empty paragraph less then the left indent + first line indent of the list item.
@@ -2562,7 +2562,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Test is concerned with WORDSNET-14504
+        /// Test is concerned with WORDSNET-14504.
         /// Test checks how indention of the paragraph influences to list reusing.
         /// Source document has non empty paragraph only with white spaces and left indent + first line indent of the
         /// not empty paragraph greater then the left indent + first line indent of the list item.
@@ -2581,7 +2581,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Test is concerned with WORDSNET-14504
+        /// Test is concerned with WORDSNET-14504.
         /// Test checks how indention of the paragraph influences to list reusing.
         /// Source document has empty paragraph with insert revision which contains a white spaces.
         /// Also left indent + first line indent of it greater then the left indent + first line indent of the list item.
@@ -2599,7 +2599,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Test is concerned with WORDSNET-15054
+        /// Test is concerned with WORDSNET-15054.
         /// ListDef.IsRestartAtEachSection is exposed to public.
         /// </summary>
         [Test]
@@ -2697,7 +2697,7 @@ namespace Aspose.Words.Tests.Unified
 
         /// <summary>
         /// WORDSNET-16755 Incorrect conversion of bullet points in word.
-        /// This issue was fixed per WORDSNET-16660
+        /// This issue was fixed per WORDSNET-16660.
         /// </summary>
         /// <remarks>
         /// This test is implemented for verification the customer document from
@@ -2854,7 +2854,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Related with WORDSNET-19316
+        /// Related with WORDSNET-19316.
         /// Checks case when list identifiers are equal in the source and in the destination.
         /// </summary>
         [TestCase(true)]
@@ -2930,7 +2930,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Related with WORDSNET-22525
+        /// Related with WORDSNET-22525.
         /// Checks the method.
         /// </summary>
         [Test]
@@ -2941,7 +2941,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Related with WORDSNET-22525
+        /// Related with WORDSNET-22525.
         /// Checks the <see cref="ArgumentOutOfRangeException"/> for the method.
         /// </summary>
         [TestCase(0)]
@@ -2953,7 +2953,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Related with WORDSNET-22525
+        /// Related with WORDSNET-22525.
         /// Checks the <see cref="ArgumentException"/> for the method.
         /// </summary>
         [TestCase(NumberStyle.Custom, "")]

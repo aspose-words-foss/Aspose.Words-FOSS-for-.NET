@@ -152,7 +152,7 @@ namespace Aspose.Words.RW.Dml.Writer
                         break;
                     case JoinStyle.Miter:
                         {
-                            // WORDSNET-13705 3. MS Word 2013 raises document corruption error if the lim attribute of 
+                            // FIX 13705-3. MS Word 2013 raises document corruption error if the lim attribute of 
                             // the w14:miter element has percent sign.
                             if (isTextEffect)
                             {

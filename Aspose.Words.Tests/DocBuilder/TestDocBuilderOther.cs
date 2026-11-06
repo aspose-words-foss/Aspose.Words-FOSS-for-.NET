@@ -3,7 +3,6 @@
 
 using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Drawing;
 using System.IO;
 using System.Text;
@@ -71,7 +70,7 @@ namespace Aspose.Words.Tests.DocBuilder
         }
 
         /// <summary>
-        /// WORDSNET-940 Add support for formula fields to DocumentBuilder.InsertField
+        /// Defect 940 (fixed) - Add support for formula fields to DocumentBuilder.InsertField
         /// </summary>
         [Test]
         public void TestInsertFormula()
@@ -286,7 +285,7 @@ namespace Aspose.Words.Tests.DocBuilder
         }
 
         /// <summary>
-        /// WORDSNET-3052 Poor quality foot notes.
+        /// Defect 3052 (fixed) - Poor quality foot notes.
         /// Added a method to insert a footnote to document builder.
         /// </summary>
         [Test]
@@ -629,7 +628,7 @@ namespace Aspose.Words.Tests.DocBuilder
         }
 
         /// <summary>
-        /// WORDSNET-17397 Add feature to insert Horizontal Rule into document.
+        /// WORDSNET-17397. Add feature to insert Horizontal Rule into document.
         /// </summary>
         [Test]
         public void TestJira17397()
@@ -668,7 +667,7 @@ namespace Aspose.Words.Tests.DocBuilder
         }
 
         /// <summary>
-        /// WORDSNET-18182 Add feature to set properties of horizontal rule.
+        /// WORDSNET-18182. Add feature to set properties of horizontal rule.
         /// </summary>
         [TestCase(HorizontalRuleAlignment.Right, 50, 10, -16776961, true, false)]
         [TestCase(HorizontalRuleAlignment.Left, 100, 1.5, -8355712, false, true)] // Checks defaults.
@@ -750,7 +749,7 @@ namespace Aspose.Words.Tests.DocBuilder
         }
 
         /// <summary>
-        /// Case for WORDSNET-13983
+        /// Case for WORDSNET-13983.
         /// Writing emphasis marks for simple runs.
         /// </summary>
         [Test]
@@ -772,7 +771,7 @@ namespace Aspose.Words.Tests.DocBuilder
         }
 
         /// <summary>
-        /// Case for WORDSNET-13983
+        /// Case for WORDSNET-13983.
         /// Writing emphasis marks for a numbered list.
         /// </summary>
         [Test]
@@ -795,7 +794,7 @@ namespace Aspose.Words.Tests.DocBuilder
         }
 
         /// <summary>
-        /// WORDSNET-10148 Tests cursor moving to a specific character index within a paragraph.
+        /// WORDSNET-10148. Tests cursor moving to a specific character index within a paragraph.
         /// </summary>
         [Test]
         public void TestMoveToParagraphCharIndex()
@@ -855,7 +854,7 @@ namespace Aspose.Words.Tests.DocBuilder
         }
 
         /// <summary>
-        /// WORDSNET-10148 Tests cursor moving to the special character indexes (0, -1) within a paragraph.
+        /// WORDSNET-10148. Tests cursor moving to the special character indexes (0, -1) within a paragraph.
         /// </summary>
         [Test]
         public void TestMoveToParagraphSpecialCharIndex()
@@ -884,7 +883,7 @@ namespace Aspose.Words.Tests.DocBuilder
         }
 
         /// <summary>
-        /// WORDSNET-10148 Tests cursor moving to a specific character index within a table cell.
+        /// WORDSNET-10148. Tests cursor moving to a specific character index within a table cell.
         /// </summary>
         [Test]
         public void TestMoveToCellCharIndex()
@@ -1088,15 +1087,6 @@ namespace Aspose.Words.Tests.DocBuilder
             Assert.That(grTransform.ChildHeight, Is.EqualTo(expTrans[7]).Within(0.1));
         }
 
-
-        private static DataTable GetDataTable()
-        {
-            DataTable table = TestTableUtil.GetTestTable("Asset Industry Benchmark");
-            TestTableUtil.AddColumns(table, "Asset Name", "IRS", "Average IRS", "IRSDelta", "IRSArrow", "IRSPerDelta", "RRS", "Average RRS", "RRSDelta");
-            TestTableUtil.AddRow(table, "Test Asset", "768", "520", "-248", "▲", "-48", "768", null, null);
-
-            return table;
-        }
 
         /// <summary>
         /// Checks color of paragraph break.

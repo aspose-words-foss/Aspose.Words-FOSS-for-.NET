@@ -4,7 +4,6 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
-using System.Drawing.Drawing2D;
 using Aspose.Drawing;
 using Aspose.Words.Drawing.Core.Dml.Colors;
 using Aspose.Words.Drawing.Core.Dml.Themes;
@@ -151,20 +150,6 @@ namespace Aspose.Words.Drawing.Core.Dml.Fills
                 default:
                     throw new ArgumentOutOfRangeException("variant", variant, ValueOutOfRange);
             }
-        }
-
-        private static DrMatrix CreateFitMatrix(RectangleF originalBoundingBox, RectangleF newBoundingBox)
-        {
-            DrMatrix matrix = new DrMatrix();
-            matrix.Translate(-originalBoundingBox.X, -originalBoundingBox.Y, MatrixOrder.Append);
-
-            float scaleX = originalBoundingBox.Width > 0 ? newBoundingBox.Width / originalBoundingBox.Width : 1f;
-            float scaleY = originalBoundingBox.Height > 0 ? newBoundingBox.Height / originalBoundingBox.Height : 1f;
-
-            matrix.Scale(scaleX, scaleY, MatrixOrder.Append);
-
-            matrix.Translate(newBoundingBox.X, newBoundingBox.Y, MatrixOrder.Append);
-            return matrix;
         }
 
         /// <summary>

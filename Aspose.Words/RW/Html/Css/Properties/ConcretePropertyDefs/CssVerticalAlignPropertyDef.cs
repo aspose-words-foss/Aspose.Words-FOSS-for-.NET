@@ -44,7 +44,7 @@ namespace Aspose.Words.RW.Html.Css
                     break;
                 case CssValueType.Identifier:
                 {
-                    // WORDSNET-11645 MS Word imports baseline as bottom though this doesn't provide proper look.
+                    // FIX 11645 - MS Word imports baseline as bottom though this doesn't provide proper look.
                     // Don't see how we can do better so here we duplicates MS Word's behavior.
                     if (cssValue.Equals(CssValue.Baseline))
                         cellFormat.VerticalAlignment = CellVerticalAlignment.Bottom;

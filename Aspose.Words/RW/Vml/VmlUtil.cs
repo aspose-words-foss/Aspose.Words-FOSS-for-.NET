@@ -49,7 +49,7 @@ namespace Aspose.Words.RW.Vml
         /// Gets value for 'ShapeID' attribute for OleObjects.
         /// </summary>
         /// <remarks>
-        /// WORDSNET-3646 In case shape has 'id' attribute not equal to 'spid' OleObject should refer to 'id' attribute which goes to Name.
+        /// FIX 3646. In case shape has 'id' attribute not equal to 'spid' OleObject should refer to 'id' attribute which goes to Name.
         /// </remarks>
         /// <param name="shape"></param>
         /// <returns></returns>

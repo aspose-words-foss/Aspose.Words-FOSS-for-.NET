@@ -38,7 +38,7 @@ namespace Aspose.Words.Fields
             {
                 isFormattedAsDateTime = TryFormatDateTime(value, out result);
 
-                // WORDSNET-7807 Try to applay numeric format to DateTime value.
+                // FIX 7807: Try to applay numeric format to DateTime value.
                 if (isFormattedAsDateTime)
                     result = TryApplyNumericFormatToDateTime(result);
             }
@@ -308,7 +308,7 @@ namespace Aspose.Words.Fields
         {
             CompositeFieldResultFormatProvider provider = new CompositeFieldResultFormatProvider();
 
-            // WORDSNET-14698 MS Word applies result formats in order they are specified in the field code.
+            // WORDSNET-14698: MS Word applies result formats in order they are specified in the field code.
             // Applying particular format twice is redundant. That is why we iterate formats in backward direction
             // and use only latest instance of particular format.
             for (int i = GeneralFormats.Count - 1; i >= 0; i--)

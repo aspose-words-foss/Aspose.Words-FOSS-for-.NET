@@ -29,7 +29,7 @@ namespace Aspose.Words.Validation
                 if (BookmarkEnd != null)
                     return false;
 
-                // WORDSNET-16397 Check BookmarkStart is not removed.
+                // FIX 16397. Check BookmarkStart is not removed.
                 if (BookmarkStart.ParentNode == null)
                     return false;
 

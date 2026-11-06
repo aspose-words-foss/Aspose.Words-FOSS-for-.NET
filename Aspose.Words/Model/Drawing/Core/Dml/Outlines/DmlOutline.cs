@@ -131,7 +131,7 @@ namespace Aspose.Words.Drawing.Core.Dml.Outlines
         /// </remarks>
         internal void SetParentProperties(DmlOutline dmlParentOutline)
         {
-            // WORDSNET-25330 Release parent in the Fill before it is replaced with a new Fill
+            // FIX 25330. Release parent in the Fill before it is replaced with a new Fill
             // in this parent properties bag to prevent possible memory leak.
             IDmlHierarchicalPropertyBag parentBag = mPropertyBag.ParentBagProvider.ParentBag;
             if (parentBag != null)
@@ -248,7 +248,7 @@ namespace Aspose.Words.Drawing.Core.Dml.Outlines
                 if (value < 0)
                     throw new ArgumentOutOfRangeException("value");
 
-                // WORDSNET-14095 Add required effect extent to enable display outline of the image.
+                // FIX 14095 - Add required effect extent to enable display outline of the image.
                 if (On)
                     UpdateEffectExtent(ConvertUtilCore.EmuToPoint(WidthInEmus), value);
 

@@ -66,7 +66,7 @@ namespace Aspose.Words
         /// <param name="stream">The stream.</param>
         /// <returns>A <see cref="FileFormatInfo"/> object that contains the detected information.</returns>
         /// <javaName>com.aspose.words.FileFormatInfo detectFileFormat(java.io.InputStream stream)</javaName>
-        // WORDSJAVA-25686 - Loading from InputStream always load into memory first
+        // WORDSJAVA-25686 Loading from InputStream always load into memory first
 #if PLAIN_JAVA
         //JAVA-added public wrapper for internalized method
         public static FileFormatInfo detectFileFormat(java.io.InputStream stream) throws Exception

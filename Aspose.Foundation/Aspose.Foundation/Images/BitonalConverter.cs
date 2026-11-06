@@ -1,7 +1,7 @@
 ﻿// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
 // 09/12/2008 by Roman Korchagin
 // 25/05/2011 by Alexey Titov
-#if NETFRAMEWORK
+#if NETFRAMEWORK || JAVA
 
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -37,7 +37,7 @@ namespace Aspose.Images
             // Create destination bitmap
             Bitmap destination = new Bitmap(original.Width, original.Height, PixelFormat.Format1bppIndexed);
 
-            // WORDSNET-7835 The problem occurred because Bitmap used default resolution.
+            // FIX 7835 - The problem occurred because Bitmap used default resolution.
             // Fixed by using resolution of the original Bitmap.
             destination.SetResolution(original.HorizontalResolution, original.VerticalResolution);
 

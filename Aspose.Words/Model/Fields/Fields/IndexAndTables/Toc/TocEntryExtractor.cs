@@ -66,7 +66,7 @@ namespace Aspose.Words.Fields
 
         protected override void OnFieldExtracted()
         {
-            // WORDSNET-7616, 18083: We have to check that TC/SEQ field belongs to range of TOC's bookmark
+            // FIX 7616, 18083: We have to check that TC/SEQ field belongs to range of TOC's bookmark
             if (mTocEntryExtractorOptions.IsBookmarkRangeSpecified && !mIsBookmarkRangeStarted)
                 return;
 
@@ -215,7 +215,7 @@ namespace Aspose.Words.Fields
 
         private bool IsTableOfFiguresEntry(FieldSeq field)
         {
-            // WORDSNET-18448 Skip hidden and preceding numbers
+            // WORDSNET-18448: Skip hidden and preceding numbers
             if (field.HideFieldResult || field.InsertClosestPrecedingNumber)
                 return false;
 
@@ -323,11 +323,11 @@ namespace Aspose.Words.Fields
             if (IsEmptySectionBreakParagraph(paragraph))
                 return;
 
-            // WORDSNET-4929 we should not add items, if there are inside field code
+            // WORDSNET-4929 We should not add items, if there are inside field code
             if (IsInsideFieldCode && !paragraph.IsListItemFinal)
                 return;
 
-            // WORDSNET-5091 It seems that Word requires outline level specified explicitly if a TOC entry switch is present.
+            // FIX 5091 It seems that Word requires outline level specified explicitly if a TOC entry switch is present.
             bool isExplicitLevelRangeRequired = mTocEntryExtractorOptions.IsEntryLevelRangeSpecified ||
                                                 mTocEntryExtractorOptions.IncludeTocEntryFields;
             if (isExplicitLevelRangeRequired &&
@@ -582,7 +582,7 @@ namespace Aspose.Words.Fields
 
         private void AddTocEntriesFromLinkedStyle(Paragraph paragraph)
         {
-            // WORDSNET-17102 If first runs of a paragraph have HeadingN as a linked style,
+            // FIX 17102 If first runs of a paragraph have HeadingN as a linked style,
             // then they are considered as a TOC entry.
 
             bool resolveHeadingStyle = CanUseHeadingStyle();
@@ -685,11 +685,11 @@ namespace Aspose.Words.Fields
         {
             foreach (char c in run.Text)
             {
-                // WORDSNET-26724 Skip leading spaces and breaks, with any style.
+                // FIX 26724 Skip leading spaces and breaks, with any style.
                 if (!IsTextChar(c))
                     continue;
 
-                // WORDSNET-20677 Skip hidden runs.
+                // FIX 20677 Skip hidden runs.
                 if (run.IsHiddenOrDeleted)
                     continue;
 

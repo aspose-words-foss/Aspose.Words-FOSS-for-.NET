@@ -86,7 +86,7 @@ namespace Aspose.Words.RW.Dml.Writer
 
             builder.StartElement(GetTagName("title", isChartEx));
 
-            // WORDSNET-21476 For the axis title, these attributes cause an error when MS Word 2019 tries to open the file.
+            // FIX 21476. For the axis title, these attributes cause an error when MS Word 2019 tries to open the file.
             // It doesn't matter if the title text is set or not.
             if (isChartEx && (!isAxisTitle))
             {
@@ -908,7 +908,7 @@ namespace Aspose.Words.RW.Dml.Writer
                     if (value == null)
                         continue;
 
-                    // WORDSNET-11644 Levels can have a different number of <c:pt> elements.
+                    // FIX 11644. Levels can have a different number of <c:pt> elements.
                     if ((value.Levels.Count > i) && (value.Levels[i] != null))
                     {
                         builder.StartElement(GetTagName("pt", isChartEx));
@@ -1009,7 +1009,7 @@ namespace Aspose.Words.RW.Dml.Writer
                 WriteDataLabelAttr(prefix, labelPr, DmlChartDataLabelAttrs.Idx, writer, isChartEx);
                 WriteDataLabelAttr(prefix, labelPr, DmlChartDataLabelAttrs.Delete, writer, isChartEx);
                 WriteDataLabelAttr(prefix, labelPr, DmlChartDataLabelAttrs.Layout, writer, isChartEx);
-                // WORDSNET-20461 If the data label is hidden we must not write this node,
+                // FIX 20461 If the data label is hidden we must not write this node,
                 // otherwise Word will notify that file is corrupted.
                 // I didnt found anything related in the specs, and found the solution comparing Word's and AW's output.
                 // Libre Office have no that problem, looks like it's a bug in the Word.
@@ -1023,7 +1023,7 @@ namespace Aspose.Words.RW.Dml.Writer
             {
                 WriteDataLabelVisibility(prefix, labelPr, writer);
             }
-            // WORDSNET-20461 The description is above.
+            // FIX 20461. The description is above.
             else if (!isHidden)
             {
                 WriteDataLabelAttr(prefix, labelPr, DmlChartDataLabelAttrs.DLblPos, writer, isChartEx);

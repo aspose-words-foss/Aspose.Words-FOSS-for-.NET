@@ -24,7 +24,7 @@ namespace Aspose.Words.Tests.Unified
     {
 
         /// <summary>
-        /// Relates to WORDSNET-21120
+        /// Relates to WORDSNET-21120.
         /// Checks when <see cref="SaveOptions.AllowEmbeddingPostScriptFonts"/> option is on, but font embedding is disabled.
         /// </summary>
         // FOSS: reduced to Docx — Doc/Rtf save were removed.

@@ -402,7 +402,7 @@ namespace Aspose.Words
                 resultNode = (node == mContainer) ? mContainer.LastNonMarkupDescendant : node.PreviousNonMarkupNodeLimited;
             }
 
-            // WORDSNET-15251 It's a sibling traversal, so we should stay on a descendant's line.
+            // FIX 15251. It's a sibling traversal, so we should stay on a descendant's line.
             if ((resultNode == mContainer.NextSibling) || (resultNode == mContainer.PreviousSibling))
                 resultNode = null;
 

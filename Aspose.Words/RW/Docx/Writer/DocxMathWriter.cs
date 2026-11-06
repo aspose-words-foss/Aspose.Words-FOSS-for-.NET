@@ -308,7 +308,7 @@ namespace Aspose.Words.RW.Docx.Writer
                 case MathAttr.VerticalJustification:
                     {
                         MathVerticalJustification vj = (MathVerticalJustification)value;
-                        if (vj != MathVerticalJustification.Bottom) // WORDSNET-26354
+                        if (vj != MathVerticalJustification.Bottom) // FIX 26354 
                             builder.WriteVal("m:vertJc", DocxEnum.MathVerticalJustificationTypeToDocx(vj));
                         else
                             builder.WriteEmptyElement("m:vertJc");

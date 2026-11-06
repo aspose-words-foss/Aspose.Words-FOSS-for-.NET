@@ -2,7 +2,6 @@
 // 23/10/2011 by Alexey Morozov
 
 using System;
-using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using Aspose.Collections;
@@ -147,7 +146,7 @@ namespace Aspose.Words.RW.Ole
             string prevXml = reader.ReadToEnd();
             string xml = prevXml.Replace("visibility=\"hidden\"", "");
 
-            // WORDSNET-17333 Skip package recreating, when content was not changed.
+            // FIX 17333 - Skip package recreating, when content was not changed.
             if (prevXml.Length > xml.Length)
             {
                 // It is better to create a new stream than dealing with truncating the old one.
@@ -198,26 +197,6 @@ namespace Aspose.Words.RW.Ole
                     stream.Position += size;
                 }
             }
-        }
-
-        /// <summary>
-        /// Returns default ICO file for given file type.
-        /// </summary>
-        internal static byte[] GetIcoFile(string icoFileName)
-        {
-            return ((icoFileName != null) && IcoFileLibrary.ContainsKey(icoFileName))
-                ? IcoFileLibrary[icoFileName]
-                : IcoFileLibrary[Packager];
-        }
-
-        /// <summary>
-        /// Returns default icon caption for given file type.
-        /// </summary>
-        internal static string GetIconCaption(string icoFileName)
-        {
-            return ((icoFileName != null) && IcoFileNameAndCaptions.ContainsKey(icoFileName))
-                ? IcoFileNameAndCaptions[icoFileName]
-                : IcoFileNameAndCaptions[Packager];
         }
 
         /// <summary>
@@ -583,12 +562,6 @@ namespace Aspose.Words.RW.Ole
                         {
                             gImageLibraryCache = new StringToObjDictionary<byte[]>();
 
-                            // If no image found.
-                            AddImage(Packager, "Aspose.Words.Resources.OleIcons.packager.emf");
-
-                            // Image for Normal view.
-                            AddImage(Normal, "Aspose.Words.Resources.OleIcons.normal.png");
-
                             // Icons for HTML OLE radio button control.
                             AddImage("RadioChecked", "Aspose.Words.Resources.OleIcons.RadioChecked.wmf");
                             AddImage("RadioUnchecked", "Aspose.Words.Resources.OleIcons.RadioUnchecked.wmf");
@@ -597,29 +570,6 @@ namespace Aspose.Words.RW.Ole
                 }
 
                 return gImageLibraryCache;
-            }
-        }
-
-        /// <summary>
-        /// Predefined library of ICO files for various file types.
-        /// </summary>
-        internal static StringToObjDictionary<byte[]> IcoFileLibrary
-        {
-            get
-            {
-                if (gIcoFileLibraryCache == null)
-                {
-                    lock (gIcoFileLibrarySyncRoot)
-                    {
-                        if (gIcoFileLibraryCache == null)
-                        {
-                            gIcoFileLibraryCache = new StringToObjDictionary<byte[]>();
-                            foreach (string icoFile in IcoFileNameAndCaptions.Keys)
-                                AddIcoFile(icoFile, string.Format("Aspose.Words.Resources.OleIcons.{0}.ico", icoFile));
-                        }
-                    }
-                }
-                return gIcoFileLibraryCache;
             }
         }
 
@@ -635,12 +585,6 @@ namespace Aspose.Words.RW.Ole
         private static void AddImage(string name, string resource)
         {
             gImageLibraryCache.Add(name, StreamUtil.CopyStreamToByteArray(ResourceUtil.FetchResourceStream(resource)));
-        }
-
-        private static void AddIcoFile(string name, string resource)
-        {
-            gIcoFileLibraryCache.Add(name,
-                StreamUtil.CopyStreamToByteArray(ResourceUtil.FetchResourceStream(resource)));
         }
 
         /// <summary>
@@ -688,46 +632,7 @@ namespace Aspose.Words.RW.Ole
         /// AM. Although spec says that this value is arbitrary Word always writes this one.
         [CodePorting.Translator.Cs2Cpp.CppConstexpr]
         internal const int OleVersion = 0x0501;
-        internal const string Normal = "normal";
         internal const string Packager = "packager";
-
-        /// <summary>
-        /// Dictionary of pairs of ICO file name and default icon caption.
-        /// </summary>
-        internal static readonly Dictionary<string, string> IcoFileNameAndCaptions = new Dictionary<string, string> {
-            { "bmp", "Bitmap Image" },
-            { "doc", "MS Word 97-2003 Document" },
-            { "docm", "MS Word Macro- Enabled Document" },
-            { "docx", "Microsoft Word Document" },
-            { "dot", "MS Word 97-2003 Template" },
-            { "dotm", "MS Word Macro- Enabled Template" },
-            { "dotx", "Microsoft Word Template" },
-            { "html", "HTML Document" },
-            { "mpp", "MS Project Document" },
-            { "odp", "OpenDocument Presentation" },
-            { "ods", "OpenDocument Spreadsheet" },
-            { "odt", "OpenDocument Text" },
-            { Packager, "Packager" },
-            { "pdf", "Adobe Acrobat Document" },
-            { "pot", "MS PowerPoint 97-2003 Template" },
-            { "potm", "MS PowerPoint Mcr-Enbld Template" },
-            { "potx", "MS PowerPoint Template" },
-            { "pps", "MS PowerPoint 97-2003 Show" },
-            { "ppsm", "MS PowerPoint Mcr-Enbld Show" },
-            { "ppsx", "MS PowerPoint Show" },
-            { "ppt", "MS PowerPoint 97-2003 Presentation" },
-            { "pptm", "MS PowerPoint Mcr-Enbld Presentation" },
-            { "pptx", "MS PowerPoint Presentation" },
-            { "sldx", "Microsoft PowerPoint Slide" },
-            { "vsd", "Microsoft Visio Document" },
-            { "xls", "MS Excel 97-2003 Worksheet" },
-            { "xlsb", "MS Excel Binary Worksheet" },
-            { "xlsm", "MS Excel Macro- Enabled Worksheet" },
-            { "xlsx", "Microsoft Excel Worksheet" },
-            { "xlt", "MS Excel 97-2003 Template" },
-            { "xltm", "MS Excel Macro- Enabled Template" },
-            { "xltx", "Microsoft Excel Template" }
-        };
 
         /// <summary>
         /// A Clsid of StdOleLink as specified in [MS-OLEDS], 2.3.3 OLEStream.
@@ -738,7 +643,5 @@ namespace Aspose.Words.RW.Ole
 
         private static StringToObjDictionary<byte[]> gImageLibraryCache;
         private static readonly object gImageLibrarySyncRoot = new object();
-        private static StringToObjDictionary<byte[]> gIcoFileLibraryCache;
-        private static readonly object gIcoFileLibrarySyncRoot = new object();
     }
 }

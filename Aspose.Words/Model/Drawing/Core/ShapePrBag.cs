@@ -2285,7 +2285,7 @@ namespace Aspose.Words.Drawing.Core
                     case ShapeAttr.ShapeType:
                         ShapeType = value;
                         break;
-                    // WORDSNET-16589 Skip readonly attribute.
+                    // FIX 16589 - Skip readonly attribute.
                     case ShapeAttr.GfxData:
                         break;
                     case ShapeAttr.ConnectorRule:

@@ -54,7 +54,7 @@ namespace Aspose.Words.RW.Nrx.Reader
             }
             catch
             {
-                // WORDSNET-10259 Resiliently catch any XML errors.
+                // FIX 10259. Resiliently catch any XML errors.
                 WarningUtil.WarnUnexpected(warningCallback, WarningSource.Unknown, WarningStrings.CustomXmlError);
             }
         }

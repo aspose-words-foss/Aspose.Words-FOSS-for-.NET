@@ -179,7 +179,7 @@ namespace Aspose.Words.RW.Markdown.FormatDetector
         /// </summary>
         internal long Length
         {
-            // WORDSNET-18865 Limit total length with maximum allowed number of characters to read.
+            // FIX 18865. Limit total length with maximum allowed number of characters to read.
             get { return System.Math.Min(mReader.Stream.Length, MaxCharsToRead); }
         }
 

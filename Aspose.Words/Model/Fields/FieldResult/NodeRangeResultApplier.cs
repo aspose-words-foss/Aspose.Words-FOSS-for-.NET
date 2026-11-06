@@ -15,7 +15,7 @@ namespace Aspose.Words.Fields
 
         protected override void ApplyResultCore()
         {
-            // WORDSNET-6625 If a NodeRange is empty or void need just to exit because NodeCopier doesn't validate
+            // FIX 6625: If a NodeRange is empty or void need just to exit because NodeCopier doesn't validate
             // input parameters and empty NodeRange leads to NullReferenceException.
             if (mResult == null)
                 return;

@@ -130,7 +130,7 @@ namespace Aspose.Words
         {
             Section dstSection = CurrentParagraph.ParentSection;
 
-            // WORDSNET-14073 Word has special logic when inserting into the last empty section.
+            // FIX 14073. Word has special logic when inserting into the last empty section.
             // Note, we must calculate it here while destination document is not yet modified.
             bool isDstSectionEmptyAndLast = (dstSection.IsLastSection && IsEmpty(dstSection));
 
@@ -178,12 +178,12 @@ namespace Aspose.Words
                     // split destination paragraph into the inserted section (up to inclusive 'paraBefore').
                     if (mInfoCollector.IsFirstSection)
                     {
-                        // WORDSNET-13652 If we insert document with multiple sections into SDT,
+                        // FIX 13652. If we insert document with multiple sections into SDT,
                         // then we need to convert destination SDT to ranged one.
                         if (parentSdt != null)
                             StructuredDocumentTag.ConvertOuterSdtsToRanges(parentSdt);
 
-                        // WORDSNET-23180 Word preserves SectionBreak of the destination section when importing first section.
+                        // FIX 23180. Word preserves SectionBreak of the destination section when importing first section.
                         if (importedSection.PageSetup.SectionStart != dstSection.PageSetup.SectionStart)
                             importedSection.SectPr.SectionStart = dstSection.SectPr.SectionStart;
 
@@ -215,7 +215,7 @@ namespace Aspose.Words
             // Some formatting should be preserved from the destination section.
             foreach (int key in gNonReplacingAttrs)
             {
-                // WORDSNET-23180 We shall not change SectionBreak if there is only one section.
+                // FIX 23180. We shall not change SectionBreak if there is only one section.
                 if ((key == SectAttr.SectionStart) && (SrcDoc.Sections.Count > 1))
                     continue;
                 dstSection.SectPr.MoveTo(importedSection.SectPr, key);
@@ -326,7 +326,7 @@ namespace Aspose.Words
                 DocumentBuilder.MoveTo(CurrentNode.NextSibling);
             }
 
-            // WORDSNET-19667 Insert paragraph in Word manner.
+            // FIX 19667. Insert paragraph in Word manner.
             return DocumentBuilder.InsertParagraphAsWord();
         }
 
@@ -375,8 +375,8 @@ namespace Aspose.Words
                         InsertNodesWithFormatting(composite, sdt, null);
                         continue;
                     }
-                    // WORDSNET-18731 Word allows shapes inside inline level SDTs, so added the case to process them.
-                    // WORDSNET-20413 The comments are also allowed inside inline level SDTs.
+                    // FIX 18731. Word allows shapes inside inline level SDTs, so added the case to process them.
+                    // FIX 20413. The comments are also allowed inside inline level SDTs.
                     case NodeType.Shape:
                     case NodeType.GroupShape:
                     case NodeType.CommentRangeStart:
@@ -458,7 +458,7 @@ namespace Aspose.Words
 
             // By default, NodeImporter imports paragraphs as if SmartStyleBehavior option is enabled.
             // If the option is disabled, then we need to process it additionally.
-            // WORDSNET-22709 The option is not applicable if there is list defined in direct attributes of some paragraph
+            // FIX 22709. The option is not applicable if there is list defined in direct attributes of some paragraph
             // with the same ListDefId as in some style of this document.
             if (!Options.SmartStyleBehavior || mInfoCollector.HasStyleListInDirectAttrs)
             {
@@ -515,7 +515,7 @@ namespace Aspose.Words
                 return;
 
             Node firstImportedNode = mParaBefore.NextNonAnnotationSibling;
-            // WORDSNET-22103 If we append document, then there is no ParaAfter.
+            // FIX 22103. If we append document, then there is no ParaAfter.
             // In this case the last imported node is just last node of the destination document.
             Node lastImportedNode = (mParaAfter != null) ? mParaAfter.PreviousNonAnnotationSibling : LastNonAnnotationDstChild;
             if ((lastImportedNode != null) && NodeUtil.IsCrossStructureAnnotation(lastImportedNode))
@@ -524,7 +524,7 @@ namespace Aspose.Words
             if ((firstImportedNode == null) || (lastImportedNode == null))
                 return;
 
-            // WORDSNET-24960 Actually, the behavior in Word slightly more complex.
+            // FIX 24960. Actually, the behavior in Word slightly more complex.
             // It analyses the character before and after inserted content and behaves appropriately.
             // But for a moment (till real customers requests) let's leave it as is.
             if (Options.AdjustSentenceAndWordSpacing)
@@ -550,7 +550,7 @@ namespace Aspose.Words
                 if ((mParaBefore.NextSibling != null) && (mParaBefore.NextSibling is IBookmarkNode) &&
                     (mParaBefore.ParentNode == firstImportedNode.ParentNode))
                 {
-                    // WORDSNET-23299 Interrupt the insertion when SDT range node  occur among annotations.
+                    // FIX 23299. Interrupt the insertion when SDT range node  occur among annotations.
                     firstImportedPara.InsertBefore(mParaBefore.NextSibling, firstImportedNode, firstImportedPara.FirstChild, true);
                 }
                 // Inline-level.
@@ -575,7 +575,7 @@ namespace Aspose.Words
             if (!mParaBefore.HasChildNodes)
                 mParaBefore.Remove();
 
-            // WORDSNET-25505 Implemented a new option to insert document as inline for new method InsertDocumentInline().
+            // FIX 25505. Implemented a new option to insert document as inline for new method InsertDocumentInline().
             if (Options.InlineMode && (mParaAfter != null))
             {
                 Paragraph dstLastPara = mParaAfter.PreviousSibling as Paragraph;
@@ -638,7 +638,7 @@ namespace Aspose.Words
         /// </remarks>
         private void ConcatenateParagraphs(Paragraph paraBeforeImportedContent, Paragraph firstImportedPara)
         {
-            // WORDSNET-19532 A concatenated paragraph should have a style name,
+            // FIX 19532. A concatenated paragraph should have a style name,
             // that first imported paragraph had in a source document.
             Style styleFirstImportedParaOriginal = SrcDoc.FirstSection.Body.FirstParagraph.ParagraphStyle;
 
@@ -814,7 +814,7 @@ namespace Aspose.Words
 
             int srcStyleListId = (int)((IParaAttrSource)srcStyle).FetchParaAttr(ParaAttr.ListId);
             // If style is not numbered, then exit.
-            // WORDSNET-22149 Also do not expand source style, if paragraph is explicitly not a list item to mimic Word.
+            // FIX 22149. Also do not expand source style, if paragraph is explicitly not a list item to mimic Word.
             if ((srcStyleListId == 0) || dstParaPr.IsExplicitlyNotListItem)
                 return;
 
@@ -862,8 +862,8 @@ namespace Aspose.Words
             // Preserve direct paragraph attributes.
             dstParaPr.ExpandTo(srcStyleExpandedParaPr);
 
-            // WORDSNET-22709 Word also collapses it over inherited attributes in destination document.
-            // WORDSNET-23909 Don't collapse direct formatting in KeepDifferentStyles mode (by design).
+            // FIX 22709. Word also collapses it over inherited attributes in destination document.
+            // FIX 23909. Don't collapse direct formatting in KeepDifferentStyles mode (by design).
             int[] keysToIgnore = (mNodeImporter.Context.ImportFormatMode == ImportFormatMode.KeepDifferentStyles)
                 ? dstParaPr.GetKeys()
                 : new[] { ParaAttr.Istd };

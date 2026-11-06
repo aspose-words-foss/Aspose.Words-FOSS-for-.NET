@@ -172,7 +172,7 @@ namespace Aspose.Words.Validation
                 return VisitorAction.Continue;
             }
 
-            // WORDSNET-905 MS Word 2000 crashes if the first cell is merged to previous.
+            // FIX 905 - MS Word 2000 crashes if the first cell is merged to previous.
             Cell firstCell = row.FirstCell;
             if (firstCell.CellPr.HorizontalMerge == CellMerge.Previous)
                 firstCell.CellPr.HorizontalMerge = CellMerge.First;
@@ -291,16 +291,16 @@ namespace Aspose.Words.Validation
                 if(!cell.CellPr.Contains(CellAttr.PreferredWidth))
                     cell.CellPr.PreferredWidth = PreferredWidth.Auto;
 
-            // WORDSNET-956 A cell needs at least one paragraph to be valid.
+            // FIX 956 - A cell needs at least one paragraph to be valid.
             cell.EnsureMinimum();
 
-            // WORDSNET-5164 RK At first we want to validate width to make sure we don't write zero width to the file.
+            // FIX 5164 RK At first we want to validate width to make sure we don't write zero width to the file.
             // But also, if the width had to be corrected because it was zero it is a good update to recalculate the table to update width.
             // Recalculation of the table will produce better results because validation performs only a basic correction.
             if (cell.CellPr.ValidateWidth())
             {
                 Warn(WarningType.MinorFormattingLoss, WarningStrings.TableValidatorInvalidCellWidth);
-                // WORDSJAVA-898 Table.setAllowAutoFit(false) takes much time as compared to Table.setAllowAutoFit(true)
+                // FIX WORDSJAVA-898: Table.setAllowAutoFit(false) takes much time as compared to Table.setAllowAutoFit(true)
                 // If the table contains 1000 cells (e.g. 1000 rows and 1 column) then UpdateLayout() is invoked 1000 times.
                 // UpdateLayout() calculates width of each cell by invoking TableLayouter.CalculateColumnLayoutWidths().
                 // Thus the inner loop in TableLayouter.CalculateColumnLayoutWidths() may be executed up to 1000 * 1000 times.
@@ -312,7 +312,7 @@ namespace Aspose.Words.Validation
                 }
             }
 
-            // WORDSNET-17118 Cells padding values have to be casted to the two bytes integers, according to the Word behavior.
+            // FIX 17118 - Cells padding values have to be casted to the two bytes integers, according to the Word behavior.
             ValidateCellPadding(cell);
 
             ThemeColorUpdater.Update(cell);

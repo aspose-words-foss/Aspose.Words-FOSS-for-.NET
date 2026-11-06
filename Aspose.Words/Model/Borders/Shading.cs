@@ -184,7 +184,7 @@ namespace Aspose.Words
             {
                 BackgroundPatternColorInternal = DrColor.FromNativeColor(value);
 
-                // WORDSNET-15143 Reset theme color when RGB color is set.
+                // FIX 15143. Reset theme color when RGB color is set.
                 mThemeFill = null;
                 mThemeFillShade = null;
                 mThemeFillTint = null;
@@ -211,7 +211,7 @@ namespace Aspose.Words
             {
                 ForegroundPatternColorInternal = DrColor.FromNativeColor(value);
 
-                // WORDSNET-15143 Reset theme color when RGB color is set.
+                // FIX 15143. Reset theme color when RGB color is set.
                 mThemeColor = null;
                 mThemeShade = null;
                 mThemeTint = null;
@@ -412,7 +412,7 @@ namespace Aspose.Words
         {
             get
             {
-                // WORDSNET-17402 Word does not render shading with "nil" pattern type, even if background color is specified.
+                // FIX 17402 - Word does not render shading with "nil" pattern type, even if background color is specified.
                 return (Texture != TextureIndex.TextureNil) &&
                     ((Texture != TextureIndex.TextureNone) || !BackgroundPatternColorInternal.IsEmpty);
             }

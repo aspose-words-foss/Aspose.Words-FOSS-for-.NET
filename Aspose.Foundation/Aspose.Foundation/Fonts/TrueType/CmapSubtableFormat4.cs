@@ -72,7 +72,7 @@ namespace Aspose.Fonts.TrueType
             // I'm not 100% sure this count is correct, but looks okay.
             int glyphIdCount = remainingBytes / 2;
 
-            // WORDSNET-13043 Resilience. MingLiu font contains glyph ID indexes 22103 and 22104 while the glyphIdCount = 22103.
+            // FIX 13043. Resilience. MingLiu font contains glyph ID indexes 22103 and 22104 while the glyphIdCount = 22103.
             // Meanwhile the font contains both glyph IDs and glyphs itself, so the most probably subtable's length value 
             // is incorrect.
             const int extraBytesNumber = 4;
@@ -88,7 +88,7 @@ namespace Aspose.Fonts.TrueType
                 {
                     int glyphIndex;
 
-                    // WORDSNET-9205, 12852 - The problem occurred because fonts cmap has invalid mapping for the latest charCode.
+                    // FIX 9205, 12852 - The problem occurred because fonts cmap has invalid mapping for the latest charCode.
                     // Due to TTF specification - For the search to terminate, the final endCode value must be 0xFFFF.
                     // This segment need not contain any valid mappings. 
                     // (It can just map the single character code 0xFFFF to missingGlyph).
@@ -118,7 +118,7 @@ namespace Aspose.Fonts.TrueType
                             }
                             case 65535:
                             {
-                                // WORDSNET-7531 RESILIENCY There seems to be this value in the file.
+                                // FIX 7531 RESILIENCY There seems to be this value in the file.
                                 // It is for the last char and I think it is for the "missing glyph"
                                 glyphIndex = 0;
                                 break;

@@ -35,7 +35,7 @@ namespace Aspose.Words.RW.Nrx.Reader
         {
             if (reader.LoadOptions.SkipFormatting)
             {
-                // WORDSNET-13301 Text of some headers/footers and text that appears directly in an pPr element
+                // FIX 13301. Text of some headers/footers and text that appears directly in an pPr element
                 // were not extracted.
                 return ReadSectPrAndTextIfExist(reader, runPr);
             }
@@ -50,7 +50,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                 {
                     case "pStyle":
                     {
-                        // WORDSNET-23667 Use style index of the actual default style by default. 
+                        // FIX 23667. Use style index of the actual default style by default. 
                         Style defaultStyle = reader.DefaultStyles[(int)StyleType.Paragraph];
                         int defaultStyleIndex = (defaultStyle != null) ? defaultStyle.Istd : StyleIndex.Normal;
                         
@@ -172,7 +172,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                         complianceInfo.IsDocxExtensions = true;
                         break;
                     default:
-                        // WORDSNET-7923 If this is an unknown pPr attribute, it could be a rPr attribute and MS Word seems to handle it okay so do we.
+                        // FIX 7923 If this is an unknown pPr attribute, it could be a rPr attribute and MS Word seems to handle it okay so do we.
                         ReadFormatSpecific(xmlReader.LocalName, reader, paraPr, runPr);
                             mRunPrReader.ReadChild(reader, runPr, true);
                         break;
@@ -466,18 +466,18 @@ namespace Aspose.Words.RW.Nrx.Reader
         /// </summary>
         private static void Validate(LineSpacing lineSpacing)
         {
-            // WORDSNET-19392 Seems that value should be cast to short.
+            // FIX 19392. Seems that value should be cast to short.
             // AM. Maybe we need to move validation to LineSpacing class.
             lineSpacing.Value = (short)lineSpacing.Value;
 
-            // WORDSNET-10830 Negative line spacing value means that rule is Exactly.
+            // FIX 10830. Negative line spacing value means that rule is Exactly.
             if (lineSpacing.Value < 0)
             {
                 lineSpacing.Value = System.Math.Abs(lineSpacing.Value);
                 lineSpacing.Rule = LineSpacingRule.Exactly;
             }
 
-            // WORDSNET-13091 If line spacing rule is Exactly and value is zero, MS Word interprets the rule as At least.
+            // FIX 13091. If line spacing rule is Exactly and value is zero, MS Word interprets the rule as At least.
             if ((lineSpacing.Rule == LineSpacingRule.Exactly) && (lineSpacing.Value == 0))
                 lineSpacing.Rule = LineSpacingRule.AtLeast;
         }
@@ -508,7 +508,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                 switch (xmlReader.LocalName)
                 {
                     case "tab":
-                        // WORDSNET-21091 If 'val' attr is omitted, Word treats it as Left, so default is Left.
+                        // FIX 21091. If 'val' attr is omitted, Word treats it as Left, so default is Left.
                         TabAlignment val = TabAlignment.Left;
                         TabLeader leader = TabLeader.None;
                         int pos = 0;

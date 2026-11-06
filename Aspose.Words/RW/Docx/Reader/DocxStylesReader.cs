@@ -72,7 +72,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 InitDefaultRunPr(reader);
             }
 
-            // WORDSNET-23715 Fix base styles before we started to resolve toggle issues.
+            // FIX 23715. Fix base styles before we started to resolve toggle issues.
             reader.Document.Styles.FixUpBasedOnStyles();
             // WORDSNET-26869 Fixed style name case issue.
             reader.Document.Styles.FixUpCaseIssue();
@@ -277,7 +277,7 @@ namespace Aspose.Words.RW.Docx.Reader
                         isCustomStyle = xmlReader.ValueAsBool;
                         break;
                     case "default":
-                        // WORDSNET-23886 Read as boolean, instead of just as 'true' value.
+                        // FIX 23886. Read as boolean, instead of just as 'true' value.
                         isDefault = xmlReader.ValueAsBool;
                         break;
                     case "styleId":
@@ -359,7 +359,7 @@ namespace Aspose.Words.RW.Docx.Reader
                         break;
                     case "rsid":
                     {
-                        // WORDSNET-5028, xmlReader.ReadVal() can be not hex value, so we try parse and on error return int.MinValue
+                        // FIX 5028, xmlReader.ReadVal() can be not hex value, so we try parse and on error return int.MinValue
                         int rsid = NrxXmlUtil.TryHexToInt(xmlReader.ReadVal());
                         if (rsid != int.MinValue)
                             style.Rsid = rsid;
@@ -378,7 +378,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 }
             }
 
-            // RESILIENCY WORDSNET-22563 The problem occurred because the table style does not have name.
+            // RESILIENCY FIX 22563 - The problem occurred because the table style does not have name.
             // We ignored such styles, however MS Word read them normally.
             // It seems styleId and StyleName are interchangeable. So if id is not specified we use name of the style instead id,
             // and if name is not specified we use id instead of name.
@@ -393,7 +393,7 @@ namespace Aspose.Words.RW.Docx.Reader
             {
                 NrxStyleUtil.SetStyleNameAndIdentifiers(name, styles, isCustomStyle, !isCustomStyle, true, style);
 
-                // WORDSNET-15791 There is no style id. MS Word reads it okay, so do we now.
+                // FIX 15791 There is no style id. MS Word reads it okay, so do we now.
                 if (!StringUtil.HasChars(styleId))
                     styleId = name;
 
@@ -404,7 +404,7 @@ namespace Aspose.Words.RW.Docx.Reader
             if (aliases != null)
                 aliasesArray = aliases.Split(',');
 
-            // WORDSNET-5506 RK If a style has no name, it will not be properly initialized by the above code,
+            // FIX 5506 RK If a style has no name, it will not be properly initialized by the above code,
             // it is better to ignore such style completely.
             if (StringUtil.HasChars(style.Name))
             {
@@ -440,7 +440,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 case "tcPr":
                 {
                     DocxReaderFactory.CellPrReader.Read(reader, tableStyle.CellPr);
-                    // WORDSNET-25389 Seems Word ignores TextOrientation property in table style.
+                    // FIX 25389. Seems Word ignores TextOrientation property in table style.
                     tableStyle.CellPr.Remove(CellAttr.Orientation);
                     break;
                 }
@@ -515,7 +515,7 @@ namespace Aspose.Words.RW.Docx.Reader
         /// </summary>
         private static void InitDefaultParaPr(DocxDocumentReaderBase reader)
         {
-            // WORDSNET-19598 In case of missing the 'pPrDefault' element inside the 'docDefaults' (styles.xml)
+            // FIX 19598. In case of missing the 'pPrDefault' element inside the 'docDefaults' (styles.xml)
             // Chinese preferred language doesn't need any 'spacing' attributes.
             //
             int defaultEditingLanguage = (int)reader.LoadOptions.LanguagePreferences.DefaultEditingLanguage;

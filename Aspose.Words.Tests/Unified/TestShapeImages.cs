@@ -10,6 +10,7 @@ using Aspose.Drawing;
 using Aspose.Images;
 using Aspose.Images.Pal;
 using Aspose.IO;
+using Aspose.JavaAttributes;
 using Aspose.TestFx;
 using Aspose.Words.Drawing;
 using Aspose.Words.Drawing.Charts.Core;
@@ -381,7 +382,7 @@ namespace Aspose.Words.Tests.Unified
             if ((lf == LoadFormat.Rtf) || (sf == SaveFormat.Rtf))
                 return;
 
-            // WORDSNET-18645 Disable this optimization for DOC format.
+            // FIX 18645. Disable this optimization for DOC format.
             if ((lf == LoadFormat.Doc) || (sf == SaveFormat.Doc))
                 return;
 
@@ -433,7 +434,7 @@ namespace Aspose.Words.Tests.Unified
             if ((lf == LoadFormat.Rtf) || (sf == SaveFormat.Rtf))
                 return;
 
-            // WORDSNET-18645 Disable this optimization for DOC format.
+            // FIX 18645. Disable this optimization for DOC format.
             if ((lf == LoadFormat.Doc) || (sf == SaveFormat.Doc))
                 return;
 
@@ -446,7 +447,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// WORDSNET-3702 There is not enough memory or disk space to display or print the picture.
+        /// Defect 3702 (fixed) - There is not enough memory or disk space to display or print the picture.
         /// RK As I figured out MS Word seems to fail on 32 bit (and some other) BMP (DIB) images.
         /// I made our code to automatically convert BMP to PNG when a BMP image is inserted.
         ///
@@ -519,7 +520,7 @@ namespace Aspose.Words.Tests.Unified
         // FOSS: TestJira775 removed - it sized zero-size shapes from a linked WMF; reading the WMF's dimensions needs metafile parsing that is degraded in FOSS (falls back to a 960pt default instead of 139.3).
 
         /// <summary>
-        /// WORDSNET-12462 Page size is set to be equal to size of the image.
+        /// WORDSNET-12462. Page size is set to be equal to size of the image.
         /// The image is placed to occupy the entire page. The image is scaled, but it should not.
         /// </summary>
         [Test]
@@ -564,12 +565,13 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// WORDSNET-20809, 21073, 21074  Implement conversion of images from metafiles to PNG during import.
+        /// WORDSNET-20809, 21073, 21074 Implement conversion of images from metafiles to PNG during import.
         /// The conversion performs when <see cref="LoadOptions.ConvertMetafilesToPng"/> is set to true.
         /// </summary>
         // FOSS: only the DOCX inputs survive — the .rtf/.doc metafile inputs load removed formats.
         [TestCase(@"Model\Shape\Metafile\Test20809.docx")]
         [TestCase(@"Model\Shape\Metafile\Test20809wmf.docx")]
+        [JavaDelete("The Java edition has no metafile renderer: ConvertMetafilesToPng throws NotSupportedException there.")]
         public void TestMetafilesToPngConversion(string fileName)
         {
             LoadOptions lo = new LoadOptions();
@@ -587,6 +589,7 @@ namespace Aspose.Words.Tests.Unified
         /// </summary>
         [Test]
         [NetStandard("This test is written exclusively for .NET Standard")]
+        [JavaDelete("The Java edition has no metafile renderer: ConvertMetafilesToPng throws NotSupportedException there.")]
         public void Test21254()
         {
             LoadOptions lo = new LoadOptions();
@@ -601,7 +604,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
 
-        // WORDSCPP-1177 C++ Porter doesn't support TestCase and TestCaseSource attribute at the same time
+        // FIX WORDSCPP-1177 - C++ Porter doesn't support TestCase and TestCaseSource attribute at the same time
         public static IEnumerable<TestCaseData> ShapeImagesTestScenarios
         {
             get
@@ -672,7 +675,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-24967
+        /// Relates to WORDSNET-24967.
         /// Tests applying FitImageToShape() to Vml shape with the given ShapePr[ShapeAttr.FillImageBytes].
         /// </summary>
         [Test]

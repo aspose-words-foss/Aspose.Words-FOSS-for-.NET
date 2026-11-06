@@ -24,7 +24,7 @@ namespace Aspose.Words
         /// otherwise When processing run properties we preserve only insert and delete revisions.
         /// </summary>
         /// <remarks>
-        /// WORDSNET-7098
+        /// FIX 7098
         /// </remarks>
         internal void AcceptRunSpecificFormatRevision(bool isSymbolicRun)
         {
@@ -102,7 +102,7 @@ namespace Aspose.Words
         {
             bool hasThemeColor = Contains(FontAttr.ThemeColor);
 
-            // WORDSNET-14587 When we expand with global defaults and there is no ThemeColor
+            // FIX 14587. When we expand with global defaults and there is no ThemeColor
             // in styles hierarchy and in direct attributes, then we will get this global
             // ThemeColor in dstAttrs. So, remove global default ThemeColor from destination
             // collection to eliminate possible difference in comparisons.
@@ -781,7 +781,7 @@ namespace Aspose.Words
         {
             get
             {
-                // WORDSNET-21593 Reduce default capacity to optimize memory consumption.
+                // FIX 21593. Reduce default capacity to optimize memory consumption.
                 return 4;
             }
         }
@@ -792,7 +792,7 @@ namespace Aspose.Words
         /// </summary>
         internal static bool IsSameFormatting(RunPr runPrA, RunPr runPrB)
         {
-            // WORDSNET-14279 Ignore keys depending on BiDi formatting.
+            // FIX 14279. Ignore keys depending on BiDi formatting.
             int[] keysToIgnore = runPrB.Bidi.ToBool()
                 ? Run.KeysToIgnoreInComparisonOnJoinRtlRuns
                 : Run.KeysToIgnoreInComparisonOnJoinLtrRuns;

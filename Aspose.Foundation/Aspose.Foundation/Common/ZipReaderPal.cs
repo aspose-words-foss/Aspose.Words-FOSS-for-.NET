@@ -7,13 +7,12 @@ using System.IO;
 
 using Aspose.IO;
 using Aspose.JavaAttributes;
-using Aspose.Zip;
 
 namespace Aspose.Common
 {
     /// <summary>
     /// This class abstracts the ZIP library.
-    /// 
+    ///
     /// Note this class is disposable only for autoporting to Java. This class does not close the stream!
     /// </summary>
     [JavaManual("Platform abstraction for the ZIP library. Manual porting by design.")]
@@ -25,30 +24,30 @@ namespace Aspose.Common
 
         public ZipReaderPal(Stream stream, string password)
         {
-            mZipFile = ZipFile.Read(stream);
-            mZipFile.Password = password;
-            mZipEntriesEnumerator = ((IEnumerable<ZipEntry>)mZipFile).GetEnumerator();
+            mArchive = new ZipArchiveReader(stream, password);
+            mEntries = mArchive.Entries.GetEnumerator();
         }
 
         public ZipReaderPal(string fileName)
         {
-            mZipFile = new ZipFile(fileName);
-            mZipEntriesEnumerator = ((IEnumerable<ZipEntry>)mZipFile).GetEnumerator();
+            mFileStream = new FileStream(fileName, FileMode.Open, FileAccess.Read, FileShare.Read);
+            mArchive = new ZipArchiveReader(mFileStream, null);
+            mEntries = mArchive.Entries.GetEnumerator();
         }
 
         public bool MoveToNextEntry()
         {
-            return mZipEntriesEnumerator.MoveNext();
+            return mEntries.MoveNext();
         }
 
         public string EntryFileName
         {
-            get { return CurrentEntry.FileName; }
+            get { return CurrentEntry.Name; }
         }
 
         public short EntryCompressionMethod
         {
-            get { return CurrentEntry.CompressionMethod; }
+            get { return (short)CurrentEntry.CompressionMethod; }
         }
 
         public static byte[] FileHeaderSignature
@@ -81,7 +80,7 @@ namespace Aspose.Common
         /// </summary>
         public void ExtractEntryToStream(Stream stream)
         {
-            CurrentEntry.Extract(stream);
+            mArchive.Extract(CurrentEntry, stream);
         }
 
         internal long EntryLength
@@ -112,7 +111,7 @@ namespace Aspose.Common
         /// The returned stream should decompress data while reading the stream.
         /// </summary>
         /// <remarks>
-        /// Returns ZipStream on .Net. 
+        /// Returns ZipStream on .Net.
         /// Since Java hasn't ZipStream, returns already decompressed MemoryStream on Java.
         /// </remarks>
         internal static MemoryStream LoadCompressedEntryToMemory(Stream inputStream)
@@ -150,7 +149,7 @@ namespace Aspose.Common
         {
             try
             {
-                return CurrentEntry.GetCompressedBytes();
+                return mArchive.ReadCompressedBytes(CurrentEntry);
             }
             catch (Exception ex)
             {
@@ -166,25 +165,26 @@ namespace Aspose.Common
         /// </summary>
         private bool IsCompressedEntry
         {
-            get { return (CurrentEntry.CompressionMethod == 0x08); }
+            get { return CurrentEntry.CompressionMethod == ZipArchiveReader.MethodDeflated; }
         }
 
-        private ZipEntry CurrentEntry
+        private ZipArchiveEntry CurrentEntry
         {
-            get { return (ZipEntry)mZipEntriesEnumerator.Current; }
+            get { return mEntries.Current; }
         }
 
         /// <summary>
-        /// This method is used in Java only. Leave it here for auto-porting.
+        /// Closes the file when the reader was created over a file name; a stream given by the caller stays open.
         /// </summary>
         public void Dispose()
         {
-            // This method is required for autoporting to Java.
-            mZipFile.Dispose();
+            if (mFileStream != null)
+                mFileStream.Dispose();
         }
 
-        private readonly ZipFile mZipFile;
-        private readonly IEnumerator<ZipEntry> mZipEntriesEnumerator;
+        private readonly ZipArchiveReader mArchive;
+        private readonly IEnumerator<ZipArchiveEntry> mEntries;
+        private readonly FileStream mFileStream;
         private static readonly byte[] gFileHeaderSignature = new byte[] { 80, 75, 3, 4 };
     }
 }

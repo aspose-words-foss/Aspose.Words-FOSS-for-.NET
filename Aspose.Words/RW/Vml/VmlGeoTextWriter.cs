@@ -56,7 +56,7 @@ namespace Aspose.Words.RW.Vml
                 }
                 case ShapeAttr.GeoTextText:
                 {
-                    // WORDSNET-9375 According to MSW behavior, we should use LF instead of CRLF.
+                    // FIX 9375. According to MSW behavior, we should use LF instead of CRLF.
                     mString = ((string)value).Replace("\r\n", "\n");
                     break;
                 }

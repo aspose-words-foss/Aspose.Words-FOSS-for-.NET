@@ -66,7 +66,7 @@ namespace Aspose.Words.RW.Html.Reader
                 case "iso-8859-9":
                     return Encoding.GetEncoding("windows-1254");
 #if JAVA
-                // WORDSJAVA-2606 - Java does not support circled characters (①, ②, etc.) in iso-2022-jp encoding.
+                // WORDSJAVA-2606 Java does not support circled characters (①, ②, etc.) in iso-2022-jp encoding.
                 case "iso-2022-jp":
                     return tryToReplaceEncoding(encoding, "x-windows-iso2022jp");
 #endif

@@ -2,8 +2,6 @@
 // 08/11/2010 by Alexey Titov
 
 using System.Drawing;
-using System.Drawing.Drawing2D;
-using Aspose.Drawing;
 using Aspose.Words.Drawing.Core.Dml.Common;
 
 namespace Aspose.Words.Drawing.Core.Dml.Transforms
@@ -13,42 +11,6 @@ namespace Aspose.Words.Drawing.Core.Dml.Transforms
         internal SizeF GetExtents()
         {
             return new SizeF((float)Width, (float)Height);
-        }
-
-        internal virtual DrMatrix CreateFitTransformation()
-        {
-            DrMatrix scaleTranslateTransform = new DrMatrix(
-                1, 0,
-                0, 1,
-                (float)X, (float)Y);
-
-            return scaleTranslateTransform;
-        }
-
-        internal virtual DrMatrix CreateRenderTransform()
-        {
-            DrMatrix scaleTranslateTransform = CreateFitTransformation();
-            DrMatrix rotateFlipTransformation = CreateRotateFlipTransformation();
-            scaleTranslateTransform.Multiply(rotateFlipTransformation, MatrixOrder.Append);
-            return scaleTranslateTransform;
-        }
-
-        internal virtual DrMatrix CreateRotateFlipTransformation()
-        {
-            DrMatrix rot = new DrMatrix();
-            PointF transformPoint = CenterPoint;
-            rot.Translate(-transformPoint.X, -transformPoint.Y, MatrixOrder.Append);
-
-            bool horisontalFlip = ((FlipOrientation == FlipOrientation.Horizontal) || (FlipOrientation == FlipOrientation.Both));
-            bool verticalFlip = ((FlipOrientation == FlipOrientation.Vertical) || (FlipOrientation == FlipOrientation.Both));
-
-            float flipH = horisontalFlip ? -1.0f : 1.0f;
-            float flipV = verticalFlip ? -1.0f : 1.0f;
-
-            rot.Scale(flipH, flipV, MatrixOrder.Append);
-            rot.Rotate((float)Rotation.ValueInDegrees, MatrixOrder.Append);
-            rot.Translate(transformPoint.X, transformPoint.Y, MatrixOrder.Append);
-            return rot;
         }
 
         internal virtual void Scale(double xscale, double yscale)
@@ -197,11 +159,6 @@ namespace Aspose.Words.Drawing.Core.Dml.Transforms
         {
             get { return mOriginalCenterPoint.IsEmpty ? new PointF((float)(Width / 2.0), (float)(Height / 2.0)) : mOriginalCenterPoint; }
             set { mOriginalCenterPoint = value; }
-        }
-
-        internal virtual PointF CenterPoint
-        {
-            get { return new PointF((float)(X + Width / 2.0), (float)(Y + Height / 2.0)); }
         }
 
         internal virtual float XScale

@@ -1,7 +1,7 @@
 ﻿// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
 // 05/03/2023 by Denis Panov
 
-#if NETFRAMEWORK
+#if NETFRAMEWORK || JAVA
 using System;
 using System.Drawing;
 using System.Drawing.Imaging;

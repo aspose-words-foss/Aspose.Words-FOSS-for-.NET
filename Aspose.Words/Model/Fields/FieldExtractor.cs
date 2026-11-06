@@ -166,12 +166,12 @@ namespace Aspose.Words.Fields
             if (!fieldEnd.IsVisitorAcceptable(this))
                 return VisitorAction.Continue;
 
-            // WORDSNET-23717 FieldSeparator can be removed from the model. Don't throw.
+            // FIX 23717 FieldSeparator can be removed from the model. Don't throw.
             FieldSeparator fieldSeparator = (FieldSeparator)mFieldCharsStack.PopIfInstanceOf(typeof(FieldSeparator));
             if (fieldSeparator != null && fieldSeparator.IsDeleteRevision)
                 fieldSeparator = null;
 
-            // WORDSNET-23717 FieldStart can be removed from the model. Don't throw.
+            // FIX 23717 FieldStart can be removed from the model. Don't throw.
             FieldStart fieldStart = (FieldStart)mFieldCharsStack.PopIfInstanceOf(typeof(FieldStart));
             if (fieldStart == null)
             {

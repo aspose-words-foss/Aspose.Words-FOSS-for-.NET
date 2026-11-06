@@ -143,7 +143,7 @@ namespace Aspose.Words.RW.Docx.Reader
                 case "altChunk":
                     DocxAltChunkReader.Read(reader);
                     break;
-                // WORDSNET-11281 numPr element was not loaded if it is in p element
+                // FIX 11281 - numPr element was not loaded if it is in p element
                 case "numPr":
                     if (reader.CurContainer.NodeType == NodeType.Paragraph)
                     {
@@ -160,7 +160,7 @@ namespace Aspose.Words.RW.Docx.Reader
                     break;
                 default:
                 {
-                    // WORDSNET-20919 There is drawing element in 'p'. Fixed by reading text level elements here.
+                    // AN: FIX 20919 - there is drawing element in 'p'. Fixed by reading text level elements here.
                     if (!DocxReaderFactory.RunReader.ReadTextLevelElement(reader, runPr))
                         // DD: Left for resiliency, per spec it seems that we read all inlines that are out there.
                         ReadChildren(reader);

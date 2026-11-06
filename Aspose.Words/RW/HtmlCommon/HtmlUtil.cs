@@ -544,7 +544,7 @@ namespace Aspose.Words.RW.HtmlCommon
                 return false;
             }
 
-            // WORDSNET-8922, 10578 - We should ignore zero-width and zero-height frames if width and height
+            // FIX 8922, 10578 - We should ignore zero-width and zero-height frames if width and height
             // were explicitly specified.
             if ((expandedParaPr.HasFrameWidth && (expandedParaPr.FrameWidth == 0)) ||
                 (expandedParaPr.HasFrameHeight && (expandedParaPr.FrameHeight == 0)))

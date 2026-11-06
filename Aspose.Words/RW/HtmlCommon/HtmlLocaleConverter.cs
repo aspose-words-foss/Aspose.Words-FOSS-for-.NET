@@ -7,7 +7,7 @@ namespace Aspose.Words.RW.HtmlCommon
     /// Converts locale IDs to and from language tags compliant with BCP 47.
     /// </summary>
     /// <remarks>
-    /// See https://www.rfc-editor.org/info/bcp47 and WORDSNET-21963
+    /// See https://www.rfc-editor.org/info/bcp47 and WORDSNET-21963.
     /// </remarks>
     internal static class HtmlLocaleConverter
     {

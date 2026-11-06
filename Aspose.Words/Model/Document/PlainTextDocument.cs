@@ -57,7 +57,7 @@ namespace Aspose.Words
         /// 
         /// <javaName>PlainTextDocument(java.io.InputStream stream)</javaName>
         // JAVA: the first public api change map will be used: Stream -> java.io.InputStream
-        // WORDSJAVA-25686 - Loading from InputStream always load into memory first 
+        // WORDSJAVA-25686 Loading from InputStream always load into memory first 
         public PlainTextDocument([CppIOStreamWrapper(IOStreamType.IStream)]Stream stream)
         {
             LoadOptions options = new LoadOptions(LoadFormat.Auto, "", "");
@@ -75,7 +75,7 @@ namespace Aspose.Words
         /// 
         /// <javaName>PlainTextDocument(java.io.InputStream stream, com.aspose.words.LoadOptions loadOptions)</javaName>
         // JAVA: the first public api change map will be used: Stream -> java.io.InputStream
-        // WORDSJAVA-25686 - Loading from InputStream always load into memory first 
+        // WORDSJAVA-25686 Loading from InputStream always load into memory first 
         public PlainTextDocument([CppIOStreamWrapper(IOStreamType.IStream)]Stream stream, LoadOptions loadOptions)
         {
             LoadOptions options = (loadOptions == null)

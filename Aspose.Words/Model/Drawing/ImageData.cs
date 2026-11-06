@@ -83,7 +83,7 @@ namespace Aspose.Words.Drawing
         /// <param name="stream">The stream that contains the image.
         /// <java> The stream will be read from the current position, so one should be careful about stream position.</java></param>
         /// <javaName>void setImage(java.io.InputStream stream)</javaName>
-#if PLAIN_JAVA // WORDSJAVA-25686 - Loading from InputStream always load into memory first
+#if PLAIN_JAVA // WORDSJAVA-25686 Loading from InputStream always load into memory first
         //JAVA-added public wrapper for internalized member
         public void setImage(java.io.InputStream stream) throws Exception
         {
@@ -154,7 +154,7 @@ namespace Aspose.Words.Drawing
         ///     <p>Is it the responsibility of the caller to dispose the stream object.</p>
         /// </remarks>
         /// <javaName>void save(java.io.OutputStream stream)</javaName>
-#if PLAIN_JAVA    // WORDSJAVA-25685 - Saving to OutputStream always writes to memory first
+#if PLAIN_JAVA    // WORDSJAVA-25685 Saving to OutputStream always writes to memory first
         //JAVA-added public wrapper for internalized member
         public void save(java.io.OutputStream stream) throws Exception
         {
@@ -533,7 +533,7 @@ namespace Aspose.Words.Drawing
         /// </summary>
         internal static double ContrastToPercent(double escherContrast)
         {
-            // WORDSNET-18766 Although MS Word doesn't allow to enter contrast values less then 0% and greater then 100% via GUI,
+            // FIX 18766. Although MS Word doesn't allow to enter contrast values less then 0% and greater then 100% via GUI,
             // it still processes them normally if they're already specified in the document, and it doesn't skip such
             // out-of-range contrast values while rendering, so we shouldn't check for ContrastMin value here either.
 

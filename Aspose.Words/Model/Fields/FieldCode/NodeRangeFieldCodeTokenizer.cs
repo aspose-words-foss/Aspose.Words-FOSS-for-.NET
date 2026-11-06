@@ -112,7 +112,7 @@ namespace Aspose.Words.Fields
         [JavaConvertCheckedExceptions]
         public bool MoveToNextToken()
         {
-            // WORDSNET-6971 Don't exit on grandchild fields.
+            // FIX 6971 Don't exit on grandchild fields.
             if (IsBeyondChildField &&
                 (CurrentToken == FieldCodeToken.ChildFieldSeparator) &&
                 (CurrentNode.NodeType == NodeType.FieldEnd))
@@ -123,7 +123,7 @@ namespace Aspose.Words.Fields
                 return true;
             }
 
-            // WORDSNET-13861 Tables are required to be enclosed in double quotes when used as IF arguments.
+            // FIX 13861 Tables are required to be enclosed in double quotes when used as IF arguments.
             // However, do not allow crash when encountering one.
             Node unquotedTable = (CurrentNode != null) && (CurrentNode.NodeType == NodeType.Table) && !IsInDoubleQuotes
                 ? CurrentNode
@@ -173,7 +173,7 @@ namespace Aspose.Words.Fields
         /// </summary>
         private bool SetTokenFromNode(Node unquotedTable)
         {
-            // WORDSNET-20330 Don't set token from current node if it's child of unquoted table, but extract nested fields.
+            // FIX 20330 - Don't set token from current node if it's child of unquoted table, but extract nested fields.
             bool isChildOfUnquotedTable = (unquotedTable != null) && CurrentNode.IsAncestorNode(unquotedTable);
 
             if (CurrentNode is FieldChar)
@@ -198,7 +198,7 @@ namespace Aspose.Words.Fields
                     mChildFieldNestingLevel++;
                     mFieldStarts.Push((FieldStart)CurrentNode);
 
-                    // WORDSNET-6971 Don't exit on grandchild fields.
+                    // FIX 6971 Don't exit on grandchild fields.
                     if (IsInTopLevelChildField)
                     {
                         mTopLevelChildFieldStart = CurrentNode;
@@ -226,7 +226,7 @@ namespace Aspose.Words.Fields
 
                     mLockCount--;
 
-                    // WORDSNET-6971 Don't exit on grandchild fields.
+                    // FIX 6971 Don't exit on grandchild fields.
                     if (IsInTopLevelChildField)
                     {
                         CurrentToken = FieldCodeToken.ChildFieldSeparator;
@@ -262,7 +262,7 @@ namespace Aspose.Words.Fields
                         mLockCount--;
                     }
 
-                    // WORDSNET-6971 Don't exit on grandchild fields.
+                    // FIX 6971 Don't exit on grandchild fields.
                     if (IsBeyondChildField)
                     {
                         // If a field result is forced to be empty then corresponding field separator token was not returned.

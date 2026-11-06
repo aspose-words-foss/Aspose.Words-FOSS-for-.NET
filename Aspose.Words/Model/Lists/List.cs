@@ -361,7 +361,7 @@ namespace Aspose.Words.Lists
         /// </summary>
         internal ListLevelOverride GetFormattingOverride(int level)
         {
-            // WORDSNET-17717 When ListDef.ListType is singleLevel, get 0-th levelOverride.ListLevel, regardless the requested level.
+            // FIX 17717. When ListDef.ListType is singleLevel, get 0-th levelOverride.ListLevel, regardless the requested level.
             int overrideLvlNumber = IsMultiLevel ? level : 0;
 
             foreach (ListLevelOverride levelOverride in Overrides)
@@ -386,12 +386,12 @@ namespace Aspose.Words.Lists
             if (over != null)
                 return over.StartAtReal;
 
-            // WORDSNET-15226, 17658. We must rely on TerminalListDef Levels in a common situation.
+            // FIX 15226, 17658. We must rely on TerminalListDef Levels in a common situation.
             // But in the case, when StyleReference ListDef has its own ListLevels, we must rely on
             // the own ListLevels.
             ListLevelCollection listLevels = ListDef.GetListLevels();
 
-            // WORDSNET-21255 Rely on TerminalListDef levels when we have no list levels.
+            // FIX 21255. Rely on TerminalListDef levels when we have no list levels.
             if (listLevels.Count == 0)
                 listLevels = ListDef.GetTerminalListDef().Levels;
 

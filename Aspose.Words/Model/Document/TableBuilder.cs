@@ -82,7 +82,7 @@ namespace Aspose.Words
 
             mBuilder.MoveTo(nextPara, 0);
 
-            // WORDSNET-21602 To avoid unwanted cell merging in the next table (if any) reset merge.
+            // FIX 21602. To avoid unwanted cell merging in the next table (if any) reset merge.
             mBuilder.CellFormat.VerticalMerge = CellMerge.None;
             mBuilder.CellFormat.HorizontalMerge = CellMerge.None;
 

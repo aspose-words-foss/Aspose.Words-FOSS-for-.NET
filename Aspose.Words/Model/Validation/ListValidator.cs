@@ -176,7 +176,7 @@ namespace Aspose.Words.Validation
                     }
                 }
 
-                // WORDSNET-11410 MS Word removes reference to style from the list definition if 
+                // FIX 11410. MS Word removes reference to style from the list definition if 
                 // list definition of this style hasn't reference to the style.
                 // Despite we do this verification in DocxDocumentReaderBase.EnsureStylePointsToExistingList(),
                 // the document might be changed later (see for example TestJira7405). So, we do this here again.

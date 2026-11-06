@@ -2,7 +2,6 @@
 // 03/04/2015 by Roman Korchagin
 
 using System.Collections.Generic;
-using System.Data;
 using System.IO;
 using Aspose.Common;
 using Aspose.Words.Drawing;
@@ -47,7 +46,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-92 Inline textbox placement is incorrect when opened in Word 97.
+        /// Defect 92 (fixed) - Inline textbox placement is incorrect when opened in Word 97.
         /// Inline escher is stored differently hence separate test.
         /// </summary>
         [Test]
@@ -558,7 +557,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Relates to WORDSNET-11638 Additional test for WORDSNET-9672
+        /// Relates to WORDSNET-11638. Additional test for WORDSNET-9672.
         /// </summary>
         [Test]
         public void TestJira11638_9672()
@@ -775,7 +774,7 @@ namespace Aspose.Words.Tests.Unified
         /// ShapeIdGenerator was improved to preserve textbox links.
         /// </summary>
         /// <remarks>
-        /// This fix is a rework of WORDSNET-9455.
+        /// This fix is a rework of 9455 FIX.
         /// </remarks>
         [Test]
         public void Test14369()

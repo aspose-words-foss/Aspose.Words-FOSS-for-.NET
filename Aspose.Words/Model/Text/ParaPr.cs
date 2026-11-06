@@ -16,11 +16,11 @@ namespace Aspose.Words
         {
             if (HasListRevision)
             {
-                // WORDSNET-14997 It seems that Word removes left indent when accepts list revision.
+                // FIX 14997. It seems that Word removes left indent when accepts list revision.
                 // I believe that actually Word removes all list related attributes
                 // (LeftIndent, FirstLineIndent and TabStop) but lets limit solution for a while.
                 Remove(ParaAttr.LeftIndent);
-                // WORDSNET-19608 Word removes "hanging" attribute when numbering changed within revision.
+                // FIX 19608. Word removes "hanging" attribute when numbering changed within revision.
                 Remove(ParaAttr.FirstLineIndent);
             }
 
@@ -104,7 +104,7 @@ namespace Aspose.Words
             get { return (int)FetchAttr(ParaAttr.ListLevel); }
             set
             {
-                // WORDSNET-807 list level 10 is specified.
+                // FIX 807 list level 10 is specified.
                 // Ideally, all setting value in the model should go through one place to make validation in one place only.
                 value = Lists.ListLevel.MakeLevelNumberValid(value);
 
@@ -808,7 +808,7 @@ namespace Aspose.Words
         {
             get
             {
-                // WORDSNET-21593 Reduce default capacity to optimize memory consumption.
+                // FIX 21593. Reduce default capacity to optimize memory consumption.
                 return 2;
             }
         }

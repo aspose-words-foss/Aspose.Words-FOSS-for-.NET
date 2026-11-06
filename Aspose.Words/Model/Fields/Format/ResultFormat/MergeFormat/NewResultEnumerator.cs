@@ -138,7 +138,7 @@ namespace Aspose.Words.Fields
 
         private static bool MoveToTable(ResultEnumerator enumerator)
         {
-            // WORDSNET-19826 If the enumerator is suspended, there's no point in MoveNext() because it causes infinite loop.
+            // DV FIX 19826 - If the enumerator is suspended, there's no point in MoveNext() because it causes infinite loop.
             if (enumerator.IsSuspended)
                 return enumerator.IsCurrentTokenTable;
 
@@ -221,7 +221,7 @@ namespace Aspose.Words.Fields
                 mLastInsertedRun = new Run(mRunToEdit.Document, string.Empty, MergeRunPr(runPr, mRunToEdit.RunPr));
                 mRunToEdit.InsertPrevious(mLastInsertedRun);
 
-                // WORDSNET-16372 Apply old formatting to STD container.
+                // WORDSNET-16372: Apply old formatting to STD container.
                 if (mRunToEdit.ParentNode.NodeType == NodeType.StructuredDocumentTag)
                 {
                     StructuredDocumentTag std = (StructuredDocumentTag)mRunToEdit.ParentNode;
@@ -280,7 +280,7 @@ namespace Aspose.Words.Fields
 
             if (trimRevisions)
             {
-                // WORDSNET-18892 Trim result nodes revisions.
+                // WORDSNET-18892: Trim result nodes revisions.
                 result.Remove(RevisionAttr.DeleteRevision);
                 result.Remove(RevisionAttr.InsertRevision);
                 result.AcceptFormatRevision();

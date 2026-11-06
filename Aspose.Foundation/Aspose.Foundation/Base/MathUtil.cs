@@ -1,6 +1,12 @@
 ﻿// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
 // 16/03/2006 by Dmitry Vorobyev
 
+// Parts of this file are derived, by Aspose, from .NET Framework code. Microsoft publishes that source
+// under the MIT License at https://github.com/microsoft/referencesource : mscorlib/system/collections/hashtable.cs
+//
+// Those parts: Copyright (c) Microsoft Corporation. All rights reserved.
+// Licensed under the MIT License, see THIRD-PARTY-NOTICES.md in the root of this repository.
+
 using System;
 using System.Drawing;
 
@@ -125,7 +131,7 @@ namespace Aspose
         public static int DoubleToInt(double value)
         {
 #if NETSTANDARD || NET || JAVA
-            // WORDSJAVA-2352, WORDSJAVA-2641- '(int)double.PositiveInfinity' returns int.MinValue on .Net.
+            // WORDSJAVA-2352, WORDSJAVA-2641 '(int)double.PositiveInfinity' returns int.MinValue on .Net.
             // '(int)double.MaxValue', '(int)double.NaN' - the same.
             if (double.IsInfinity(value) || double.IsNaN(value) || value == double.MaxValue)
                 return int.MinValue;
@@ -161,7 +167,12 @@ namespace Aspose
         /// </summary>
         public static int Truncate(double value)
         {
+#if JAVA
+            long longValue = (long)value;
+            return (int)longValue;
+#else
             return (int)(value);
+#endif
         }
 
         /// <summary>

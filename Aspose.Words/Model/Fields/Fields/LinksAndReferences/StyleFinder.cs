@@ -221,7 +221,7 @@ namespace Aspose.Words.Fields
 
         private bool CompareStyle(AttrCollection attrs, bool isParaPr)
         {
-            // WORDSNET-7376 Look for style by name or by index.
+            // FIX 7376: Look for style by name or by index.
             int key = isParaPr ? ParaAttr.Istd : FontAttr.Istd;
             int istd = (int)attrs.FetchAttr(key);
             if (mIstd != int.MinValue)
@@ -237,11 +237,11 @@ namespace Aspose.Words.Fields
             if (CompareWithStyleName(style.Name))
                 return true;
 
-            // WORDSNET-9885 Search for style by name that includes the alias.
+            // FIX 9885: Search for style by name that includes the alias.
             if (CompareWithStyleName(style.GetNameWithAliases()))
                 return true;
 
-            // WORDSNET-9953 Search for style by styles aliases.
+            // FIX 9953: Search for style by styles aliases.
             foreach (string alias in style.GetAliasesInternal())
             {
                 if (CompareWithStyleName(alias))

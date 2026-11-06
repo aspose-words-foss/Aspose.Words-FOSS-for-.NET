@@ -415,7 +415,7 @@ namespace Aspose.Words.RW.Nrx.Writer
 
             WriteRevisionStartCore(elemName, id, revision.Author, revision.DateTime);
 
-            // WORDSNET-9507 In the DOCX specification mentioned that w:original is optional.
+            // FIX 9507 - In the DOCX specification mentioned that w:original is optional.
             // But for some reason MS Word cannot open DOCX/WML document with omited w:original.
             // So write it in all cases, even when it is empty string.
             if (revision.IsNumbering)
@@ -558,7 +558,7 @@ namespace Aspose.Words.RW.Nrx.Writer
         }
 
         /// <summary>
-        /// WORDSNET-6471 See "part 1 reference c059575_ISO_IEC_29500-1_2011 §17.18.38".
+        /// FIX 6471. See "part 1 reference c059575_ISO_IEC_29500-1_2011 §17.18.38".
         /// This simple type specifies that its contents shall contain a color value in RRGGBB hexadecimal format, specified
         /// using six hexadecimal digits. Each of the red, green, and blue color values, from 0-255, is encoded as two
         /// hexadecimal digits.

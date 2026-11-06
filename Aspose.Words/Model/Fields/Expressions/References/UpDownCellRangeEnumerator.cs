@@ -128,7 +128,7 @@ namespace Aspose.Words.Fields.Expressions
                 // The right end of the current cell.
                 double rowCellEnd = rowCellStart + rowCells[cellColumnIndex].CellFormat.Width;
 
-                // WORDSNET-14013 Compare double values with small epsilon because of precision error.
+                // WORDSNET-14013: Compare double values with small epsilon because of precision error.
                 isValidCellFound = (rowCellEnd >= mReferenceCellRightEnd - Epsilon);
                 if(isValidCellFound)
                 {

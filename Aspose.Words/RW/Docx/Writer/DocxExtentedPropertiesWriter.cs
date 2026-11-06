@@ -48,9 +48,9 @@ namespace Aspose.Words.RW.Docx.Writer
             // High 16 bits contains version number.
             MsWordVersionCore version = (MsWordVersionCore)(props.Version >> 16);
 
-            // WORDSNET-8723 MS Word 2007 SP2 does not like earlier versions written. If they fix it,
+            // FIX 8723 - MS Word 2007 SP2 does not like earlier versions written. If they fix it,
             // it could be a good idea to change this code back to writing props.Version.
-            // WORDSNET-15407 Do not change AppVersion for MSW version higher then Word2007.
+            // FIX 15407 - Do not change AppVersion for MSW version higher then Word2007.
             builder.WriteElement("AppVersion", (version <= MsWordVersionCore.Word2007)
                 ? "12.0000"
                 : NrxXmlUtil.VersionNumberToXml(props.Version));

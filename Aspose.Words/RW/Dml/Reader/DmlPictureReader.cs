@@ -1,6 +1,7 @@
 ﻿// Copyright (c) 2001-2026 Aspose Pty Ltd. All Rights Reserved.
 // 13/06/2011 by Alexey Titov
 
+using System;
 using Aspose.JavaAttributes;
 using Aspose.Words.Drawing;
 using Aspose.Words.Drawing.Core.Dml;
@@ -37,6 +38,11 @@ namespace Aspose.Words.RW.Dml.Reader
                     return null;
                 ReadPicture();
                 return mPicture;
+            }
+            catch (NotSupportedException)
+            {
+                // Not a broken picture: the caller asked for something this build cannot do.
+                throw;
             }
             catch
             {

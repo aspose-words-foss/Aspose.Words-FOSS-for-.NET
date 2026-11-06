@@ -85,7 +85,6 @@
 		<Reference Include="..\packages\CodePorting.Translator.Cs2Cpp.Control\lib\net35\CodePorting.Translator.Cs2Cpp.Control.dll" />
 	</ItemGroup>
 	<ItemGroup Condition="'$(TargetFramework)' == 'net462'">
-		<Reference Include="System.Data" />
 		<Reference Include="System.Drawing" />
 		<Reference Include="System.Security" />
 		<Reference Include="System.Xml" />
@@ -137,40 +136,6 @@
 		<EmbeddedResource Include="Resources\PageBorderArt\Definitions.xml">
 			<SubType>Designer</SubType>
 		</EmbeddedResource>
-		<EmbeddedResource Include="Resources\OleIcons\bmp.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\doc.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\dot.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\docm.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\docx.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\dotx.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\dotm.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\odp.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\ods.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\odt.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\packager.emf" />
-		<EmbeddedResource Include="Resources\OleIcons\packager.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\pdf.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\xls.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\xlt.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\xlsb.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\xlsm.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\xlsx.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\xltx.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\xltm.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\normal.png" />
-		<EmbeddedResource Include="Resources\OleIcons\mpp.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\vsd.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\pps.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\pot.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\potm.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\potx.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\ppsm.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\ppsx.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\ppt.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\pptm.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\pptx.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\sldx.ico" />
-		<EmbeddedResource Include="Resources\OleIcons\html.ico" />
 		<EmbeddedResource Include="Resources\PresetShapeDefinitions.xml" />
 		<EmbeddedResource Include="Resources\Charts\ChartTypes.xml" />
 		<EmbeddedResource Include="Resources\theme1.xml" />

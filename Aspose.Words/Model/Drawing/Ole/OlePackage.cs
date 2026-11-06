@@ -97,7 +97,7 @@ namespace Aspose.Words.Drawing
 
             switch (header2)
             {
-                // WORDSNET-10087 Ole10NativeStream ends with filename2 if header2 is 0x0001, so there is no content.
+                // FIX 10087 - Ole10NativeStream ends with filename2 if header2 is 0x0001, so there is no content.
                 case 0x0001:
                 {
                     // read 2 more bytes, which should be 01 00
@@ -132,7 +132,7 @@ namespace Aspose.Words.Drawing
                 }
             }
 
-            // WORDSNET-20288 Try to read Unicode properties.
+            // FIX 20288. Try to read Unicode properties.
             ReadUnicodeProperties(reader);
         }
 
@@ -185,7 +185,7 @@ namespace Aspose.Words.Drawing
                 writer.Write(Data.Length);
                 writer.Write(Data);
 
-                // WORDSNET-20288 After 'reverse engineering' of the word files it was found was Word writes these values
+                // FIX 20288 After 'reverse engineering' of the word files it was found was Word writes these values
                 // in that order and by length prefixed unicode strings without terminating zero.
                 // It's not documented, and may change in future.
                 WriteLengthPrefixedUnicodeString(writer, TempFileName);
@@ -209,7 +209,7 @@ namespace Aspose.Words.Drawing
         }
 
         /// <summary>
-        /// WORDSNET-15616 Provide ability to set file name and extension when inserting ole object using MemoryStream.
+        /// FIX 15616 Provide ability to set file name and extension when inserting ole object using MemoryStream.
         /// Have to change properties on fly because Document.Сlone() clones only attributes
         /// and OleObject stores as attribute.
         /// </summary>

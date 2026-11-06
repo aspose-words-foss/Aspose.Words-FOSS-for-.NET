@@ -143,7 +143,7 @@ namespace Aspose.Words.Fields
                     case FieldType.FieldRef:
                     case FieldType.FieldRefNoKeyword:
                     case FieldType.FieldNone:
-                        // See Field.GetBidiParagraphLevelOverride() for details.
+                        // See Field.IsRtlResultParagraph() for details.
                         return (bool)mFieldNumStart.RunPr.Bidi.ResolveFetchInheritedRunAttrWithNull(mFieldNumStart, FontAttr.Bidi);
                     default:
                         if (IsFieldNum(mRefField.Type))

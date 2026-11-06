@@ -45,7 +45,7 @@ namespace Aspose.Words.Fields
                 }
                 case DecodeRunTextResult.NotRun:
                 {
-                    // WORDSNET-20760 Previously modifyChildren only affected field char calculation and didn't actually modify child nodes.
+                    // FIX 20760 Previously modifyChildren only affected field char calculation and didn't actually modify child nodes.
                     if (nodeToModify.IsComposite && modifyChildren)
                         ModifyChildNodes(nodeToModify, false);
 

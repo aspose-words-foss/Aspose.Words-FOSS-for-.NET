@@ -14,7 +14,7 @@ namespace Aspose.Words.Fields
     {
         internal override Section GetPageNumberFormatSection()
         {
-            // WORDSNET-4764 Parent section from the document object module is not always correct.
+            // FIX 4764 - Parent section from the document object module is not always correct.
             // If the field is in a header/footer and the next section inherits this header/footer,
             // such field will still have the original parent section in the document object model.
             // Use the section set by Layout engine.

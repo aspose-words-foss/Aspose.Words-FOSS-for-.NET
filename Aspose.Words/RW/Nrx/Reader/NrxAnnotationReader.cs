@@ -51,7 +51,7 @@ namespace Aspose.Words.RW.Nrx.Reader
             runPr.Clear();
             mRunPrReader.Read(reader, runPr);
 
-            // WORDSNET-23778 Ignore a nested insertion revision.
+            // FIX 23778. Ignore a nested insertion revision.
             runPr.Remove(RevisionAttr.InsertRevision);
 
             revPr.MoveTo(runPr, RevisionAttr.InsertRevision);
@@ -89,7 +89,7 @@ namespace Aspose.Words.RW.Nrx.Reader
                 pos++;
 
                 numFormatBuilder.Append((char)(original[pos] - '1'));
-                // WORDSNET-5583 By storing number location after appending we solve the problem.
+                // FIX 5583 By storing number location after appending we solve the problem.
                 // RK It is strange, but does it look like indexes in NumberLocations are 1-based?
                 numberRevision.NumberLocations[index] = (byte)numFormatBuilder.Length;
 

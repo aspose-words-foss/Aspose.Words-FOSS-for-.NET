@@ -23,9 +23,9 @@ namespace Aspose.Words.Fields
 
         Node INodeModifier.Modify(Node referenceNode, Node nodeToModify, bool modifyChildren, INodeCloningListener cloningListener)
         {
-            // WORDSNET-26724 Skip deleted nodes.
-            // WORDSNET-20677 Skip hidden nodes.
-            // WORDSNET-8839 Use referenceNode instead of nodeToModify in this fix, because nodeToModify have no parent,
+            // FIX 26724 - Skip deleted nodes.
+            // FIX 20677 - Skip hidden nodes.
+            // FIX 8839 - Use referenceNode instead of nodeToModify in this fix, because nodeToModify have no parent,
             // which leads to incorrect determining of toggle attributes.
             Inline inline = referenceNode as Inline;
             if ((inline != null) && inline.IsHiddenOrDeleted)
@@ -39,7 +39,7 @@ namespace Aspose.Words.Fields
                     ModifyRunText(run);
                     return run;
 
-                // WORDSNET-26724 Skip comment ranges and comments.
+                // FIX 26724 - Skip comment ranges and comments.
                 case NodeType.CommentRangeStart:
                 case NodeType.Comment:
                 case NodeType.CommentRangeEnd:
@@ -109,8 +109,8 @@ namespace Aspose.Words.Fields
 
             foreach (char c in run.Text)
             {
-                // WORDSNET-15774 Do not copy page breaks to the TOC.
-                // WORDSNET-24890 Do not copy column breaks either.
+                // FIX 15774 - Do not copy page breaks to the TOC.
+                // FIX 24890 - Do not copy column breaks either.
                 if ((c == ControlChar.PageBreakChar) || (c == ControlChar.ColumnBreakChar))
                     continue;
 

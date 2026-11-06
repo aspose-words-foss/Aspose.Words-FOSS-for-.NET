@@ -90,9 +90,9 @@ namespace Aspose.Words.Validation
             if (shape.IsOleControl)
                 UpdateOleControlImage(shape);
 
-            // WORDSNET-15796 Modify textbox, which was produced by a customer's code.
+            // FIX 15796. Modify textbox, which was produced by a customer's code.
             FixTextBoxWithImageData(shape);
-            // WORDSNET-12170 Update signature line image with proper signer name.
+            // FIX 12170. Update signature line image with proper signer name.
             SignatureLine signatureLine = shape.SignatureLine;
             if (signatureLine != null)
             {
@@ -121,7 +121,7 @@ namespace Aspose.Words.Validation
 
             ValidateEquationXML(shape);
 
-            // WORDSNET-17909 If the shape is converted to office math then no further processing is required,
+            // FIX-17909: If the shape is converted to office math then no further processing is required,
             // because the shape was removed in the "ValidateEquationXML" from the model.
             if (shape.ParentNode == null)
                 return VisitorAction.SkipThisNode;
@@ -357,16 +357,16 @@ namespace Aspose.Words.Validation
         {
             shape.UpdateSizeAndPositionFromRelative();
 
-            // WORDSNET-5000 Do not shrink custom shape.
-            // WORDSNET-9471 Do not shrink group shape.
+            // FIX 5000. Do not shrink custom shape.
+            // FIX 9471. Do not shrink group shape.
             if ((shape.ShapeType != ShapeType.CustomShape) && (shape.NodeType != NodeType.GroupShape))
             {
                 // Resiliency: Shape size is limited in MS Word.
                 // DS: Looks like a shape size is limited only for updating and few rare cases on reading "old" formats.
                 // Old Word versions may also open and re-save document with huge shape sizes.
 
-                // WORDSNET-19128 In some cases, Word doesn't shrink shape.
-                // WORDSNET-24026 The Word does not shrink shape to lower size exclude some cases for "old" formats.
+                // FIX 19128. In some cases, Word doesn't shrink shape.
+                // FIX 24026. The Word does not shrink shape to lower size exclude some cases for "old" formats.
                 // Also see related tests: TestDefect2749, TestDefect2749.
                 shape.ValidateZeroSizeShape();
             }
@@ -391,7 +391,7 @@ namespace Aspose.Words.Validation
             }
 
             // dmatv: a fix for WORDSNET-7327 by Andrey Noskov was present here.
-            // It did not cover all the cases so I updated the logic and moved it to AttributeConverter per WORDSNET-14632
+            // It did not cover all the cases so I updated the logic and moved it to AttributeConverter per WORDSNET-14632.
 
             if (IsSaveAction(DocumentValidatorActions.PrepareShapesForRendering))
             {
@@ -426,7 +426,7 @@ namespace Aspose.Words.Validation
             if (!IsSaveFormatXml && !IsSaveAction(DocumentValidatorActions.PrepareShapesForRendering))
                 return;
 
-            // WORDSNET-17541 Word resets top position of the shape when it has "top" value of the relative vertical alignment.
+            // FIX 17541 Word resets top position of the shape when it has "top" value of the relative vertical alignment.
             VerticalAlignment vertAlignment = (VerticalAlignment)shape.FetchShapeAttrInternal(ShapeAttr.VerticalAlignment);
             if ((VerticalAlignment.Top == vertAlignment) && !MathUtil.IsZero(shape.Top))
                 shape.SetShapeAttrInternal(ShapeAttr.Top, 0.0);
@@ -677,7 +677,7 @@ namespace Aspose.Words.Validation
                         (shape.RelativeVerticalPosition == RelativeVerticalPosition.Page);
                     if ((shape.MarkupLanguage == ShapeMarkupLanguage.Vml) && anchoredToPage)
                     {
-                        // WORDSNET-20143 Move the floating shape to the end of the body if it's anchored to a page.
+                        // FIX 20143. Move the floating shape to the end of the body if it's anchored to a page.
                         Document doc = shape.Document as Document;
                         CompositeNode paragraph = doc.LastSection.Body.LastParagraph;
                         if (paragraph != null)

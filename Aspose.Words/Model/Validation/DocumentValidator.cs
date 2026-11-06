@@ -75,7 +75,7 @@ namespace Aspose.Words.Validation
                     mXmlMappingContext.CustomTimeZone = saveInfo.SaveOptions.CustomTimeZoneInfo;
                     mProgressProcessor = new SavingProgressProcessor(doc, mSaveInfo.SaveOptions, SavingStageType.Processing);
 
-                    // WORDSNET-23153 Sets the required Compliance if compatibilityMode is "15".
+                    // FIX 23153. Sets the required Compliance if compatibilityMode is "15".
                     CustomCompatibilitySetting compatMode = doc.CompatibilityOptions.CustomCompatibilitySettings["compatibilityMode"];
                     if ((compatMode != null) && (compatMode.Value == "15") && (saveInfo.OoxmlCompliance == OoxmlComplianceCore.Ecma376))
                     {
@@ -156,7 +156,7 @@ namespace Aspose.Words.Validation
                     ? ((StructuredDocumentTagRangeStart)sdtNode).InternalSdt
                     : (StructuredDocumentTag)sdtNode;
 
-                // WORDSNET-16209 Do not update deleted SDTs.
+                // FIX 16209. Do not update deleted SDTs.
                 if (((ITrackableNode)sdt).DeleteRevision != null)
                     continue;
 
@@ -486,7 +486,7 @@ namespace Aspose.Words.Validation
             mListValidator.VisitDocumentEnd();
             mShapeValidator.DocumentEnd(doc);
 
-            // WORDSNET-21167 Word adds default footnote separators if it missing and
+            // FIX 21167. Word adds default footnote separators if it's missing and
             // there any footnote in the document.
             if (mSaveInfo.HasFootnotes)
             {
@@ -625,7 +625,7 @@ namespace Aspose.Words.Validation
                 }
             }
 
-            // WORDSNET-17459 The paragraph graphic extensions for ODT are located in extra namespace 'xmlns:loext'.
+            // FIX 17459. The paragraph graphic extensions for ODT are located in extra namespace 'xmlns:loext'.
             // We should add this, if there are any paragraphs with such feature.
             mSaveInfo.HasParagraphGraphicsExtension |= paragraph.ParagraphBreakRunPr.Contains(FontAttr.EffectFill);
 
@@ -638,8 +638,8 @@ namespace Aspose.Words.Validation
 
             mUnitConverter.VisitParagraphStart(paragraph);
 
-            // WORDSNET-7015 Word removes floating attributes for paragraphs inside text boxes.
-            // WORDSNET-12216 It does so even if the paragraph is inside a table.
+            // FIX 7015. Word removes floating attributes for paragraphs inside text boxes.
+            // FIX 12216 It does so even if the paragraph is inside a table.
             // Frames simply cannot be inside text boxes.
             bool isNestedInsideShape = (paragraph.GetAncestor(NodeType.Shape) != null);
             if (isNestedInsideShape)
@@ -658,7 +658,7 @@ namespace Aspose.Words.Validation
             foreach (int key in ParaPr.BorderAttrs)
                 ValidateBorder((Border)paragraph.ParaPr[key]);
 
-            // WORDSNET-20040 Don't merge paragraphs in header/footer.
+            // FIX-20040. Don't merge paragraphs in header/footer.
             if (!mStoryTypeStack.IsInHeaderOrFooter)
                 ValidateDropCapPosition(paragraph);
 
@@ -778,7 +778,7 @@ namespace Aspose.Words.Validation
 
             TabStopCollection tabStops = paragraph.ParaPr.TabStops;
 
-            // WORDSNET-11458 Document.Save generates huge size html for Odt
+            //WORDSNET-11458 Document.Save generates huge size html for Odt
             //Prepare position of TabStop. Position value is 16bit.
             if (tabStops != null)
             {
@@ -968,17 +968,17 @@ namespace Aspose.Words.Validation
             Table combinedTable = mTableMerger.JoinAdjacentTablesDiscardGrids(table);
             if (combinedTable != null)
             {
-                // WORDSNET-21630 Update table layout before direct attributes will be saved to "SysDirectAttrs".
+                // FIX 21630. Update table layout before direct attributes will be saved to "SysDirectAttrs".
                 DocumentPostLoader.UpdateNestedTableGrids(combinedTable, NestedTables, false);
 
-                // WORDSNET-5262 Expander should be invoked at table end to preserve any resilience corrections made (for example WORDSNET-905).
+                // #5262. AM Expander should be invoked at table end to preserve any resilience corrections made (for example FIX905).
                 TableFormattingExpander tableFormattingExpander =
                     mTableFormattingExpanders.GetValueOrNull(combinedTable.Document);
 
                 if (tableFormattingExpander != null)
                     tableFormattingExpander.Expand(combinedTable);
 
-                // WORDSNET-20640 Validate vertical position of the table.
+                // FIX 20640. Validate vertical position of the table.
                 // Note, Word does this for all legacy formats, except of RTF.
                 if (mSaveInfo.IsLegacyFormat && (mSaveInfo.SaveFormat != SaveFormat.Rtf))
                     ValidateTableVerticalPosition(combinedTable);
@@ -995,7 +995,7 @@ namespace Aspose.Words.Validation
             {
                 ForceShowingPlaceholderIfNeeded();
 
-                // WORDSNET-24308 Update compliance to properly write required namespaces.
+                // FIX 24308. Update compliance to properly write required namespaces.
                 if (mSaveInfo.IsOoxmlFormat)
                 {
                     if (shape.RunPr.AlternateContent != null)
@@ -1137,7 +1137,7 @@ namespace Aspose.Words.Validation
 
         public override VisitorAction VisitBookmarkStart(BookmarkStart bookmarkStart)
         {
-            // WORDSNET-25159 Bookmark part might be removed during table validation.
+            // FIX 25159 Bookmark part might be removed during table validation.
             if (IsInsideEmptyTable(bookmarkStart))
                 return VisitorAction.Continue;
 
@@ -1149,7 +1149,7 @@ namespace Aspose.Words.Validation
 
         public override VisitorAction VisitBookmarkEnd(BookmarkEnd bookmarkEnd)
         {
-            // WORDSNET-25159 Bookmark part might be removed during table validation.
+            // FIX 25159 Bookmark part might be removed during table validation.
             if (IsInsideEmptyTable(bookmarkEnd))
                 return VisitorAction.Continue;
 
@@ -1169,7 +1169,7 @@ namespace Aspose.Words.Validation
 
         public override VisitorAction VisitSmartTagStart(SmartTag smartTag)
         {
-            // WORDSNET-7105 An RTF document has smart tags without namespaces, opening it in Word is okay.
+            // FIX 7105 - An RTF document has smart tags without namespaces, opening it in Word is okay.
             // But when we convert to DOC or DOCX, then the it cannot be opened in MS Word.
             // It seems uri is required, so let's provide default one.
             if (!StringUtil.HasChars(smartTag.Uri))
@@ -1235,10 +1235,10 @@ namespace Aspose.Words.Validation
                     WarnOfUnsupportedByFormat(WarningType.MinorFormattingLoss, WarningStrings.NotSupportedSdtAppearance);
             }
 
-            // WORDSNET-25482 Update placeholder reference regardless of edit revisions.
+            // FIX 25482. Update placeholder reference regardless of edit revisions.
             sdt.UpdatePlaceholderReference(false);
 
-            // WORDSNET-16209 Do not update deleted SDTs.
+            // FIX 16209. Do not update deleted SDTs.
             if (((ITrackableNode)sdt).DeleteRevision == null)
             {
                 // WORDSNET-23287, WORDSNET-23487 Add required namespaces when checksum should be written.
@@ -1255,7 +1255,7 @@ namespace Aspose.Words.Validation
         /// </summary>
         private static void ValidateSdtContent(StructuredDocumentTag sdt)
         {
-            // WORDSNET-23826 If an SDT ends with a table, all the cells of the last row of which are merged vertically,
+            // FIX 23826. If an SDT ends with a table, all the cells of the last row of which are merged vertically,
             // MS Word gives an error when opening the document. Append an empty paragraph in this case.
 
             Table table = sdt.LastChild as Table;
@@ -1555,7 +1555,7 @@ namespace Aspose.Words.Validation
         /// Forces ShowingPlaceholder property for parent SDT.
         /// </summary>
         /// <remarks>
-        /// WORDSNET-17319 For unknown reason Word is unable to open document if plain text SDT contains some nodes and
+        /// FIX 17319. For unknown reason Word is unable to open document if plain text SDT contains some nodes and
         /// seems this can be fixed by writing ShowingPlaceholder property.
         /// </remarks>
         private void ForceShowingPlaceholderIfNeeded()
@@ -1591,7 +1591,7 @@ namespace Aspose.Words.Validation
         /// Removes Nil border from run.
         /// </summary>
         /// <remarks>
-        /// This is hack solution for WORDSNET-22140 and WORDSNET-23785
+        /// This is hack solution for WORDSNET-22140 and WORDSNET-23785.
         /// Actually seems we need to make Nil border public eventually.
         /// </remarks>
         private void NilBorderHack(Run run)
@@ -1680,14 +1680,14 @@ namespace Aspose.Words.Validation
         {
             get
             {
-                // WORDSNET-14322 In addition, let's update font infos when embed fonts into DOCX formats.
+                // FIX 14322. In addition, let's update font infos when embed fonts into DOCX formats.
                 // It looks like MS Word behaves similarly.
                 return IsSaveAction(DocumentValidatorActions.UpdateFontInfo) ||
                     (mSaveInfo.IsDocxFormat && mSaveInfo.Document.DocPr.EmbedTrueTypeFonts);
             }
         }
 
-        private static void EnsureFootnoteSeparator(DocumentBase doc, FootnoteSeparatorType footnoteSeparatorType)
+        internal static void EnsureFootnoteSeparator(DocumentBase doc, FootnoteSeparatorType footnoteSeparatorType)
         {
             if (doc.FootnoteSeparators[footnoteSeparatorType] != null)
                 return;
@@ -1699,7 +1699,7 @@ namespace Aspose.Words.Validation
                 ? ControlChar.FootnoteContinuationChar
                 : ControlChar.FootnoteSeparatorChar;
 
-            // The SpaceAfter/LineSpacing values are taken from the Word then it adds the missing footnotes.
+            // The SpaceAfter/LineSpacing values are taken from the Word how it adds the missing footnotes.
             Paragraph para = footnoteSeparator.AppendChild(new Paragraph(doc));
 
             para.ParaPr.SpaceAfter = 0;

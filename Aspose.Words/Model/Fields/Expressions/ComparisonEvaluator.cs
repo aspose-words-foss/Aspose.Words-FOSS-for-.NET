@@ -190,11 +190,11 @@ namespace Aspose.Words.Fields.Expressions
 
             if (!areWildcardsAllowed || !hasWildcards)
             {
-                // WORDSNET-4640 Use the StringSort order for comparing.
+                // FIX 4640. Use the StringSort order for comparing.
                 return CompareDoubles(StringUtil.CompareStringSort(leftOperand, rightOperand), 0);
             }
 
-            // WORDSNET-5692 Replacing self-written wildcard search algorithm with Regex-based one.
+            // Jira 5692 Replacing self-written wildcard search algorithm with Regex-based one.
             // We don't use static Regex method here as we don't want this Regex to be cached because its pattern is dynamic.
             Regex regex = new Regex(GetRegexPattern(rightOperand, leftOperand));
             return regex.IsMatch(leftOperand) == IsEqualityOperator;

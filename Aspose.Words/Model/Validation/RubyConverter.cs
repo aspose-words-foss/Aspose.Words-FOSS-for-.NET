@@ -301,7 +301,7 @@ namespace Aspose.Words.Validation
             RunPr runPr;
             string text;
 
-            // WORDSNET-21509 ruby.Top ('w:rt' tag - Phonetic Guide Text) can be empty, just exit.
+            // FIX 21509 ruby.Top ('w:rt' tag - Phonetic Guide Text) can be empty, just exit.
             // WORDSNET-25876 rubyBase can be empty as well
             if ((top && (ruby.Top.Count == 0)) || (!top && (ruby.Base.Count == 0)))
                 return;
@@ -454,7 +454,7 @@ namespace Aspose.Words.Validation
         /// </summary>
         private readonly List<Node> mTempNodes = new List<Node>();
 
-        // WORDSNET-23839 The switches in EQ field ("jc", "Font" and "hps") are optional. The regex is adjusted accordingly.
+        // FIX 23839. The switches in EQ field ("jc", "Font" and "hps") are optional. The regex is adjusted accordingly.
         private static readonly Regex gEqFieldRegex = new Regex(
             @"EQ\s*" +
             @"(?:\\\*\s*jc([0-5]{1}))?\s*" + // Optional "\* jc" switch.

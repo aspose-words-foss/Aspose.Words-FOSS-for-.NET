@@ -274,7 +274,7 @@ namespace Aspose.Words.Drawing.Core
             SetAttr(ShapeAttr.FillImageBytes, imageBytes);
             SetAttr(ShapeAttr.Filled, true);
 
-            // WORDSNET-16357 Remove possible existing texture.
+            // FIX 16357. Remove possible existing texture.
             RemoveAttr(ShapeAttr.FillPresetTexture);
         }
 

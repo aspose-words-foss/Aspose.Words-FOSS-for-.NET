@@ -138,7 +138,7 @@ namespace Aspose.Words.Tests.Unified
 
         /// <summary>
         /// Test that field result character formatting is preserved when the field result is updated.
-        /// WORDSNET-3089 UpdateFields should take formatting from field value, if possible.
+        /// Defect 3089 (fixed) - UpdateFields should take formatting from field value, if possible.
         /// </summary>
         [Test]
         [TestCaseSource("DefaultTestScenarios")]
@@ -222,7 +222,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// WORDSNET-9987 "NullReferenceException" exception occurs upon saving document in RTF format.
+        /// Defect 9987 (fixed) - "NullReferenceException" exception occurs upon saving document in RTF format.
         /// The problem occurred, because there is LINK field, which does not have EmbeddedObject.
         /// In case if LINK field does not contain EmbeddedObject (EmbeddedObject==null)
         /// we should write such LINK field as a normal field.

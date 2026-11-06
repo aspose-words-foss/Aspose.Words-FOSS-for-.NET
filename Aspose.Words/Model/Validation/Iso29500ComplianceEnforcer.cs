@@ -45,7 +45,7 @@ namespace Aspose.Words.Validation
 
             const string schemaUri = @"http://schemas.microsoft.com/office/word";
 
-            // WORDSNET-4777 Add compatibilityMode in order to suppress "Compatibility Mode" ribbon in MS Word.
+            // See FIX 4777, Add compatibilityMode in order to suppress "Compatibility Mode" ribbon in MS Word.
             if (co.MswVersion >= MsWordVersionCore.Word2003)
                 VerifyExistenceOrSetProperty(co, "compatibilityMode", schemaUri, 
                     FormatterPal.IntToStr((int)co.MswVersion), upgradeForIsoStrict);
@@ -54,7 +54,7 @@ namespace Aspose.Words.Validation
             {
                 // Without these MS Word 2013 turns compatibility mode on the document.
 
-                // WORDSNET-13797 Do not force this setting to be 1 for Word2007 files unless we explicitly upgrade to ISO Strict.
+                // FIX 13797. Do not force this setting to be 1 for Word2007 files unless we explicitly upgrade to ISO Strict.
                 string overrideTableStyleFontSizeAndJustification = GetTargetCompatibilityOptionValue(upgradeForIsoStrict, co.MswVersion);
 
                 VerifyExistenceOrSetProperty(co, "overrideTableStyleFontSizeAndJustification", schemaUri, 

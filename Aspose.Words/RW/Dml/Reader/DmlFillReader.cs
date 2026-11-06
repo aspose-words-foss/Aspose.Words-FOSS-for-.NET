@@ -172,7 +172,7 @@ namespace Aspose.Words.RW.Dml.Reader
             DmlGradientFill fill = new DmlGradientFill();
             fill.TileFlipMode = ReadTileFlipAttribute();
 
-            // WORDSNET-17952 The default value for "rotate with shape" flag is "true".
+            // FIX 17952: The default value for "rotate with shape" flag is "true".
             fill.RotateWithShape = XmlReader.ReadBoolAttribute("rotWithShape", true);
 
             ReadGradientFillChild(fill);
@@ -274,7 +274,7 @@ namespace Aspose.Words.RW.Dml.Reader
 
             // WORDSNET-9594 Gradient stops are in incorrect order, that causes problems upon creating GDI gradient brush,
             // fixed by sorting stops by position.
-            // WORDSNET-22003 Actually, Word VBA uses original order to determine gradient styles and variants and as a result
+            // FIX 22003. Actually, Word VBA uses original order to determine gradient styles and variants and as a result
             // the ForeColor and BackColor. In addition, Word seems always inserts new gradient stops at the very start of
             // gradient stop collection. As the result, it is more convenient and natural to keep in model gradient
             // stops unsorted and sort it only just before Rendering.

@@ -40,7 +40,7 @@ namespace Aspose.Words.Markup
         /// </remarks>
         internal string GetStoreItemChecksum(XmlMapping xmlMapping)
         {
-            // WORDSNET-23673 Missing CustomXmlPart.
+            // FIX 23673. Missing CustomXmlPart.
             if (xmlMapping.CustomXmlPart == null)
                 return null;
 

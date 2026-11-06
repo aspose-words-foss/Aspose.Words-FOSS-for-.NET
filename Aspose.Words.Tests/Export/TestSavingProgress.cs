@@ -33,7 +33,7 @@ namespace Aspose.Words.Tests.Export
 
 
         /// <summary>
-        /// Related with WORDSNET-11575
+        /// Related with WORDSNET-11575.
         /// Checks the case when source document has zero paragraphs.
         /// </summary>
         [Test]

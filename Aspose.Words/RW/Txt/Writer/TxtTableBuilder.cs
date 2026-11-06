@@ -19,10 +19,10 @@ namespace Aspose.Words.RW.Txt.Writer
         /// </summary>
         internal TxtTableBuilder(Table table, TxtTableBuilder parentBuilder, TxtSaveOptionsBase saveOptions)
         {
-            // WORDSNET-22293 The character width depends on the font size of the text within the table.
+            // FIX 22293. The character width depends on the font size of the text within the table.
             CharWidth = GetApproximateCharWidth(table);
 
-            // WORDSNET-7125 Outputting a table with negative left indent to txt causes exception.
+            // FIX 7125 Outputting a table with negative left indent to txt causes exception.
             // For negative left indent to work we need to move all txt output to the right,
             // but let's not bother and output the table from zero position instead.
             mTableLeftIndent = PointsToChars(System.Math.Max(table.LeftIndent, 0));
@@ -79,7 +79,7 @@ namespace Aspose.Words.RW.Txt.Writer
             // Register the maximal line number to be used by the next row.
             mRowEndLineIndex = System.Math.Max(mRowEndLineIndex, Lines.CurrentLineIndex);
 
-            // WORDSNET-21385 If this cell contains a nested table, we must consider nested content as well.
+            // FIX 21385. If this cell contains a nested table, we must consider nested content as well.
             if (NestedLineIndex > 0)
                 HandleNestedContent();
         }
@@ -179,7 +179,7 @@ namespace Aspose.Words.RW.Txt.Writer
             if (PositionInCurrentLine < 0)
                 mLines.CurrentLine.Append(' ', -PositionInCurrentLine);
 
-            // WORDSNET-19050 Apply paragraph alignment to the text.
+            // FIX 19050. Apply paragraph alignment to the text.
             string alignedText = ApplyAlignment(text, mCurParagraph.ParaPr.Alignment);
 
             Lines.CurrentLine.Append(alignedText);
@@ -213,7 +213,7 @@ namespace Aspose.Words.RW.Txt.Writer
         {
             Debug.Assert(StringUtil.HasChars(text));
 
-            // WORDSNET-24250 If there is no room for new characters in this line of cell, then go to the next line.
+            // FIX 24250. If there is no room for new characters in this line of cell, then go to the next line.
             // Note, non-empty cell in our design has minimal length equal to one char (see GetCellWidthInChars()).
             while ((CharsLeftInCurrentCell < 1))
                 Lines.CurrentLineIndex++;

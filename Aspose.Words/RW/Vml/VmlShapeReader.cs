@@ -60,7 +60,7 @@ namespace Aspose.Words.RW.Vml
                 // RK There are usually several shape level elements shapetype, shape, OLEObject,
                 // some return null. For example, when o:OLEObject occurs after v:shape, we want
                 // to keep the shape object, not null.
-                // WORDSNET-11137 We should check, that current shape is not within an array already.
+                // FIX 11137. We should check, that current shape is not within an array already.
                 // For example, this possible if current shape is OLE control.
                 if ((curShape != null) && (!shapes.Contains(curShape)))
                     shapes.Add(curShape);
@@ -256,7 +256,7 @@ namespace Aspose.Words.RW.Vml
                     break;
             }
 
-            // WORDSNET-22742 Deferred binding of the fill sources.
+            // FIX 22742. Deferred binding of the fill sources.
             // In case some bindings were unavailable at the time the markup was parsed.
             ResolveFillSources(context);
 
@@ -450,7 +450,7 @@ namespace Aspose.Words.RW.Vml
                         }
                         else
                         {
-                            // WORDSNET-4014 Index was outside the bounds of the array.
+                            // FIX 4014 - Index was outside the bounds of the array.
                             // RK coordsize is an empty string in this file. MS Word seems to default to 1000.
                             coordSize = new Size(1000, 1000);
                         }
@@ -585,7 +585,7 @@ namespace Aspose.Words.RW.Vml
                 }
             }
 
-            // AN: Set from and to of line shape here to fix the issue WORDSNET-17731.
+            // AN: Set from and to of line shape here to fix the issue #17731.
             // In the document 'to' is specified before 'from', that is why width and height were calculated improperly.
             // WORDSNET-14928 Preserve vertices of the line to avoid inversion of the slope.
             // This code placed before detection of the shape type to avoid processing of the "line" type (o:spt="20").
@@ -789,7 +789,7 @@ namespace Aspose.Words.RW.Vml
             if (shape.RequiresBoundsRecalculation())
                 shape.UpdateSizeAndPosition();
 
-            // WORDSNET-22742 Deferred binding of the fill sources.
+            // FIX 22742. Deferred binding of the fill sources.
             // In case some bindings were unavailable at the time the markup was parsed.
             ResolveFillSources(context);
         }
@@ -860,7 +860,7 @@ namespace Aspose.Words.RW.Vml
             shape.Left = isInGroup ? left : ConvertUtilCore.TwipToPoint(left);
             shape.Top = isInGroup ? top : ConvertUtilCore.TwipToPoint(top);
 
-            // WORDSNET-4811 Safe set of shape of props.
+            // FIX 4811. Safe set of shape of props.
             int deltaW = toVal.X.Value - fromVal.X.Value;
             shape.SetWidthSafe(System.Math.Abs(isInGroup ? deltaW : ConvertUtilCore.TwipToPoint(deltaW)));
 
@@ -951,7 +951,7 @@ namespace Aspose.Words.RW.Vml
 
         private static int GetCoordinate(double pos, bool isInGroup)
         {
-            // WORDSNET-19773 Position of nested shape does not need the conversion to "twips".
+            // FIX 19773 - Position of nested shape does not need the conversion to "twips".
             return isInGroup ? MathUtil.CastDoubleToInt(pos) : ConvertUtilCore.PointToTwip(pos);
         }
 
@@ -1155,7 +1155,7 @@ namespace Aspose.Words.RW.Vml
                     // According to spec: "auto - Uses the order that the shapes appear in the page, bottom to top".
                     int zIndex = StringUtil.EqualsIgnoreCase(value, "auto")
                         ? 0
-                        // WORDSNET-22259 Resilient reading of Int64 values (truncating for a while).
+                        // FIX 22259. Resilient reading of Int64 values (truncating for a while).
                         : ZOrderUtil.TruncateLongToInt(FormatterPal.ParseInt64(value));
 
                     if (zIndex < 0)
@@ -1208,7 +1208,7 @@ namespace Aspose.Words.RW.Vml
                     break;
 
                 // These are available since Word 2007 and specify shape position and size in percent.
-                // WORDSNET-21025 MS Word ignores the decimal part of mso-XXX-percent values.
+                // FIX 21025. MS Word ignores the decimal part of mso-XXX-percent values.
                 case "mso-left-percent":
                     shape.SetShapeAttrInternal(ShapeAttr.LeftPercent, FormatterPal.XmlToInt(value));
                     break;
@@ -1313,7 +1313,7 @@ namespace Aspose.Words.RW.Vml
                         SetFixedAttribute(shape, ShapeAttr.LineOpacity, value);
                         break;
                     case "color":
-                        // WORDSNET-11252 Seems, MS Word reads this attribute, but does not write this again to stroke element upon resaving.
+                        // FIX 11252. Seems, MS Word reads this attribute, but does not write this again to stroke element upon resaving.
                         // Instead, it overrides 'strokecolor' attribute with this color.
                         shape.SetShapeAttrInternal(ShapeAttr.LineColor, VmlColor.VmlToColor(value));
                         break;
@@ -1491,7 +1491,7 @@ namespace Aspose.Words.RW.Vml
             {
                 string value = formulaParts[1];
 
-                // WORDSNET-10350 Value can be negative, so should check all integers, not only positive ones.
+                // FIX 10350. Value can be negative, so should check all integers, not only positive ones.
                 // This also done for all other formula Params below.
                 if (!FormatterPal.IsInteger(value))
                 {
@@ -1500,7 +1500,7 @@ namespace Aspose.Words.RW.Vml
                 }
                 else
                 {
-                    // WORDSNET-10350 MSW converts all values to the values in range 0-65535.
+                    // FIX 10350. MSW converts all values to the values in range 0-65535.
                     formula.Param1 = FormatterPal.XmlToIntAsUnsigned(value);
                 }
             }
@@ -1540,7 +1540,7 @@ namespace Aspose.Words.RW.Vml
 
         private static int GetRefOperand(string value)
         {
-            // WORDSNET-21467 Word ignores string case and reads both 'lineDrawn' and 'linedrawn'.
+            // FIX-21467. Word ignores string case and reads both 'lineDrawn' and 'linedrawn'.
             value = value.ToLower();
             switch (value)
             {
@@ -1608,7 +1608,7 @@ namespace Aspose.Words.RW.Vml
                         break;
                     case "extrusionok":
                     {
-                        // WORDSNET-22286 Resilent reading of non-standard boolean values as false.
+                        // FIX 22286. Resilent reading of non-standard boolean values as false.
                         SetBoolAttribute(shape, ShapeAttr.GeometryThreeDOK, value, false);
                         break;
                     }
@@ -2349,8 +2349,8 @@ namespace Aspose.Words.RW.Vml
             for (int i = 0; i < props.Length; i++)
                 nameValues[i] = VmlNameValue.FromString(props[i]);
 
-            // WORDSNET-10921 The problem occurred because there was empty entry in the props array.
-            // WORDSNET-13610 The problem is very similar to 10921, but in this case in props array there is invalid data.
+            // FIX 10921 - The problem occurred because there was empty entry in the props array.
+            // FIX 13610 - The problem is very similar to 10921, but in this case in props array there is invalid data.
             // In both cases final nameValues array can contain null entries. so to fix we need to remove null entries from array.
             return RemoveNullEntries(nameValues);
         }
@@ -2403,7 +2403,7 @@ namespace Aspose.Words.RW.Vml
         /// </summary>
         private static void SetShapeType(ShapeBase shape, string type)
         {
-            // WORDSNET-14341 It seems, MS Word recognizes "#imageNN" in type string as custom shape type.
+            // FIX 14341. It seems, MS Word recognizes "#imageNN" in type string as custom shape type.
             if (type.StartsWith("#image", StringComparison.Ordinal))
                 shape.SetShapeAttrInternal(ShapeAttr.ShapeType, ShapeType.CustomShape);
             else

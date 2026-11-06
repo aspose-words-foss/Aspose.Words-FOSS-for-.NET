@@ -166,7 +166,7 @@ namespace Aspose.Words
             {
                 WordAttrCollection revPr = revision.RevPr;
 
-                // WORDSNET-3081 If the style was applied during a formatting revision it looks like
+                // FIX 3081. If the style was applied during a formatting revision it looks like
                 // we should clear all existing attributes. Exclude special things like numbering revision.
                 if ((istdKey >= 0) && (revPr.GetDirectAttr(istdKey) != null) && (keysToPreserve != null))
                     Clear(keysToPreserve);

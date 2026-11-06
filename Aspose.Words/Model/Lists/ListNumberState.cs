@@ -131,7 +131,7 @@ namespace Aspose.Words.Lists
                 mNumbers[i] += delta;
             }
 
-            // WORDSNET-22207 Switch current numbers to new starting value from overridden formatting.
+            // FIX 22207 - Switch current numbers to new starting value from overridden formatting.
             if ((UsedLevels != 0) && (newLevel != CurrentLevel) && (list.Overrides.Count > 0))
                 mNumberOverridesState.UpdateNumbers(list, CurrentLevel, newLevel);
 
@@ -139,7 +139,7 @@ namespace Aspose.Words.Lists
             {
                 for (int i = newLevel + 1; i < mNumbers.Length; i++)
                 {
-                    // WORDSNET-16207 It seems Word gets RestartAfterLevel value from ListLevel
+                    // FIX 16207. It seems Word gets RestartAfterLevel value from ListLevel
                     // but not from override settings for a list level.
                     if (GetRestartAfterLevel(i) < newLevel)
                         continue;
@@ -163,7 +163,7 @@ namespace Aspose.Words.Lists
 
         private int GetNumberDeltaForMissingLabels(int restartAfterLevel, int currentLevel)
         {
-            // WORDSNET-6402 MS Word applies sequential numeration when level has 'RestartAfter' property explicitly set 'off'
+            // FIX 6402. MS Word applies sequential numeration when level has 'RestartAfter' property explicitly set 'off'
             // or no any levels of this list were used.
             if (UsedLevels == 0)
                 return 1;
@@ -173,7 +173,7 @@ namespace Aspose.Words.Lists
 
             for (int j = restartAfterLevel + 1; j < currentLevel; j++)
             {
-                // WORDSNET-24444 Skip counter increment when there is a label with level between "lvlRestart" and current level.
+                // FIX 24444. Skip counter increment when there is a label with level between "lvlRestart" and current level.
                 if (BitUtil.IsSetInt32(UsedLevels, 1 << j))
                     return 0;
             }

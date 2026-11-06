@@ -367,7 +367,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-19250Issues with PaperSize.Ledger and PaperSize.Quarto.
+        /// WORDSNET-19250 Issues with PaperSize.Ledger and PaperSize.Quarto.
         /// Paper sizes are incorrect. Corrected values for paper sizes.
         /// </summary>
         [TestCase(PaperSize.Ledger, 1224.0f, 792.0f)]
@@ -416,7 +416,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-870 TextColumns.SetCount does not work when setting count lesser than current.
+        /// Defect 870 (fixed) - TextColumns.SetCount does not work when setting count lesser than current.
         /// Forum thread: 'textcolumns count changes not working'
         /// https://www.aspose.com/Community/Forums/44376/ShowPost.aspx
         /// </summary>

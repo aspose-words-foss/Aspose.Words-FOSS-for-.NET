@@ -379,7 +379,7 @@ namespace Aspose.Words.Drawing.Core.Dml.Fills
         /// Gets gradient stops sorted by position.
         /// </summary>
         /// <remarks>
-        /// The gradient stops sorted by position are needed for Rendering. They were introduced per WORDSNET-9594
+        /// The gradient stops sorted by position are needed for Rendering. They were introduced per WORDSNET-9594.
         /// Initially, after the fix, all gradient stops were sorted. However, during implementation of WORDSNET-22003
         /// it was discovered that Word VBA uses original order to determine gradient styles and variants and as consequence
         /// the ForeColor and BackColor. In addition, Word seems always inserts new gradient stops at the very start of

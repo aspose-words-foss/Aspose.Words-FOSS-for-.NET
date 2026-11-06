@@ -35,7 +35,7 @@ namespace Aspose.Words.RW.Docx.Writer
             if (!StringUtil.HasChars(text))
                 return;
 
-            // TestFormFieldOldFormat2.doc contains runs with \x0001 character as text.
+            // FIX TestFormFieldOldFormat2.doc contains runs with \x0001 character as text.
             // MS Word writes this runs as the runs with no text.
             // I don't want to do the same because it does not make sense and will be inconsistent 
             // with our reader, which ignores runs with no text elements inside.
@@ -186,7 +186,7 @@ namespace Aspose.Words.RW.Docx.Writer
 
                             // BiDi control chars should be written as special
                             // tags ('w:dir' or 'w:bdo') outside of any 'w:r' element.
-                            // WORDSNET-18525 BiDi control char occurs at the beginning of "inline" node, so there is not an
+                            // FIX 18525 - BiDi control char occurs at the beginning of "inline" node, so there is not an
                             // appropriate start of run.
                             if (i > 0)
                                 WriteRunEnd(inline.RunPr);

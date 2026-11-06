@@ -71,7 +71,7 @@ namespace Aspose.Words.RW.Nrx.Writer
                     }
                     case TableAttr.HorizontalAlignment:
                     {
-                        // WORDSNET-6139 See "part 1 reference c059575_ISO_IEC_29500-1_2011 22.9.2.18 ST_XAlign (Horizontal Alignment Location)".
+                        // FIX 6139. See "part 1 reference c059575_ISO_IEC_29500-1_2011 22.9.2.18 ST_XAlign (Horizontal Alignment Location)".
                         // Acceptable values: center, inside, left, outside, right
                         HorizontalAlignment ha = (HorizontalAlignment)value;
                         if (ha != HorizontalAlignment.None)
@@ -80,7 +80,7 @@ namespace Aspose.Words.RW.Nrx.Writer
                     }
                     case TableAttr.VerticalAlignment:
                     {
-                        // WORDSNET-6139 See "part 1 reference c059575_ISO_IEC_29500-1_2011 22.9.2.20 ST_YAlign (Vertical Alignment Location)".
+                        // FIX 6139. See "part 1 reference c059575_ISO_IEC_29500-1_2011 22.9.2.20 ST_YAlign (Vertical Alignment Location)".
                         // Acceptable values: bottom, center, inline, inside, outside, top.
                         VerticalAlignment va = (VerticalAlignment)value;
                         if (va != VerticalAlignment.None)
@@ -88,11 +88,11 @@ namespace Aspose.Words.RW.Nrx.Writer
                         break;
                     }
                     case TableAttr.FrameLeft:
-                        // WORDSNET-3623 See test remarks.
+                        // FIX 3623. See test remarks.
                         wX = FormatterPal.IntToXml((int)value + 1);
                         break;
                     case TableAttr.FrameTop:
-                        // WORDSNET-3623 See test remarks.
+                        // FIX 3623. See test remarks.
                         wY = FormatterPal.IntToXml((int)value + 1);
                         break;
                     case TableAttr.AllowOverlap:

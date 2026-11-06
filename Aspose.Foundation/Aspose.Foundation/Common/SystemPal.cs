@@ -128,7 +128,7 @@ namespace Aspose.Common
                     GetFontFilesForKey(fileNames, fontsKey, windowsFontsFolder);
                 }
 
-                // WORDSNET-19531 On Win10 MW also uses current user registry for fonts.
+                // FIX 19531: On Win10 MW also uses current user registry for fonts.
                 using (RegistryKey fontsKey =
                     Registry.CurrentUser.OpenSubKey(@"SOFTWARE\Microsoft\Windows NT\CurrentVersion\Fonts", false))
                 {

@@ -527,7 +527,7 @@ namespace Aspose.Tests.Pal
         }
 
         /// <summary>
-        /// WORDSJAVA-946 - Charts in Docx xml markup: roundtrip of number with big precision in scientific format.
+        /// WORDSJAVA-946 Charts in Docx xml markup: roundtrip of number with big precision in scientific format.
         /// Check bugfix in NumberFormatter
         /// </summary>
         [Test]

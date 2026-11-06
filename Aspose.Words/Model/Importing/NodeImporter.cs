@@ -405,7 +405,7 @@ namespace Aspose.Words
 
             if (srcListId == 0)
             {
-                // WORDSNET-24305 Check that when there is no list defined in direct paragraph`s attributes,
+                // FIX 24305. Check that when there is no list defined in direct paragraph`s attributes,
                 // but its style is numbered, then corresponding style's list level refers to this style.
                 // Otherwise, Word does not show numbering at all and thus forced to set numbering properties
                 // into the direct paragraph's attributes.
@@ -417,7 +417,7 @@ namespace Aspose.Words
                     if (dstList == null)
                         return;
 
-                    // WORDSNET-25249 Consider inherited listLevel.
+                    // FIX 25249. Consider inherited listLevel.
                     object levelObj = dstStyle.GetParaAttr(ParaAttr.ListLevel, RevisionsView.Final);
                     if (levelObj == null)
                         return;
@@ -588,7 +588,7 @@ namespace Aspose.Words
 
                 if (mImportedShapes[dstShapeId] != null)
                 {
-                    // WORDSNET-6171 Source document has non unique shape Ids.
+                    // FIX 6171. Source document has non unique shape Ids.
                     // This is not a problem till it's not linked textbox. In this case textbox link can be lost.
                     // We should warn customer about this but I'm not sure about runtime warning.
 
@@ -601,7 +601,7 @@ namespace Aspose.Words
                 }
             }
 
-            // WORDSNET-23458 Seems Word always makes imported ZOrders greater, than any of the destination ZOrders.
+            // FIX 23458. Seems Word always makes imported ZOrders greater, than any of the destination ZOrders.
             object zOrder = dstShape.ShapePr[ShapeAttr.ZOrder];
             if (zOrder != null)
                 dstShape.ZOrder = MaxDstZOrder + (int)zOrder;
@@ -678,7 +678,7 @@ namespace Aspose.Words
                     }
             }
 
-            // WORDSNET-22479 Resolve theme colors. Actually, this should be done for all colors in shape,
+            // FIX 22479. Resolve theme colors. Actually, this should be done for all colors in shape,
             // but at the moment it is only done for colors of the shape fills.
             // WORDSNET-28610 Added resolving theme colors for shape Outline.
             if (mIsApplyFormattingDifference && (dstDml.DmlShape != null))
@@ -782,12 +782,12 @@ namespace Aspose.Words
                 ImportStyleUseDestinationMode(srcRevPr, dstRevPr, FontAttr.Istd);
             }
 
-            // WORDSNET-13302 Word removes paragraph break properties equal to its style
+            // FIX 13302. Word removes paragraph break properties equal to its style
             // properties upon importing with UseDestinationStyles option.
             if (mContext.ImportFormatMode == ImportFormatMode.UseDestinationStyles)
                 dstBreakRunPr.RemoveEquals(srcPara.ParagraphStyle.RunPr);
 
-            // WORDSNET-24437 Word always sets direct relative horizontal position into a non-empty Frame.
+            // FIX 24437. Word always sets direct relative horizontal position into a non-empty Frame.
             if (dstParaPr.HasFrameAttributes && !dstParaPr.HasFrameRelativeHorizontalPosition)
             {
                 dstParaPr[ParaAttr.FrameRelativeHorizontalPosition] =
@@ -1123,7 +1123,7 @@ namespace Aspose.Words
             {
                 ImportFormatMode originalFormatMode = mContext.ImportFormatMode;
                 // Force to import with UseDestinationStyles mode.
-                // WORDSNET-19268 The new option is introduced that allows to copy styles in KeepSourceFormatting mode.
+                // FIX 19268. The new option is introduced that allows to copy styles in KeepSourceFormatting mode.
                 // In this case we should not force UseDestinationStyles mode.
                 if ((mContext.ImportFormatMode == ImportFormatMode.KeepSourceFormatting) &&
                     !mContext.ImportFormatOptions.ForceCopyStyles)
@@ -1134,7 +1134,7 @@ namespace Aspose.Words
                 Style dstStyle = mContext.DstStyles.ImportStyle(mContext, srcStyle);
 
                 // No need to set istd explicitly for Normal as it is topmost base style.
-                // WORDSNET-21101 Should check destination style identifier instead of source one.
+                // FIX 21101. Should check destination style identifier instead of source one.
                 if (dstStyle.StyleIdentifier == StyleIdentifier.Normal)
                     dstAttrs.Remove(istdKey);
                 else
@@ -1298,10 +1298,10 @@ namespace Aspose.Words
             Story parentStory = para.ParentStory;
 
             // Paragraph is not inside Body (only when importing entire document),
-            // WORDSNET-19796 OR when importing entire sections as well.
+            // FIX 19796. OR when importing entire sections as well.
             bool isDocumentLevelImport = (mContext.TopmostNode.NodeType == NodeType.Document) || (mContext.TopmostNode.NodeType == NodeType.Section);
 
-            // WORDSNET-20376 Word behavior is different for header/footers and body.
+            // FIX 20376. Word behavior is different for header/footers and body.
             // Behavior is not to apply formatting difference for headers and footers
             // the IgnoreHeaderFooter option has been added to control that.
             // True is default, this mimics Word behavior and do not apply difference.
@@ -1326,7 +1326,7 @@ namespace Aspose.Words
                     return false;
 
                 // Paragraph is inside Shape.
-                // WORDSNET-18202 Ignore text boxes on option.
+                // FIX 18202. Ignore text boxes on option.
                 if (para.IsInShape && IsIgnoreParaInTextBox(para))
                     return false;
             }
@@ -1372,7 +1372,7 @@ namespace Aspose.Words
 
             foreach (FontInfo fontInfo in fontInfos)
             {
-                // WORDSNET-25387 Check font alternative name is not empty.
+                // FIX 25387. Check font alternative name is not empty.
                 if ((fontName.Name == fontInfo.Name) &&
                     (fontInfo.AltName.Length != 0) && StringUtil.ContainsOnlyAscii(fontInfo.AltName))
                 {
@@ -1404,11 +1404,11 @@ namespace Aspose.Words
             Theme srcTheme = mContext.SrcDoc.GetThemeInternal();
             Theme dstTheme = mContext.DstDoc.GetThemeInternal();
 
-            // WORDSNET-23703 Resolve themes in defaults before comparison.
+            // FIX 23703 Resolve themes in defaults before comparison.
             Theme.Apply(srcTheme, srcStyles.DefaultRunPr);
             Theme.Apply(dstTheme, dstStyles.DefaultRunPr);
 
-            // WORDSNET-25032 Bring font names to Ascii strings before comparison.
+            // FIX 25032 Bring font names to Ascii strings before comparison.
             ReplaceWithAsciiFontNames(srcStyles.DefaultRunPr, mContext.SrcDoc.FontInfos);
             ReplaceWithAsciiFontNames(dstStyles.DefaultRunPr, mContext.DstDoc.FontInfos);
 
@@ -1440,7 +1440,7 @@ namespace Aspose.Words
                         RunPr srcExpandedRunPr = srcStyle.GetExpandedRunPr(runPrExpandFlags);
                         RunPr dstExpandedRunPr = dstStyle.GetExpandedRunPr(runPrExpandFlags);
 
-                        // WORDSNET-23703 Apply themes before comparison.
+                        // FIX 23703 Apply themes before comparison.
                         Theme.Apply(srcTheme, srcExpandedRunPr);
                         Theme.Apply(dstTheme, dstExpandedRunPr);
                         if (!srcExpandedRunPr.Equals(dstExpandedRunPr, Style.ComparisonIgnorableKeys))
@@ -1453,7 +1453,7 @@ namespace Aspose.Words
                             if (!srcExpandedParaPr.Equals(dstExpandedParaPr, Style.ComparisonIgnorableKeys))
                                 return false;
 
-                            // WORDSNET-19316 Check also lists formatting of the styles.
+                            // FIX 19316 Check also lists formatting of the styles.
                             List srcList = srcStyle.GetListInternal();
                             List dstList = dstStyle.GetListInternal();
 
@@ -1491,7 +1491,7 @@ namespace Aspose.Words
             if (ArgumentUtil.BothAreNull(srcList, dstList))
                 return true;
 
-            // WORDSNET-19275 Compare list formatting only for list with the same ids.
+            // FIX 19275. Compare list formatting only for list with the same ids.
             if (srcList.ListId != dstList.ListId && !mContext.ImportFormatOptions.KeepSourceNumbering)
                return true;
 
@@ -1680,7 +1680,7 @@ namespace Aspose.Words
                     // WORDSNET-26114 Compare case insensitive.
                     mBookmarkNamesCache = new CaseInsensitiveHashSet();
 
-                    // WORDSNET-25817 Improved bookmark handling.
+                    // FIX 25817. Improved bookmark handling.
                     Dictionary<string, BookmarkEnd> bookmarkEnds = new Dictionary<string, BookmarkEnd>();
                     foreach(BookmarkEnd bookmarkEnd in mContext.DstDoc.GetChildNodes(NodeType.BookmarkEnd, true))
                         bookmarkEnds[bookmarkEnd.Name] = bookmarkEnd;

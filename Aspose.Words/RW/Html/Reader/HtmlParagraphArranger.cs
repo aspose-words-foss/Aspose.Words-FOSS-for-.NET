@@ -113,7 +113,7 @@ namespace Aspose.Words.RW.Html.Reader
             {
                 //Do that if some text wasn't already read
                 mBuilder.ParagraphFormat.ListId = oldListId;
-                // WORDSNET-7191 <p> inside <li> which is nested in a <ol> is imported incorrectly.
+                // FIX 7191 - <p> inside <li> which is nested in a <ol> is imported incorrectly.
                 // Restore paragraph list level to avoid this issue.
                 if (oldListLevel != null)
                     mBuilder.ParagraphFormat.ListLevel = oldListLevel.LevelNumber;

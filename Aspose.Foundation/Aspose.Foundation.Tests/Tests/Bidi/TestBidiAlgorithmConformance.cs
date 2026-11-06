@@ -165,7 +165,7 @@ namespace Aspose.Tests.Bidi
         {
             List<BidiUcdTestCase> result = new List<BidiUcdTestCase>();
 
-            using (StreamReader testFile = new StreamReader(TestFxUtil.BuildTestFileName(@"NBidi\BidiTest.txt")))
+            using (StreamReader testFile = new StreamReader(TestFxUtil.BuildTestFileName(@"Bidi\BidiTest.txt")))
             {
                 int[] levels = new int[0];
 
@@ -344,7 +344,7 @@ namespace Aspose.Tests.Bidi
                 {
                     if (runText.Length > 0)
                     {
-                        result.Add(new BidiRun(runText.ToString(), runLevel, 0));
+                        result.Add(new BidiRun(runText.ToString(), runLevel));
                     }
                     runLevel = currentLevel;
                     runText.Length = 0;

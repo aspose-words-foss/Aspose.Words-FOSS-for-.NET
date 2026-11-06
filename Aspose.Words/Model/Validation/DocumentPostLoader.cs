@@ -35,7 +35,7 @@ namespace Aspose.Words.Validation
         {
             mLoadOptions = loadOptions;
 
-            // WORDSNET-16401 The language preferences are introduced to set up initial locales.
+            // FIX 16401 The language preferences are introduced to set up initial locales.
             ApplyLanguagePreferences(doc);
 
             mProgressProcessor = (loadOptions.LoadFormat != LoadFormat.Pdf) && (detectedFormat != LoadFormat.Pdf)
@@ -343,7 +343,7 @@ namespace Aspose.Words.Validation
             if (StringUtil.HasChars(progId) || (oleObject == null))
                 return;
 
-            // WORDSNET-18205 Try to obtain missing "ProgId" from the OLE data.
+            // FIX 18205 Try to obtain missing "ProgId" from the OLE data.
             CompObjStream compObj = CompObjStream.Read(oleObject.Data);
 
             if (compObj != null && StringUtil.HasChars(compObj.ProgId))
@@ -352,7 +352,7 @@ namespace Aspose.Words.Validation
 
         private void ConvertOleObjectWithoutDataIntoImage(Shape shape)
         {
-            // WORDSNET-21788 Avoid caching OLE package while calculating OLE object type.
+            // FIX 21788 Avoid caching OLE package while calculating OLE object type.
             if (!shape.IsOle)
                 return;
 
@@ -363,7 +363,7 @@ namespace Aspose.Words.Validation
             {
                 case OleObjectType.Embedded:
                 case OleObjectType.Control:
-                // WORDSNET-3466 There is an embedded OLE object in the document but it has no data.
+                    // FIX 3466 There is an embedded OLE object in the document but it has no data.
                     // We fix it by turning the object into a simple image.
                     // This is what MS Word does when working with WordML anyway.
                         WarnUnexpected(WarningStrings.EmbeddedOleWithoutData);
@@ -384,14 +384,14 @@ namespace Aspose.Words.Validation
             {
                 if (MathUtil.IsZero(shape.Width) && MathUtil.IsZero(shape.Height))
                 {
-                    // WORDSNET-11685 This seems to be the value that MS Word uses when image shape size is zero.
+                    // FIX 11685 - This seems to be the value that MS Word uses when image shape size is zero.
                     WarnUnexpected(WarningStrings.ZeroShapeSize);
 
                     shape.SetWidthSafe(Shape.DefaultShapeSize);
                     shape.SetHeightSafe(Shape.DefaultShapeSize);
                 }
 
-                // WORDSNET-21857 Word uses different sizes when width is absent and when width is zero.
+                // FIX 21857. Word uses different sizes when width is absent and when width is zero.
                 if (!shape.ShapePr.Contains(ShapeAttr.Width))
                     shape.SetWidthSafe(Shape.InvalidShapeSizeDefault);
 
@@ -409,7 +409,7 @@ namespace Aspose.Words.Validation
                 if (cell.CellPr == null)
                     cell.CellPr = new CellPr();
 
-                // WORDSNET-5164 RK Zero widths in normal non-merged cell are bad for us, correct them.
+                // FIX 5164 RK Zero widths in normal non-merged cell are bad for us, correct them.
                 cell.CellPr.ValidateWidth();
             }
 
@@ -433,7 +433,7 @@ namespace Aspose.Words.Validation
             if(mLoadOptions.UpdateCharacterUnits)
                 mUnitConverter.VisitParagraphStart(para);
 
-            // WORDSNET-11324 List level exceed maximum allowed.
+            // FIX 11324. List level exceed maximum allowed.
             if (para.ParaPr.ListLevel > ListLevel.MaxLevels)
             {
                 para.ParaPr.SetAttr(ParaAttr.ListId, 0);
@@ -455,14 +455,14 @@ namespace Aspose.Words.Validation
         /// </summary>
         private static void ValidateParagraphStyle(Style style, Paragraph para)
         {
-            // WORDSNET-11034 Remove reference to style if style is a character style.
+            // FIX 11034. Remove reference to style if style is a character style.
             if (style.Type == StyleType.Character)
             {
                 para.ParaPr.Remove(ParaAttr.Istd);
             }
             else if (style.IsHeading)
             {
-                // WORDSNET-19542 Mimic the Word behavior for paragraphs formatted with a "Heading" style and outline level.
+                // FIX 19542. Mimic the Word behavior for paragraphs formatted with a "Heading" style and outline level.
                 FixUpParagraphOutlineLevel(para, style);
             }
         }
@@ -508,7 +508,7 @@ namespace Aspose.Words.Validation
                 if (isAccepted)
                     return true;
 
-                // WORDSNET-5720 Seems to be another variation of "dead" revision.
+                // FIX 5720. Seems to be another variation of "dead" revision.
                 // ParaPr.NumberRevision.IsInserted = true - this is insertion of list.
                 // ParaPr.NumberRevision.WasNumbered = false - was not numbered before.
                 // para.IsListItem = false - but currently it's not list item.
@@ -537,10 +537,10 @@ namespace Aspose.Words.Validation
 
             if (mLoadOptions.UpdateXmlMapping)
             {
-                // WORDSNET-18112 Update SDT bound content.
+                // FIX 18112. Update SDT bound content.
                 if (sdt.XmlMapping.ChecksumNotEqual(mXmlMappingContext))
                 {
-                    // WORDSNET-16209 Do not update SDT marked for deletion.
+                    // FIX 16209 Do not update SDT marked for deletion.
                 if (((ITrackableNode)sdt).DeleteRevision == null)
                     sdt.XmlMapping.UpdateContent(mXmlMappingContext);
             }
@@ -643,7 +643,7 @@ namespace Aspose.Words.Validation
 
         public override VisitorAction VisitTableStart(Table table)
         {
-            // WORDSNET-23913 Remove empty rows.
+            // FIX 23913. Remove empty rows.
             List<Row> rows = table.Rows.ToList<Row>();
             foreach(Row row in rows)
             {
@@ -695,7 +695,7 @@ namespace Aspose.Words.Validation
                     {
                         // Now the grid can be updated for the merged table.
 
-                        // WORDSNET-21928 remove unneeded gridBefore/widthBefore.
+                        // WORDSNET-21928: remove unneeded gridBefore/widthBefore.
                         // Ideally that should be done by table grid calculation below,
                         // but currently it does not yet handle tables with gridBefore.
                         bool isMergedTable = (table != combinedTable);
@@ -728,7 +728,7 @@ namespace Aspose.Words.Validation
         /// to indicate cells missing before the first row cell. If they are the same for all rows, then every row starts
         /// from the same column and the attributes are not needed.
         /// It seems, WPS Office can generate documents with tables having the same gridBefore/widthBefore for all rows for some reason.
-        /// Removing them fixes WORDSNET-21928 and WORDSNET-21935
+        /// Removing them fixes WORDSNET-21928 and WORDSNET-21935.
         /// It would be best to handle the situation during grid calculation,
         /// but tables with gridBefore are not handled by the new algorithm yet.
         /// </remarks>
@@ -827,7 +827,7 @@ namespace Aspose.Words.Validation
 
         public override VisitorAction VisitRowStart(Row row)
         {
-            // WORDSNET-12368 Should verify that style type is 'Table'.
+            // FIX 12368. Should verify that style type is 'Table'.
             // We do this check here as well as in DocumentValidator because some of operations
             // can be performed before DocumentValidator is invoked. For example,
             // document comparison has thrown an exception before this fix.

@@ -30,7 +30,7 @@ namespace Aspose.Words.Validation
             {
                 string text = run.Text;
 
-                // WORDSNET-19668 Try to get information about the surrogate char, which is an emoji.
+                // FIX 19668. Try to get information about the surrogate char, which is an emoji.
                 CharacterInfo thisInfo = TryGetSurrogateCharacterInfo(run, i);
                 bool surrogate = thisInfo != null;
 
@@ -67,7 +67,7 @@ namespace Aspose.Words.Validation
 
             if (charInfo.SetComplexScript)
             {
-                // WORDSNET-16910 Update size and formatting, when the "ComplexScript" attribute is not set.
+                // FIX 16910 - Update size and formatting, when the "ComplexScript" attribute is not set.
                 if (!isComplexScript)
                     UpdateComplexScriptFormatting(run);
 
@@ -86,7 +86,7 @@ namespace Aspose.Words.Validation
 
             // First try to get information from FontInfo.Signature to know whether font has this character.
             char ch = run.Text[0];
-            // WORDSNET-17046 Use appropriate font name depending on original value of the "ComplexScript" flag.
+            // FIX 17046 - Use appropriate font name depending on original value of the "ComplexScript" flag.
             string effectiveFontName = isComplexScript ? run.Font.NameBi : run.Font.Name;
             FontInfo info = run.Document.FontInfos[effectiveFontName];
 
@@ -201,7 +201,7 @@ namespace Aspose.Words.Validation
                 new CharacterInfo(0x16A0, 0x16FF, Language.LanguageNotSet, "Segoe UI Historic", false), // Runic
                 new CharacterInfo(0x1780, 0x17FF, Language.LanguageNotSet, "DaunPenh", false),
 
-                // WORDSNET-16856 It's a range with a single symbol. Mimic MSW for Mac. 
+                // FIX 16856. It's a range with a single symbol. Mimic MSW for Mac. 
                 new CharacterInfo(0x2060, 0x2060, Language.LanguageNotSet, "Segoe UI Symbol", false),
             };
         }

@@ -369,13 +369,13 @@ namespace Aspose.Words.Fields
         }
 
         /// <summary>
-        /// Returns object implementing <see cref="IBidiParagraphLevelOverride"/> interface to use in field result
-        /// forming routines when <see cref="FieldOptions.IsBidiTextSupportedOnUpdate"/> is set to true.
+        /// Returns the direction of the paragraphs of the field result, used by field result forming routines
+        /// when <see cref="FieldOptions.IsBidiTextSupportedOnUpdate"/> is set to true.
+        /// <c>true</c> - right-to-left (RTL), <c>false</c> - left-to-right (LTR).
         /// </summary>
-        internal virtual IBidiParagraphLevelOverride GetBidiParagraphLevelOverride()
+        internal virtual bool IsRtlResultParagraph()
         {
-            bool resolvedBidi = GetBidiEmbeddingLevel();
-            return ConstantBidiParagraphLevelOverride.GetInstance(resolvedBidi);
+            return GetBidiEmbeddingLevel();
         }
 
         private bool GetBidiEmbeddingLevel()
@@ -384,7 +384,7 @@ namespace Aspose.Words.Fields
             // Code snippet for BIDI resolving below is copied from the last version of FieldUpdateCleanupActionMergeTextField
             // class, which is removed for now. However, this code seems to be error prone in case of AttrBoolEx.Same.
             // But there's no more suitable options, so leave as it is.
-            // WORDSNET-8416 Some fields use the parent paragraph's BIDI attribute in this case.
+            // FIX 8416. Some fields use the parent paragraph's BIDI attribute in this case.
             switch (Type)
             {
                 case FieldType.FieldPage:

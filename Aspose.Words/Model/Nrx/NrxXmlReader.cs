@@ -471,7 +471,7 @@ namespace Aspose.Words.Nrx
             // So, correct the type if needed.
             // WORDSNET-13442 In case when length value contains universal measure unit and type of measure unit is "nil"
             // then length can not be ignored, so type "nil"(0) updated to points (after re-savings MSW store length in points).
-            // WORDSNET-19279 If the type is missing, then the type is a points.
+            // FIX 19279. If the type is missing, then the type is a points.
             if (isPercentage)
                 type = PreferredWidthType.Percent;
             else if (!hasType || (isUniversalMeasure && ((type == PreferredWidthType.Percent) || (type == 0))))
@@ -513,7 +513,7 @@ namespace Aspose.Words.Nrx
         /// Instead use <see cref="ReadAttributeAsEmus"/>, <see cref="ReadValAsTwips"/> and <see cref="ReadValAsHalfPoints"/>
         /// to read measures from OOXML data.
         /// </summary>
-        /// <remarks>WORDSNET-10435 Returns double instead of float, as it can be a very large values.</remarks>
+        /// <remarks>FIX 10435. Returns double instead of float, as it can be a very large values.</remarks>
         internal static double ConvertUniversalMeasure(string value, NrxUnit targetUnit,
             OoxmlComplianceInfo complianceInfo)
         {
@@ -560,14 +560,14 @@ namespace Aspose.Words.Nrx
                 if (Double.IsNaN(numericVal))
                     return Double.NaN;
 
-                // WORDSNET-11357 Should truncate values that have not units part.
+                // FIX 11357. Should truncate values that have not units part.
                 if (!valueHasUnitsPart)
                     numericVal = MathUtil.CastDoubleToInt(numericVal);
 
                 NrxUnit sourceUnit = UnitFromString(
                     value.Substring(splitIndex + 1, value.Length - splitIndex - 1), targetUnit);
 
-                // WORDSNET-25829 Read zero value in case of invalid measurement.
+                // FIX 25829. Read zero value in case of invalid measurement.
                 if (sourceUnit == NrxUnit.None)
                     result = 0;
                 else

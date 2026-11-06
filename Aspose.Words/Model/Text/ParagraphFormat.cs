@@ -355,7 +355,7 @@ namespace Aspose.Words
             get { return ConvertUtilCore.TwipToPoint((int)mParent.FetchParaAttr(ParaAttr.SpaceAfter)); }
             set
             {
-                // WORDSNET-19480 Added validation.
+                // FIX 19480. Added validation.
                 ArgumentUtil.ValidateRange(value, 0, 0, 1584, 1584, true, "SpaceAfter");
 
                 mParent.RemoveParaAttr(ParaAttr.SpaceAfterUnits);

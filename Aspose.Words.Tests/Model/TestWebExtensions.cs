@@ -27,7 +27,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Related to WORDSNET-18681
+        /// Related to WORDSNET-18681.
         /// Checks that client can not add empty item to task pane collection.
         /// </summary>
         [Test]
@@ -39,7 +39,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Related to WORDSNET-18681
+        /// Related to WORDSNET-18681.
         /// Checks that client can not add empty item to bindings collection.
         /// </summary>
         [Test]
@@ -51,7 +51,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Related to WORDSNET-18681
+        /// Related to WORDSNET-18681.
         /// Checks that client can not add empty item to properties collection.
         /// </summary>
         [Test]
@@ -63,7 +63,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Related to WORDSNET-18681
+        /// Related to WORDSNET-18681.
         /// Checks that client can not add empty item to references collection.
         /// </summary>
         [Test]

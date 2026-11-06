@@ -60,7 +60,7 @@ namespace Aspose.Words.RW.Docx.Reader
 
             // If Custom XML Data does not have a corresponding Custom XML Data Properties part it is an invalid document I suppose.
             // In this case let's just skip this data part.
-            // AM. We should read such parts anyway. See WORDSNET-3913
+            // AM. We should read such parts anyway. See WORDSNET-3913.
             if (opcPropsPart == null)
             {
                 // andrnosk: WORDSNET-6369 Make sure warningCallback is not null.

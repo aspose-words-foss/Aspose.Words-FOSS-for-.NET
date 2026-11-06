@@ -153,14 +153,14 @@ namespace Aspose.Words.Markup
                 ? repeatingSection.XmlMapping.MappedNodesCount
                 : 0;
 
-            // WORDSNET-16155 AW must not remove repeating sections, when document contains invalid XPath in SDT.
+            // FIX 16155. AW must not remove repeating sections, when document contains invalid XPath in SDT.
             // Don't analyze nested sections, at this case order of sections can be wrong (see TestJira16155).
             if (dataItemCount == 0)
                 return;
 
             CompositeNode parentNode = repeatingSection;
 
-            // WORDSNET-24905 RepeatingSectionItem is not immediate child of RepeatingSection.
+            // FIX 24905. RepeatingSectionItem is not immediate child of RepeatingSection.
             if ((repeatingSection.FirstChild != null) && (repeatingSection.FirstChild.NodeType == NodeType.Table))
                 parentNode = ((CompositeNode)repeatingSection.FirstChild);
 
@@ -344,7 +344,7 @@ namespace Aspose.Words.Markup
                 }
                 else
                 {
-                    // WORDSNET-12206 If XPath has no node index, add it
+                    // FIX 12206 - If XPath has no node index, add it
                     if (childXPath.Length >= rootXPath.Length &&
                         StringUtil.EqualsIgnoreCase(childXPath.Substring(0, rootXPath.Length), rootXPath) &&
                         (childXPath.Length == rootXPath.Length || childXPath[rootXPath.Length] == '/'))

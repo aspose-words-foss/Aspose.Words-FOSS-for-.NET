@@ -32,7 +32,7 @@ namespace Aspose.Words.Markup
         /// Initializes a new instance of this class.
         /// </summary>
         /// <remarks>
-        /// WORDSNET-24793 Allows to create list item with empty value string.
+        /// FIX 24793. Allows to create list item with empty value string.
         /// Don't want to make this public for a while, used for roundtrip only.
         /// </remarks>
         internal SdtListItem()
@@ -51,7 +51,7 @@ namespace Aspose.Words.Markup
         /// <para>Cannot be <c>null</c> and cannot be an empty string.</para>
         /// </remarks>
         /// <dev>
-        /// WORDSNET-24793 In conjunction with parameterless ctor internal setter allows to create empty value item.
+        /// FIX 24793. In conjunction with parameterless ctor internal setter allows to create empty value item.
         /// </dev>
         public string DisplayText
         {

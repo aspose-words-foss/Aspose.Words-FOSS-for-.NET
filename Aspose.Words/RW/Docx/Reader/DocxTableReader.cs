@@ -24,7 +24,7 @@ namespace Aspose.Words.RW.Docx.Reader
             reader.AddAndPushContainer(new Table(reader.Document));
 
             TablePr tablePr = new TablePr();
-            // WORDSNET-9225 This property should be 'true' by default.
+            // WORDSNET-9225. This property should be 'true' by default.
             tablePr.AllowAutoFit = true;
 
             Table table = (Table)reader.CurContainer;
@@ -123,7 +123,7 @@ namespace Aspose.Words.RW.Docx.Reader
                     DocxCustomXmlMarkupReader customXmlReader = DocxReaderFactory.CreateRowLevelCustomXmlReader(tablePr);
                     customXmlReader.Read(reader);
 
-                    // WORDSNET-18395 If a table contains an empty customXml element on row level, MS Word divides the table
+                    // FIX 18395. If a table contains an empty customXml element on row level, MS Word divides the table
                     // into two ones and inserts a paragraph between.
                     if ((container == reader.CurContainer) && (childCount == container.Count))
                     {

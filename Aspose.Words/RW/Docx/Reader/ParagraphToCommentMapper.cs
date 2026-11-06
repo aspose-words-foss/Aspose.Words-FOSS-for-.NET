@@ -128,7 +128,7 @@ namespace Aspose.Words.RW.Docx.Reader
         /// </summary>
         internal void MapParaIdAndParentParaId(int paraId, int paraIdParent, bool done)
         {
-            // WORDSNET-24514 Use last "CommentEx" occurrence from the sequence.
+            // FIX 24514. Use last "CommentEx" occurrence from the sequence.
             ParaIdToCommentEx[paraId] = new CommentEx(paraIdParent, done);
         }
 

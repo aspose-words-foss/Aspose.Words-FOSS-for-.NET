@@ -63,7 +63,7 @@ namespace Aspose.Words.RW.Markdown.Writer
         {
             IsFieldResult = true;
 
-            // WORDSNET-23165 By default, lets ignore text in FieldCode part.
+            // FIX 23165 By default, lets ignore text in FieldCode part.
             mFieldResult.Clear();
         }
 

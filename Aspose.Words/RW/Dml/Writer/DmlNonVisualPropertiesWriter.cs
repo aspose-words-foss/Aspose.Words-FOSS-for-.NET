@@ -136,7 +136,7 @@ namespace Aspose.Words.RW.Dml.Writer
 
             DmlExtensionListWriter.Write(cNvPr.Extensions, writer);
 
-            // WORDSNET-17029 Write namespaces to preserve links between shapes.
+            // FIX - 17029 - Write namespaces to preserve links between shapes.
             if (cNvPr.ConnectionStart != null)
                 WriteShapeConnectionsAttributes(builder, "a:stCxn", cNvPr.ConnectionStart);
             if (cNvPr.ConnectionEnd != null)

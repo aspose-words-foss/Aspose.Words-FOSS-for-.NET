@@ -986,7 +986,7 @@ namespace Aspose.Words.Fields
                         ProcessNodeRange(builder, fakeResult);
                         break;
                     case FieldType.FieldEquation:
-                        // WORDSNET-22098 Append any nested EQ field codes recursively and then convert them to OfficeMath as single field code.
+                        // WORDSNET-22098: Append any nested EQ field codes recursively and then convert them to OfficeMath as single field code.
                         builder.AppendInternal(Parse(fieldStart.GetField()));
                         break;
                     default:

@@ -764,7 +764,7 @@ namespace Aspose.Words
             int colBandSize = (TablePr.StyleColBandSize > 0) ? TablePr.StyleColBandSize : 1;
 
             // Table has first row/column only if table style specifies conditional formatting for the first row.
-            // WORDSNET-20751, 21796. MS Word excludes rows marked as repeated on every new page (hasHeadingRow) from banding
+            // FIX 20751, 21796. MS Word excludes rows marked as repeated on every new page (hasHeadingRow) from banding
             // regardless of whether the First Row conditional style is enabled or not. Do the same.
             bool hasFirstRow = (isApplyFirstRow || hasHeadingRow) &&
                 ConditionalStyles.ContainsTableStyleOverride(TableStyleOverrideType.FirstRow);
@@ -774,7 +774,7 @@ namespace Aspose.Words
             bool isOddRowBand = false, isOddColBand = false;
             TableStyleOverrideType conditionalStyleType = conditionalStyle.OverrideType;
 
-            // WORDSNET-15746 Skip calculation of indexes of row and cell to avoid affect to performance.
+            // FIX 15746 - Skip calculation of indexes of row and cell to avoid affect to performance.
             switch (conditionalStyleType)
             {
                 case TableStyleOverrideType.OddRowBanding:

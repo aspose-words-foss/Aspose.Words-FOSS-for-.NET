@@ -97,7 +97,7 @@ namespace Aspose.Words.Drawing
             double tolerance = ConvertUtilCore.MmToPoint(1); // 1 mm
             bool isOutsideMargins = ps.ContentLeft - leftOnPage > tolerance || ps.ContentTop - topOnPage > tolerance;
 
-            // WORDSNET-12462 If a shape is placed inside page margins, scale it to be inside them,
+            // FIX 12462. If a shape is placed inside page margins, scale it to be inside them,
             // if a shape is placed outside page margins, scale it to be inside page.
             double allowedWidth = isOutsideMargins ? ps.PageWidth - leftOnPage : ps.ContentRight - leftOnPage;
             double allowedHeight = isOutsideMargins ? ps.PageHeight - topOnPage : ps.ContentBottom - topOnPage;
@@ -180,7 +180,7 @@ namespace Aspose.Words.Drawing
             if ((width > 0) && (height > 0))
                 return false;
 
-            // WORDSNET-21405 Requires scaling if the container is a textbox.
+            // FIX 21405. Requires scaling if the container is a textbox.
             Shape parentShape = shape.GetAncestor(NodeType.Shape) as Shape;
             if ((parentShape != null) && parentShape.IsTextBox)
                 return true;
@@ -194,7 +194,7 @@ namespace Aspose.Words.Drawing
                 Cell parentCell = (Cell)shape.GetAncestor(NodeType.Cell);
                 if (IsExceedsMaxShapeSize(imageSize))
                 {
-                    // WORDSNET-20267 If table width is Auto then there is no container width to scale.
+                    // FIX 20267. If table width is Auto then there is no container width to scale.
                     if ((parentCell == null) || !parentCell.ParentTable.AllowAutoFit)
                         scaleRequired = true;
                 }
@@ -213,9 +213,9 @@ namespace Aspose.Words.Drawing
                     }
                     else
                     {
-                        // WORDSNET-10718 MS Word scales large images to fit on page.
+                        // FIX 10718. MS Word scales large images to fit on page.
                         // It scales to the narrowest column regardless in which column this shape resides. 
-                        // WORDSNET-18016 Shape might be inside SDT.
+                        // FIX 18016. Shape might be inside SDT.
                         SizeD pageMinContentSize = GetPageMinContentSize(shape, (Paragraph)shape.GetAncestor(NodeType.Paragraph));
                         if (imageSize.IsExceeds(pageMinContentSize) && !pageMinContentSize.IsEmpty)
                             scaleRequired = true;
@@ -306,7 +306,7 @@ namespace Aspose.Words.Drawing
             }
             else
             {
-                // WORDSNET-10718 MS Word scales to the narrowest column regardless in which column this shape resides. 
+                // FIX 10718. MS Word scales to the narrowest column regardless in which column this shape resides. 
                 SizeD pageMinContentSize = GetPageMinContentSize(shape, parentParagraph);
                 if (!pageMinContentSize.IsEmpty)
                     targetSize = pageMinContentSize;

@@ -35,7 +35,7 @@ namespace Aspose.Words.Settings
             // andrnosk: WORDSNET-9724 We have to use algorithm, spin count and salt values specified inside document 
             // to calculate correct hash.
             CryptAlgorithmSid = passwordHash.CryptAlgorithmSid > 0 ? passwordHash.CryptAlgorithmSid : DefaultAlgorithmSid;
-            // WORDSNET-22989 AW should to use value from the document file even it is zero.
+            // FIX 22989. AW should to use value from the document file even it is zero.
             CryptSpinCount = passwordHash.IsEmpty ? DefaultSpinCount : passwordHash.CryptSpinCount;
             Salt = (passwordHash.Salt != null) ? passwordHash.Salt : DefaultSalt;
 
@@ -48,7 +48,7 @@ namespace Aspose.Words.Settings
             byte[] legacyHashBytes = Encoding.Unicode.GetBytes(legacyHashString);
             legacyHashBytes.CopyTo(initialBytes, 16);
 
-            // WORDSNET-10286 Cryptographic hashing algorithm SHA-512 (w:cryptAlgorithmSid="14") was defined for document
+            // FIX 10286. Cryptographic hashing algorithm SHA-512 (w:cryptAlgorithmSid="14") was defined for document
             // and hence should be used to compute a hash value.
             Hash = CalculateDocxHash(CryptAlgorithmSid, initialBytes, CryptSpinCount);
         }

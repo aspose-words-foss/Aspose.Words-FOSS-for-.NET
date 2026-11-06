@@ -34,11 +34,11 @@ namespace Aspose.Words.RW.Docx.Reader
                     DocxAltChunkReader.Read(reader);
                     return true;
                 case "del":
-                    // WORDSNET-10596 there are revision 'del' elements inside math <m:r>.
+                    // FIX 10596 - there are revision 'del' elements inside math <m:r>.
                     mAnnotationReader.ReadMathRunPrRevision(reader, runPr, true);
                     return true;
                 case "ins":
-                    // WORDSNET-10596 there are revision 'ins' elements inside math <m:r>.
+                    // FIX 10596 - there are revision 'ins' elements inside math <m:r>.
                     mAnnotationReader.ReadMathRunPrRevision(reader, runPr, false);
                     return true;
                 default:

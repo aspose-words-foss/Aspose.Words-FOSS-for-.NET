@@ -232,7 +232,7 @@ namespace Aspose.Words.RW.Html.Reader
 
         private void HandleCellNodeStart(HtmlElementNode node)
         {
-            // WORDSNET-8117 In order to provide export/import roundtrip
+            // FIX 8117 - In order to provide export/import roundtrip
             // here we should ignore unnecessary cells previously added on HTML import.
             string style = node.Attributes.GetAttributeValue("style", string.Empty);
             Regex styleRegex = new Regex(@"width:0pt; height:\d+(\.\d+)?pt; border:none");
@@ -280,7 +280,7 @@ namespace Aspose.Words.RW.Html.Reader
                 }
             }
 
-            // WORDSNET-9219 Consider only cells which span one row.
+            // FIX 9219 - Consider only cells which span one row.
             if (rowSpan == 1)
             {
                 CssDeclaration heightDeclaration = mCssStyleTracker.ElementDeclarations["height"];
@@ -667,7 +667,7 @@ namespace Aspose.Words.RW.Html.Reader
         private bool mIsInTable;
 
         /// <summary>
-        /// WORDSNET-16075, WORDSNET-13896 Indicates, if table is CSS table (not HTML table).
+        /// FIX WORDSNET 16075, 13896 - Indicates, if table is CSS table (not HTML table).
         /// Looks like that browsers don't mix HTML tables with CSS tables, and we do the same.
         /// </summary>
         private bool mIsCssTable;

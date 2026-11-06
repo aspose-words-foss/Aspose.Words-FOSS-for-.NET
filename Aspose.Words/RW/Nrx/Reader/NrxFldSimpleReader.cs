@@ -44,7 +44,7 @@ namespace Aspose.Words.RW.Nrx.Reader
             IInline lastInline = reader.CurContainer.LastChild as IInline;
             RunPr fieldEndRunPr;
 
-            // WORDSNET-5397 andrnosk: Do not take formatting from lastInline if there is delete revision.
+            //WORDSNET-5397 andrnosk: Do not take formatting from lastInline if there is delete revision.
             if (lastInline != null && !lastInline.RunPr_IInline.HasDeleteRevision)
                 fieldEndRunPr = lastInline.RunPr_IInline.Clone();
             else

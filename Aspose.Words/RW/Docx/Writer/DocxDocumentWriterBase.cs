@@ -76,7 +76,7 @@ namespace Aspose.Words.RW.Docx.Writer
             while (true)
             {
                 int paraId = RandomUtil.NewGuid().GetHashCode();
-                // WORDSNET-16092 ID should be a positive number, otherwise MS Word cannot find such paragraph.
+                // FIX 16092. ID should be a positive number, otherwise MS Word cannot find such paragraph.
                 paraId &= 0x7fffffff;
 
                 if (paraId == 0)
@@ -413,7 +413,7 @@ namespace Aspose.Words.RW.Docx.Writer
         [JavaThrows(true)]
         public override VisitorAction VisitSpecialChar(SpecialChar specialChar)
         {
-            // WORDSNET-18081 Preserve presentation of “DateShortChar” special character in the document.
+            // FIX 18081 - Preserve presentation of “DateShortChar” special character in the document.
             if (SaveOptions.KeepLegacyControlChars && (specialChar.GetText() == ControlChar.NonBreakingHyphen))
             {
                 WriteDateShortCharAsField(specialChar);
@@ -484,7 +484,7 @@ namespace Aspose.Words.RW.Docx.Writer
             mBuilder.StartElement("w:bookmarkStart");
 
             mBuilder.WriteAttribute("w:id", id);
-            // TestBookmarkEmptyName - Name should be written even if it is an empty string.
+            // FIX TestBookmarkEmptyName - Name should be written even if it is an empty string.
             mBuilder.WriteAttributeString("w:name", bookmarkStart.Name);
 
             if (bookmarkStart.IsColumn)
@@ -659,7 +659,7 @@ namespace Aspose.Words.RW.Docx.Writer
 
         private static bool CanBeWritten(Comment comment)
         {
-            // WORDSNET-13825 Although comment as direct child of cell is supported in RTF, it cannot be written to docx.
+            // FIX 13825. Although comment as direct child of cell is supported in RTF, it cannot be written to docx.
             if (comment.ParentNode.NodeType == NodeType.Cell)
                 return false;
 
@@ -724,7 +724,7 @@ namespace Aspose.Words.RW.Docx.Writer
 
             int id = writer.WriteFootnoteEnd();
 
-            // WORDSNET-4993 writing customMarkFollows attribute if required along with element id.
+            // FIX 4993: writing customMarkFollows attribute if required along with element id.
             mBuilder.StartElement(elemName);
             mBuilder.WriteAttributeIfTrue("w:customMarkFollows", !footnote.IsAuto);
             mBuilder.WriteAttribute("w:id", id);
@@ -738,7 +738,7 @@ namespace Aspose.Words.RW.Docx.Writer
         }
 
         /// <summary>
-        /// WORDSNET-4993, 5323, 5324, 12842
+        /// FIX 4993, 5323, 5324, 12842
         /// Writing reference mark
         /// </summary>
         internal static void WriteReferenceMark(NrxXmlBuilder builder, Footnote footnote)
@@ -777,7 +777,7 @@ namespace Aspose.Words.RW.Docx.Writer
                 else if (footnote.IsInsertRevision)
                     elementName = "w:instrText";
 
-                // WORDSNET-5858 We should specify xml:space="preserve", to preserve space char in footnote's referenceMark.
+                // FIX 5858. We should specify xml:space="preserve", to preserve space char in footnote's referenceMark.
                 builder.WriteElementWithAttributesStart(elementName, "xml:space", "preserve");
                 builder.WriteString(footnote.ReferenceMark);
                 builder.EndElement();
@@ -824,9 +824,9 @@ namespace Aspose.Words.RW.Docx.Writer
                 return VisitDrawingMLStart(dmlShape);
             }
 
-            // WORDSNET-19075 Write as DML only top level images
+            // FIX 19075 - Write as DML only top level images
             bool isNeedConvertToDml = mDoc.DocPr.CompatibilityOptions.IsNeedConvertToNewerVersion;
-            // WORDSNET-11815 Do not convert shapes to DML when used Ecma376.
+            // FIX 11815. Do not convert shapes to DML when used Ecma376.
             isNeedConvertToDml &= Compliance != OoxmlComplianceCore.Ecma376;
 
             // FOSS
@@ -1169,10 +1169,10 @@ namespace Aspose.Words.RW.Docx.Writer
             fs.Save(binPart.Stream);
             binPart.Stream.Position = 0;
 
-            // WORDSNET-11823 If name of shape was explicitly set, we should use it as the name for this OLE control.
+            // FIX 11823. If name of shape was explicitly set, we should use it as the name for this OLE control.
             string name = (StringUtil.HasChars(shape.Name)) ? shape.Name: embeddedObject.GetName();
 
-            // WORDSNET-18020 Generate default name of the OLE control if it is not specified.
+            // FIX 18020. Generate default name of the OLE control if it is not specified.
             return (StringUtil.HasChars(name)) ? name : string.Format("OleControl {0}", shape.Id);
         }
 
@@ -1313,7 +1313,7 @@ namespace Aspose.Words.RW.Docx.Writer
             {
                 FileFormat imageType = ImageUtil.GetImageType(imageBytes);
 
-                // WORDSNET-13400 Try DIB image.
+                // FIX 13400. Try DIB image.
                 if ((imageType == FileFormat.Unknown) && ImageUtil.IsDib(imageBytes))
                 {
                     BinaryReader reader = new BinaryReader(new MemoryStream(imageBytes));
@@ -1362,23 +1362,23 @@ namespace Aspose.Words.RW.Docx.Writer
                 // WORDSNET-21107 Implement WebP image format rendering
                 case FileFormat.WebP:
 
-                // WORDSNET-19122 Added support for Ico format.
+                // FIX 19122 Added support for Ico format.
                 case FileFormat.Ico:
 
-                // WORDSNET-21677 The problem occurred because we did not handle tiff images.
+                // FIX 21677 - The problem occurred because we did not handle tiff images.
                 // Fixed by adding a case for Tiff format.
                 case FileFormat.Tiff:
 
-                // WORDSNET-16164 Added support for svgBlip drawing extension.
+                // FIX 16164. Added support for svgBlip drawing extension.
                 case FileFormat.Svg:
 
                 // andrnosk: WORDSNET-5024 (part 1) There is PDF in media in the DOCX document. To preserve it upon
                 // roundtrip process it as an media data. Since we do not know what formats can also appear in media,
                 // currently process only PDFs, otherwise throw an exception.
-                // WORDSNET-8002 Added QuickTime MOV to be processed as media data too.
+                // AM. FIX 8002. Added QuickTime MOV to be processed as media data too.
                 case FileFormat.Pdf:
                 case FileFormat.Mov:
-                // WORDSNET-15267 Allow image with unknown format to be written.
+                // FIX 15267. Allow image with unknown format to be written.
                 case FileFormat.Unknown:
                     break;
 
@@ -1449,7 +1449,7 @@ namespace Aspose.Words.RW.Docx.Writer
                     string name = shape.Name;
                     if (name.StartsWith("_s", StringComparison.Ordinal))
                     {
-                        // WORDSNET-7710 The problem occurred because there are two shapes with the same name.
+                        // FIX 7710 - The problem occurred because there are two shapes with the same name.
                         // Fixed by checking if name of the shape is already added to DiagramReferences.
                         // The same code is used in WmlContext class. Consider refactoring.
                         mDiagramReferences[VmlUtil.CalculateDiagramHash(name)] = name;
@@ -1776,7 +1776,7 @@ namespace Aspose.Words.RW.Docx.Writer
             mBuilderStack.Push(mBuilder);
             mBuilder = builder;
 
-            // WORDSNET-21997, 21998. Remember current count of field beginnings and start new counting.
+            // FIX 21997, 21998. Remember current count of field beginnings and start new counting.
             if (NeedResetFieldStartContext)
                 mFieldsWriter.PushFieldStartCounter();
         }

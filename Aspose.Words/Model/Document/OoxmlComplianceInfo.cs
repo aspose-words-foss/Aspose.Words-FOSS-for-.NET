@@ -215,7 +215,7 @@ namespace Aspose.Words
         /// </summary>
         /// <dev>
         /// This property is separated from IsIsoStrict to prevent conflict with DOCX format.
-        /// It was a fix for WORDSNET-9652, WORDSNET-9832
+        /// It was a fix for WORDSNET-9652, WORDSNET-9832.
         /// </dev>
         internal bool IsOdtFormerTextWrapping
         {

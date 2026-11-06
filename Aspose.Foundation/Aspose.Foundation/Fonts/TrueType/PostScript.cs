@@ -218,7 +218,7 @@ namespace Aspose.Fonts.TrueType
                 int newGlyphIndex = usedGlyphs.GetByIndex(i);
 
                 // Get the glyph name for the old glyph index.
-                // WORDSNET-21910 The NumberOfGlyphs in post table is less than actual number of glyphs in the font
+                // FIX 21910: The NumberOfGlyphs in post table is less than actual number of glyphs in the font
                 // for subsets embedded into the customer document.
                 int oldNameIndex = oldGlyphIndex < NumberOfGlyphs ? GlyphNameIndexes[oldGlyphIndex] : 0;
 

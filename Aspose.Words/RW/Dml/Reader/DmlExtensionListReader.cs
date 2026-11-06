@@ -129,7 +129,7 @@ namespace Aspose.Words.RW.Dml.Reader
                 {
                     WarnUnexpected(mXmlReader);
 
-                    // WORDSNET-25518 The empty element cannot be skipped just with XmlReader.Skip().
+                    // FIX 25518. The empty element cannot be skipped just with XmlReader.Skip().
                     // So, we need to move to the next node in this case forcibly.
                     if (mXmlReader.IsEmptyElement)
                         mXmlReader.ReadNextNode();

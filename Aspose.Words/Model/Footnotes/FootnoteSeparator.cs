@@ -71,7 +71,7 @@ namespace Aspose.Words.Notes
                     return false;
 
                 ParaPr paraPr = para.ParaPr.Clone();
-                // WORDSNET-24128 Use final formatting.
+                // FIX 24128. Use final formatting.
                 paraPr.AcceptFormatRevision();
 
                 // Remove inherited attributes.

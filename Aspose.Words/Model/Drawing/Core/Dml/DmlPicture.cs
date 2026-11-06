@@ -100,7 +100,7 @@ namespace Aspose.Words.Drawing.Core.Dml
             nvDrawingPr = (nvDrawingPr == null) ? new DmlNvDrawingProperties(mShape.Id, "") : nvDrawingPr;
             nvDrawingPr.HlinkClick = (nvDrawingPr.HlinkClick == null) ? new DmlHlink() : nvDrawingPr.HlinkClick;
 
-            // WORDSNET-21498 Update non-visual drawing properties while changing picture hyperlink.
+            // FIX 21498 - Update non-visual drawing properties while changing picture hyperlink.
             nvDrawingPr.HlinkClick.Id = href;
             NonVisualPr.NvDrawingProperties = nvDrawingPr;
         }

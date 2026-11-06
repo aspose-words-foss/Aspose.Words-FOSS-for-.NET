@@ -77,7 +77,7 @@ namespace Aspose.Words.RW.Nrx.Reader
 
             if (StringUtil.HasChars(rule.ShapeAIdRaw) && StringUtil.HasChars(rule.ShapeBIdRaw))
             {
-                // WORDSNET-11580 Ignore duplicated connector rules.
+                // FIX 11580. Ignore duplicated connector rules.
                 if (!connectors.ContainsKey(id))
                     connectors.Add(id, rule);
             }

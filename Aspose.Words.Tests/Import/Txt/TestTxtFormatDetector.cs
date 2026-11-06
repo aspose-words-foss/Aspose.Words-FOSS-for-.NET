@@ -75,7 +75,7 @@ namespace Aspose.Words.Tests.Import.Txt
         }
 
         /// <summary>
-        /// WORDSNET-7000 UnsupportedFileFormatException occurs when loading a TEXT file into DOM.
+        /// Defect Jira 7000 (fixed) - UnsupportedFileFormatException occurs when loading a TEXT file into DOM.
         /// The problem occurs because of too strong criteria for text files detecting.
         /// The criteria are weaker now.
         /// </summary>
@@ -89,7 +89,7 @@ namespace Aspose.Words.Tests.Import.Txt
 
 
         /// <summary>
-        /// WORDSNET-8196 UnsupportedFileFormatException occurs when loading a TEXT file into DOM
+        /// Defect Jira 8196 - UnsupportedFileFormatException occurs when loading a TEXT file into DOM
         /// </summary>
         [Test]
         public void TestJira8196()

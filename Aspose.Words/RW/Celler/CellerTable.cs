@@ -252,7 +252,7 @@ namespace Aspose.Words.RW.Celler
                     CellPr curCellNodePr = curCellNode.CellPr.FinalPr;
                     int curCellWidth = GetCellWidth(curCellNode);
 
-                    // WORDSNET-1058 Document fails with 'Index was outside the bounds of the array' exception when saved in AsposePdf xml.
+                    // FIX 1058 - Document fails with 'Index was outside the bounds of the array' exception when saved in AsposePdf xml.
                     // Cells that are merged to previous and have zero width seem to be
                     // handled in the loop for extra merged cells below, so skip them here.
                     if (curCellNodePr.IsMergedToPrevious && (curCellWidth == 0))
@@ -267,7 +267,7 @@ namespace Aspose.Words.RW.Celler
                     int nextCellIdx = mColumnPositions.IndexOfKey(rightOfCell);
                     row.Cells[cellIdx] = cell;
 
-                    // WORDSNET-1572 Borders are output incorrectly for the table with many merged cells.
+                    // FIX 1572 - Borders are output incorrectly for the table with many merged cells.
                     // For merged cells right and bottom borders should be taken from the respective _last_ cells
                     // in horizontal and vertical chain. Since borders are taken from first cells when exporting anywhere
                     // make this trick only for them
@@ -309,6 +309,13 @@ namespace Aspose.Words.RW.Celler
                     GetCellBorderForExport(cellPr, curCellNode, CellAttr.BorderDiagonalDown);
                     GetCellBorderForExport(cellPr, curCellNode, CellAttr.BorderDiagonalUp);
 
+                    RememberEffectiveCellBorder(cell, curCellNode, CellAttr.BorderTop);
+                    RememberEffectiveCellBorder(cell, curCellNode, CellAttr.BorderLeft);
+                    RememberEffectiveCellBorder(cell, cellNodeBottomBorderSource, CellAttr.BorderBottom);
+                    RememberEffectiveCellBorder(cell, cellNodeRightBorderSource, CellAttr.BorderRight);
+                    RememberEffectiveCellBorder(cell, curCellNode, CellAttr.BorderDiagonalDown);
+                    RememberEffectiveCellBorder(cell, curCellNode, CellAttr.BorderDiagonalUp);
+
                     // The same for paddings.
                     GetCellPaddingForExport(cellPr, curCellNode, CellAttr.TopPadding);
                     GetCellPaddingForExport(cellPr, curCellNode, CellAttr.LeftPadding);
@@ -334,6 +341,16 @@ namespace Aspose.Words.RW.Celler
         private void GetCellBorderForExport(CellPr destPr, Cell srcNode, int key)
         {
             GetCellAttrsForExport(mResolveInheritedBorders, destPr, srcNode, key);
+        }
+
+        private void RememberEffectiveCellBorder(CellerCell cellerCell, Cell srcNode, int key)
+        {
+            Border border = (Border)((ICellAttrSource)srcNode).GetDirectCellAttr(key);
+            if (mResolveInheritedBorders && ((border == null) || border.IsInherited))
+            {
+                border = (Border)srcNode.GetInheritedCellAttr(key);
+            }
+            cellerCell.SetEffectiveBorder(key, border);
         }
 
         /// <summary>

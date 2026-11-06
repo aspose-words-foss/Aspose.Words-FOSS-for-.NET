@@ -220,7 +220,7 @@ namespace Aspose.Words
 
             foreach (Row row in table.Rows)
             {
-                // WORDSNET-23305 Ignore empty format revisions.
+                // FIX 23305. Ignore empty format revisions.
                 if ((row.TablePr.FormatRevision != null) && (row.TablePr.FormatRevision.RevPr.Count > 0))
                     revList.Add(row.TablePr.FormatRevision);
 

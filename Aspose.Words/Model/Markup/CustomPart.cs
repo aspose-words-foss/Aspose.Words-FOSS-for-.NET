@@ -131,7 +131,7 @@ namespace Aspose.Words.Markup
             return (CustomPart)MemberwiseClone();
         }
 
-        // WORDSNET-10389 Custom part can has relationship with another part as its child.
+        // FIX 10389. Custom part can has relationship with another part as its child.
         internal string ParentPartName
         {
             get { return mParentPartName; }

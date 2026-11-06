@@ -78,16 +78,16 @@ namespace Aspose.Words.Math
                 // NodeType.customXmlMoveFromRangeEnd - not supported.
                 // NodeType.customXmlMoveToRangeStart - not supported.
                 // NodeType.customXmlMoveToRangeEnd - not supported.
-                // WORDSNET-9221 It seems that Shape can be argument.
+                // FIX 9221. It seems that Shape can be argument.
                 case NodeType.Shape:
-                // WORDSNET-25441 GroupShape can be argument.
+                // FIX 25441. GroupShape can be argument.
                 case NodeType.GroupShape:
-                // WORDSNET-10346 Footnote can be argument.
+                // FIX 10346. Footnote can be argument.
                 case NodeType.SpecialChar:
                 case NodeType.Footnote:
                     return true;
 
-                // WORDSNET-20848 An inline-level SDT can be argument.
+                // FIX 20848. An inline-level SDT can be argument.
                 case NodeType.StructuredDocumentTag:
                     return (((StructuredDocumentTag)node).Level == MarkupLevel.Inline);
 

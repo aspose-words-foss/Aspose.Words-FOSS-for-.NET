@@ -21,7 +21,7 @@ namespace Aspose.Words.Fields
 
             if (string.IsNullOrEmpty(result))
             {
-                // WORDSNET-18909 Insert error message if variable is empty or not found
+                // WORDSNET-18909: Insert error message if variable is empty or not found
                 // and there is any not empty variable.
                 if (IsAnyNotEmpty(doc.Variables))
                     return new FieldUpdateActionInsertErrorMessage(this, "Error! No document variable supplied.");

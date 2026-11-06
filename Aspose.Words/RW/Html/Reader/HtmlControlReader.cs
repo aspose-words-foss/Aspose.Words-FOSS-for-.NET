@@ -115,7 +115,7 @@ namespace Aspose.Words.RW.Html.Reader
 
         private void InsertRadioButton(HtmlElementNode node)
         {
-            // WORDSNET-14401 Radio buttons were not shown as 'selected' or 'checked' when converting to fixed html.
+            // FIX 14401 - Radio buttons were not shown as 'selected' or 'checked' when converting to fixed html.
             bool isChecked = node.Attributes["checked"] != null;
             byte[] imageBytes = GetRadioButtonImage(Builder.Document, isChecked);
 

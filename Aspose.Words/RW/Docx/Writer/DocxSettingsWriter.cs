@@ -343,7 +343,7 @@ namespace Aspose.Words.RW.Docx.Writer
                 builder.WriteAttribute("w:edit", DocxDopEnum.ProtectionTypeToDocx(prot.Edit));
 
             builder.WriteAttributeIfTrue("w:formatting", prot.Formatting);
-            // WORDSNET-4700 Write enforcement attribute always in case of omitted attribute Word enforces protection in spite of OOXML spec.
+            // FIX 4700. Write enforcement attribute always in case of omitted attribute Word enforces protection in spite of OOXML spec.
             builder.WriteAttribute("w:enforcement", prot.Enforcement);
 
             prot.UpdateDocxHash();
@@ -369,7 +369,7 @@ namespace Aspose.Words.RW.Docx.Writer
                 string cryptProviderType =
                     (
                         (hash.CryptAlgorithmSid == PasswordHash.CryptAlgorithmSidFromAlgorithmName("SHA-512")) ||
-                        // WORDSNET-21134 SHA-256 is also used for AES encryption.
+                        // FIX 21134. SHA-256 is also used for AES encryption.
                         (hash.CryptAlgorithmSid == PasswordHash.CryptAlgorithmSidFromAlgorithmName("SHA-256"))
                     )
                         ? "rsaAES"
@@ -490,7 +490,7 @@ namespace Aspose.Words.RW.Docx.Writer
                 CustomCompatibilitySettingCollection settings = co.CustomCompatibilitySettings;
                 for (int iSetting = 0; iSetting < settings.Count; iSetting++)
                 {
-                    // WORDSNET-4777 It's essential to write "w" namespace prefix. Otherwise Word2010 shows "Compatibility mode" warning.
+                    // FIX 4777. It's essential to write "w" namespace prefix. Otherwise Word2010 shows "Compatibility mode" warning.
                     builder.StartElement("w:compatSetting"); // w:compatSetting
                     builder.WriteAttribute("w:name", settings[iSetting].Name);
                     builder.WriteAttribute("w:uri", settings[iSetting].Uri);
@@ -508,7 +508,7 @@ namespace Aspose.Words.RW.Docx.Writer
 
                 foreach (KeyValuePair<string, string> var in variables)
                 {
-                    // WORDSNET-22135 The correct writing of the Line Break character for the 'w:docVar' element.
+                    // FIX 22135. The correct writing of the Line Break character for the 'w:docVar' element.
                     // AM. Someday we need to move all these transformation into NrxXmlBuilder class.
                     string value = (var.Value != null) ? var.Value.Replace("\v", "_x000b_") : null;
 

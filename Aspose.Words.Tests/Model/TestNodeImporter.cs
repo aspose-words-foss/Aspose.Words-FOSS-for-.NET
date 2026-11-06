@@ -68,7 +68,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that ALL nodes are expanded, even if attributes are different only in a some single node.
         /// </summary>
         [Test]
@@ -92,7 +92,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that styles are not expanded inside header when import whole document.
         /// </summary>
         [Test]
@@ -109,7 +109,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that styles are expanded inside header when import not whole document.
         /// </summary>
         [Test]
@@ -129,7 +129,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that styles are not expanded inside footnote when import whole document.
         /// </summary>
         [Test]
@@ -147,7 +147,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that styles are expanded inside footnote when import some single node.
         /// </summary>
         [Test]
@@ -172,7 +172,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that styles are not expanded inside comment when import whole document.
         /// </summary>
         [Test]
@@ -190,7 +190,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that styles are expanded inside comment when import not whole document.
         /// </summary>
         [Test]
@@ -217,7 +217,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that styles are not expanded inside shape when import whole document.
         /// </summary>
         [Test]
@@ -235,7 +235,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that styles are expanded inside shape when import not whole document.
         /// </summary>
         [Test]
@@ -256,7 +256,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that paragraph with BuiltIn style in original revision is not expanded.
         /// </summary>
         [Test]
@@ -275,7 +275,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that paragraph with custom style in original revision is not expanded.
         /// </summary>
         [Test]
@@ -295,7 +295,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Source document has paragraph with custom style, which does not exist inside destination document.
         /// In that case Word does not calculate difference for direct paragraph attributes.
         /// Instead, it imports style with calculated difference and does not remove this style from the paragraph.
@@ -334,7 +334,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that equal to parent table style attributes are removed.
         /// </summary>
         [Test]
@@ -365,7 +365,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that styles are preserved at the nodes,
         /// when they are the same in destination and source documents
         /// </summary>
@@ -400,7 +400,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that styles are preserved at the nodes, when they are equal,
         /// despite documents contain other styles that are different, but were not used in imported nodes.
         /// </summary>
@@ -422,7 +422,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that if one of the used source styles is different from the style with the same name in destination,
         /// then source styles must be expanded.
         /// </summary>
@@ -440,7 +440,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that if used source BuiltIn linked style is missed in destination,
         /// then source styles must be expanded.
         /// </summary>
@@ -456,7 +456,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that when any other than BuiltIn linked style, which is used in source document is missed in destination,
         /// then source styles can be preserved.
         /// </summary>
@@ -473,7 +473,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// It checks that styles are expanded when there are different defaults in documents
         /// and there is an imported node with the custom character style.
         /// </summary>
@@ -489,7 +489,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that styles are preserved even when defaults are different.
         /// </summary>
         [Test]
@@ -505,7 +505,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that styles are not expanded in revisions
         /// and style in revision is created instead of been imported.
         /// </summary>
@@ -525,7 +525,7 @@ namespace Aspose.Words.Tests.Model
         }
 
         /// <summary>
-        /// Relates to WORDSNET-14587
+        /// Relates to WORDSNET-14587.
         /// Checks that UpdateFields() with INCLUDETEXT uses UseDestinationStyles mode.
         /// </summary>
         [Test]
@@ -557,7 +557,7 @@ namespace Aspose.Words.Tests.Model
         /// <summary>
         /// WORDSNET-15561 List numbers missing in subsequent section.
         /// We should preserve style when expanding attributes.
-        /// This is a duplicate part of WORDSNET-14587
+        /// This is a duplicate part of WORDSNET-14587.
         /// </summary>
         [Test]
         public void TestJira15561()
@@ -576,7 +576,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Relates to WORDSNET-18541 Checks that missed Normal style should be imported from the
+        /// Relates to WORDSNET-18541. Checks that missed Normal style should be imported from the
         /// source document as well as any other missed style.
         /// </summary>
         [Test]
@@ -614,7 +614,7 @@ namespace Aspose.Words.Tests.Model
 
 
         /// <summary>
-        /// Related to WORDSNET-18958
+        /// Related to WORDSNET-18958.
         /// Checks case when effective override values are equal however overrides are not identical(one of overrides is empty).
         /// </summary>
         [Test]
@@ -745,7 +745,7 @@ namespace Aspose.Words.Tests.Model
 
         /// <summary>
         /// WORDSNET-20912 KeepDifferentStyles behavior changed for Normal style.
-        /// The issue duplicates WORDSNET-21101
+        /// The issue duplicates WORDSNET-21101.
         /// </summary>
         [Test]
         public void Test20912()

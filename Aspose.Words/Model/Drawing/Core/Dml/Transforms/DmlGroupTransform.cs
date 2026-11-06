@@ -2,55 +2,11 @@
 // 08/11/2010 by Alexey Titov
 
 using System.Drawing;
-using System.Drawing.Drawing2D;
-using Aspose.Drawing;
 
 namespace Aspose.Words.Drawing.Core.Dml.Transforms
 {
     internal class DmlGroupTransform : DmlTransform
     {
-        internal DrMatrix CreateChildrenFitMatrix(double scaleX, double scaleY)
-        {
-            DrMatrix scaleMatrix = new DrMatrix();
-            PointF childCenter = ChildrenCenterPoint;
-            PointF groupCenter = CenterPoint;
-
-            // We should translate around center of child area.
-            scaleMatrix.Translate(-childCenter.X, -childCenter.Y, MatrixOrder.Append);
-            scaleMatrix.Scale((float)scaleX, (float)scaleY, MatrixOrder.Append);
-
-            // Do offset to fill group by child area
-            scaleMatrix.Translate(groupCenter.X, groupCenter.Y, MatrixOrder.Append);
-            return scaleMatrix;
-        }
-
-        internal override DrMatrix CreateRenderTransform()
-        {
-            DrMatrix matrix = CreateFitTransformation();
-            DrMatrix rotateFlipTransform = CreateRotateFlipTransformation();
-            matrix.Multiply(rotateFlipTransform, MatrixOrder.Append);
-            return matrix;
-        }
-
-        /// <summary>
-        /// The translation and scaling required to transform the union of 
-        /// the children's bounding boxes to a rectangle defined by the group's 
-        /// offset and extent attributes.
-        /// </summary>
-        internal override DrMatrix CreateFitTransformation()
-        {
-            float lengthRatio = GetLengthRatio();
-            float widthRatio = GetWidthRatio();
-
-            float translateX = (float)(X - widthRatio * ChildX);
-            float translateY = (float)(Y - lengthRatio * ChildY);
-
-            return new DrMatrix(
-                widthRatio, 0,
-                0, lengthRatio,
-                translateX, translateY);
-        }
-
         internal void FitChildrenArea()
         {
             ChildWidth = Width;
@@ -195,18 +151,6 @@ namespace Aspose.Words.Drawing.Core.Dml.Transforms
         internal override float YScale
         {
             get { return GetLengthRatio(); }
-        }
-
-        internal PointF ChildrenCenterPoint
-        {
-            get
-            {
-                // WORDSNET-16025 If child width or length is zero, parent size should be used for calculation center point.
-                double width = (ChildWidth == 0) ? Width : ChildWidth;
-                double length = (ChildHeight == 0) ? Height : ChildHeight;
-
-                return new PointF((float)(ChildX + width / 2.0), (float)(ChildY + length / 2.0));
-            }
         }
 
         private double mChildHeight;

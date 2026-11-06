@@ -46,11 +46,11 @@ namespace Aspose.Words.RW.Html.Css
                     Style style = Document.Styles.GetBySti(sti, true);
                     Format(style, headingStyleDeclarations);
 
-                    // WORDSNET-9026 Use default font name for heading styles.
+                    // FIX 9026 - Use default font name for heading styles.
                     // FOSS: font substitution was removed; the default substitution font name was "Times New Roman".
                     if (headingStyleDeclarations["font-family"] == null)
                         style.Font.Name = "Times New Roman";
-                    // WORDSNET-8693 By default, <h2> and <h5> elements use normal font, but 'Heading 2' and 'Heading 5' use italic font.
+                    // FIX 8693 By default, <h2> and <h5> elements use normal font, but 'Heading 2' and 'Heading 5' use italic font.
                     if (headingStyleDeclarations["font-style"] == null)
                         style.Font.Italic = false;
                 }

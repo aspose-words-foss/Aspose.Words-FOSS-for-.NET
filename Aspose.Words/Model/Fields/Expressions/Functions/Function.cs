@@ -27,7 +27,7 @@ namespace Aspose.Words.Fields.Expressions
                 if ((evaluatedParameter.IsError) && !IsDefinedFunction)
                     return evaluatedParameter;
 
-                // WORDSNET-10008 If parameters can not be parsed as double, we should return bookmark error.
+                // FIX 10008 - If parameters can not be parsed as double, we should return bookmark error.
                 if ((evaluatedParameter.ConstantType == ConstantType.String) && !(IsParameterTypeValid(ConstantType.String)))
                     return ErrorConstant.CreateBookmarkError(evaluatedParameter.ValueString);
 

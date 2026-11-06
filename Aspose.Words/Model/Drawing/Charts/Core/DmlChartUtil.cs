@@ -2,6 +2,8 @@
 // 22/08/2022 by Alexander Zhiltsov
 
 using System;
+using System.Collections.Generic;
+using Aspose.Common;
 using Aspose.Words.Drawing.Charts.Core.ComplexTypes;
 using Aspose.Words.Drawing.Charts.Core.SimpleTypes;
 
@@ -396,9 +398,37 @@ namespace Aspose.Words.Drawing.Charts.Core
         }
 
         /// <summary>
+        /// Returns the title text form specified dictionary based on the current culture.
+        /// </summary>
+        internal static string GetTitle(Dictionary<string, string> titles)
+        {
+            string cultureName = SystemPal.GetCurrentCultureName();
+            char[] separator = new char[] { '-', '_' };
+
+            if (cultureName == null)
+                return titles[EnglishCulture];
+
+            if (titles.TryGetValue(cultureName, out string title))
+                return title;
+
+            string langOnly = cultureName.Split(separator)[0];
+
+            if (titles.TryGetValue(langOnly, out title))
+                return title;
+
+            return titles[EnglishCulture];
+        }
+
+
+        /// <summary>
         /// Gets the minimum date value allowed in MS Excel (01.01.1900).
         /// </summary>
         internal static readonly DateTime MinDateValue = new DateTime(1900, 1, 1);
+
+        /// <summary>
+        /// The string representation of the English culture.
+        /// </summary>
+        internal const string EnglishCulture = "en";
 
         /// <summary>
         /// Double representation of one second in MS Word charts.

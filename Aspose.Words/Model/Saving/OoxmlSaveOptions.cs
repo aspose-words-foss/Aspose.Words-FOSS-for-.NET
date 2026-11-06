@@ -201,22 +201,22 @@ namespace Aspose.Words.Saving
         internal bool WriteClrSchemeMapping { get; set; }
 
         /// <summary>
-        /// Refers to WORDSNET-6575 Used to avoid accept lot of golds.
+        /// Refers to WORDSNET-6575. Used to avoid accept lot of golds.
         /// </summary>
         internal bool WriteWordCountOption { get; set; }
 
         /// <summary>
-        /// Refers to WORDSNET-9070 Used to avoid accept lot of golds.
+        /// Refers to WORDSNET-9070. Used to avoid accept lot of golds.
         /// </summary>
         internal bool WriteDoNotTrackMovesCorrectly { get; set; }
 
         /// <summary>
-        /// Refers to WORDSNET-14123 Used to avoid accepting lot of golds.
+        /// Refers to WORDSNET-14123. Used to avoid accepting lot of golds.
         /// </summary>
         internal bool WriteExtendedIds { get; set; }
 
         /// <summary>
-        /// Refers to WORDSNET-22367 Used to avoid accepting lot of golds.
+        /// Refers to WORDSNET-22367. Used to avoid accepting lot of golds.
         /// </summary>
         internal bool Write2019LatentStyle { get; set; }
 
@@ -231,7 +231,7 @@ namespace Aspose.Words.Saving
         /// Controls whether LatentStyles collection is written to output document file.
         /// </summary>
         /// <remarks>
-        /// Relates to WORDSNET-24602
+        /// Relates to WORDSNET-24602.
         /// </remarks>
         internal bool WriteLatentStyles { get; set; }
 

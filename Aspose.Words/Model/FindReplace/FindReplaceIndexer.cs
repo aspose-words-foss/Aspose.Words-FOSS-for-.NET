@@ -32,7 +32,7 @@ namespace Aspose.Words.Replacing
 
         internal override IndexerAction OnNode(Node node)
         {
-            // WORDSNET-18986 Removed SmartTag from ignore.
+            // FIX 18986. Removed SmartTag from ignore.
             switch (node.NodeType)
             {
                 case NodeType.Table:
@@ -69,7 +69,7 @@ namespace Aspose.Words.Replacing
 
                 case NodeType.FieldEnd:
                 {
-                    // WORDSNET-23658 There can be situation when customer wants to replace inside some isolated Paragraph
+                    // FIX 23658. There can be situation when customer wants to replace inside some isolated Paragraph
                     // and this paragraph contains only FieldEnd, and its FieldStart is located inside another Paragraph.
                     // In this case we are not actually inside a Field and should check it for resilience.
                     if (IsInField)
@@ -88,8 +88,8 @@ namespace Aspose.Words.Replacing
                     if ((node != RootNode) && !(mOptions.UseLegacyOrder && ((Shape)node).HasTextbox))
                     {
                         PendingList.Add(node);
-                        // WORDSNET-24701 Do not ignore shapes to mimic Word behavior.
-                        // WORDSNET-25115 Introduced an option to control over the behavior.
+                        // FIX 24701. Do not ignore shapes to mimic Word behavior.
+                        // FIX 25115. Introduced an option to control over the behavior.
                         return mOptions.IgnoreShapes ? IndexerAction.Ignore : IndexerAction.Collapse;
                     }
 
@@ -101,7 +101,7 @@ namespace Aspose.Words.Replacing
                     if(!IsSupportedSdtLevel(sdt.Level))
                         return IndexerAction.Skip;
 
-                    // WORDSNET-24241 Added new option to control the behavior.
+                    // FIX 24241. Added new option to control the behavior.
                     if ((!mOptions.IgnoreStructuredDocumentTags) && (node != RootNode))
                     {
                         PendingList.Add(node);
@@ -120,7 +120,7 @@ namespace Aspose.Words.Replacing
                     break;
             }
 
-            // WORDSNET-20184 Check options after all node types are processed.
+            // FIX 20184. Check options after all node types are processed.
             // Otherwise, some data may be never collected (for example, mFieldCharsCount will be never adjusted).
             return VerifyOptions(node);
         }
@@ -148,23 +148,23 @@ namespace Aspose.Words.Replacing
         {
             if (mOptions != null)
             {
-                // WORDSNET-19912 New option IgnoreFields is introduced.
-                // WORDSNET-22955 Changed action from 'Ignore' to 'Skip' to allow indexer find 'FieldEnd' correctly.
+                // FIX 19912. New option IgnoreFields is introduced.
+                // FIX 22955. Changed action from 'Ignore' to 'Skip' to allow indexer find 'FieldEnd' correctly.
                 if (mOptions.IgnoreFields && IsInField)
                     return IndexerAction.Skip;
 
-                // WORDSNET-22686 New option IgnoreFieldCodes is introduced.
+                // FIX 22686. New option IgnoreFieldCodes is introduced.
                 if (mOptions.IgnoreFieldCodes && IsInFieldCode)
                     return IndexerAction.Skip;
 
-                // WORDSNET-19912 New option IgnoreDeleted is introduced.
-                // WORDSNET-22632 Lets do 'Skip' instead of 'Ignore' for this option
+                // FIX 19912. New option IgnoreDeleted is introduced.
+                // FIX 22632. Lets do 'Skip' instead of 'Ignore' for this option
                 // to process child nodes of deleted composite nodes properly.
                 if (mOptions.IgnoreDeleted && (node is ITrackableNode) && (((ITrackableNode)node).DeleteRevision != null))
                     return IndexerAction.Skip;
 
-                // WORDSNET-19912 New option IgnoreInserted is introduced.
-                // WORDSNET-22632 Lets do 'Skip' instead of 'Ignore' for this option
+                // FIX 19912. New option IgnoreInserted is introduced.
+                // FIX 22632. Lets do 'Skip' instead of 'Ignore' for this option
                 // to process child nodes of inserted composite nodes properly.
                 if (mOptions.IgnoreInserted && (node is ITrackableNode) && (((ITrackableNode)node).InsertRevision != null))
                     return IndexerAction.Skip;
@@ -221,7 +221,7 @@ namespace Aspose.Words.Replacing
         {
             base.Add(position, node, text);
 
-            // WORDSNET-22814 We now also collect positions of LineBreak('\v') and PageBreak('\f') characters.
+            //FIX 22814. We now also collect positions of LineBreak('\v') and PageBreak('\f') characters.
             int specialIndex = text.IndexOfAny(gSpecialChars, 0);
             while (specialIndex != -1)
             {

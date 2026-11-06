@@ -125,7 +125,7 @@ namespace Aspose.Words.Drawing.Core
         {
             get
             {
-                // WORDSNET-5500 It appears that not any shape can be treated as a WordArt object,
+                // FIX Jira5500. It appears that not any shape can be treated as a WordArt object,
                 // but only which have a special ShapeType, because of a WordArt requirements to the paths.
                 return VmlUtil.IsWordArt(ShapeType, (bool)mShape.FetchShapeAttrInternal(ShapeAttr.GeoTextOn));
             }

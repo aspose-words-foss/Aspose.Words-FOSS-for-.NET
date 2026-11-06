@@ -7,7 +7,7 @@ using NUnit.Framework;
 namespace Aspose.Words.Tests.DocBuilder.InsertDocument
 {
     /// <summary>
-    /// WORDSNET-5251 Consider providing a one line method in the API for InsertDocument.
+    /// WORDSNET-5251. Consider providing a one line method in the API for InsertDocument.
     /// Base class for all tests for DocumentBuilder.InsertDocument() method.
     /// </summary>
     public class TestInsertDocumentBase

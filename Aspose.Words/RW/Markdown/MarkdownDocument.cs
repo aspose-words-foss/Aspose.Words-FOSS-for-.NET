@@ -5,7 +5,6 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Text;
-using Aspose.Collections.Generic;
 using Aspose.Words.Loading;
 using Aspose.Words.RW.Markdown.Reader;
 
@@ -51,7 +50,7 @@ namespace Aspose.Words.RW.Markdown
             int start = 0;
             while (txtLine != null)
             {
-                // WORDSNET-22892 Adding a Callback event that notifies the progress of loading document.
+                // FIX 22892. Adding a Callback event that notifies the progress of loading document.
                 if (progressProcessor != null)
                     progressProcessor.Execute(reader.BaseStream);
 
@@ -303,7 +302,7 @@ namespace Aspose.Words.RW.Markdown
         /// <summary>
         /// Gets Footnote Definitions.
         /// </summary>
-        internal HashSetGeneric<FootnoteDefinitionBlock> FootnoteDefinitions
+        internal List<FootnoteDefinitionBlock> FootnoteDefinitions
         {
             get { return mFootnoteDefinitions; }
         }
@@ -321,10 +320,14 @@ namespace Aspose.Words.RW.Markdown
         private Block mCurParsedBlock;
 
         /// <summary>
-        /// The collection of FootnoteDefinitionBlocks in the document.
+        /// The collection of FootnoteDefinitionBlocks in the document, in document order.
         /// </summary>
-        private readonly HashSetGeneric<FootnoteDefinitionBlock> mFootnoteDefinitions =
-            new HashSetGeneric<FootnoteDefinitionBlock>();
+        /// <remarks>
+        /// A list, not a set: when several definitions share a label the first one wins, so the order is part
+        /// of the result. A hash set enumerates in insertion order only by accident of the .NET implementation,
+        /// and in no particular order in Java.
+        /// </remarks>
+        private readonly List<FootnoteDefinitionBlock> mFootnoteDefinitions = new List<FootnoteDefinitionBlock>();
 
         private readonly Dictionary<string, LinkDefinitionBlock> mLinkDefinitions = new Dictionary<string, LinkDefinitionBlock>();
     }

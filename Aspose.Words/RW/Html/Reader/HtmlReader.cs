@@ -152,7 +152,7 @@ namespace Aspose.Words.RW.Html.Reader
             if (!mSettings.ApplyFormattingAsMsWord)
                 builder.Document.CompatibilityOptions.OptimizeFor(mSettings.MswVersion);
 
-            // WORDSNET-13221 SPEED. Accessing the external font cache often implies enumerating all system fonts, which
+            // WORDSNET-13221. SPEED. Accessing the external font cache often implies enumerating all system fonts, which
             // is a lengthy operation (especially if font files are not in the in-memory file cache). However, we don't need
             // information from the font cache until we start processing the HTML tree and we can do two lengthy operations
             // in parallel: enumerate system fonts and prepare the HTML tree (parse HTML and collect CSS rules).
@@ -1435,6 +1435,7 @@ namespace Aspose.Words.RW.Html.Reader
         /// <summary>
         /// Returns <c>true</c> if the current element has counter in css "content" property.
         /// <remarks>This feature is described in WORDSNET-10850.</remarks>
+        /// <remarks>This feature is described in WORDSNET-10850.</remarks>
         /// </summary>
         private bool HasCssCounter()
         {
@@ -1604,7 +1605,7 @@ namespace Aspose.Words.RW.Html.Reader
                         mCommonBorderResolver.CollectParagraphWithBorder(mBuilder.CurrentParagraph, mStyleResolver.ElementDeclarations);
                     }
 
-                    // WORDSNET-9333 Lines of preformatted text have zero space between them.
+                    // WORDSNET-9333. Lines of preformatted text have zero space between them.
                     // We have to manually zero space between the paragraphs containing the lines,
                     // but left space before the first paragraph and after the last paragraph unchanged.
                     bool isFirstLine = i == 0;
@@ -2356,7 +2357,7 @@ namespace Aspose.Words.RW.Html.Reader
             // Start building new font formatting upon the base font formatting.
             mBuilder.SetFont(mBaseRunPr, true);
 
-            // WORDSNET-12199 If style without CSS declarations was applied we should expand style's RunPr properties to current RunPr.
+            // FIX 12199 - If style without CSS declarations was applied we should expand style's RunPr properties to current RunPr.
             if (mStyleResolver.StyleWithoutDeclarations != null)
             {
                 RunPr runPr = mBuilder.GetRunPrCopy();
@@ -2467,7 +2468,7 @@ namespace Aspose.Words.RW.Html.Reader
             // Apply CSS formatting.
             mStyleResolver.ToParagraphFormat(mBuilder.CurrentParagraph);
 
-            // WORDSNET-7347 visually ordered RTL paragraphs are declared as LTR paragraphs in HTML.
+            // WORDSNET-7347: visually ordered RTL paragraphs are declared as LTR paragraphs in HTML.
             if (mTextIsInVisualOrder)
             {
                 switch (mBuilder.ParagraphFormat.Alignment)
@@ -2718,7 +2719,7 @@ namespace Aspose.Words.RW.Html.Reader
             string href,
             bool isStart)
         {
-            // WORDSNET-10535 Some footnote should be currently in processing in order to deal with footnote's reference text.
+            // FIX 10535 - Some footnote should be currently in processing in order to deal with footnote's reference text.
             if (href.StartsWith(footnoteReferenceHyperlinkHrefPrefix, StringComparison.Ordinal) && (mCurrentFootnote != null))
             {
                 int footnoteId = FormatterPal.TryParseInt(href.Substring(footnoteReferenceHyperlinkHrefPrefix.Length));
@@ -2755,7 +2756,7 @@ namespace Aspose.Words.RW.Html.Reader
                     return true;
                 }
 
-                // WORDSNET-11705 We ignore duplicate footnotes.
+                // FIX 11705 - We ignore duplicate footnotes.
                 if (footnotes.ContainsKey(footnoteId))
                 {
                     Warn(WarningType.DataLoss,
@@ -3012,6 +3013,7 @@ namespace Aspose.Words.RW.Html.Reader
         /// Needed to properly create empty paragraphs in places of lonely line breaks. Probably we can do this better
         /// but there is no evident way.
         /// This should be also recursive since we can have a sequence like this: [span][br][/span] (rare case).
+        /// See WORDSNET-3386.
         /// See WORDSNET-3386.
         /// </remarks>
         private bool IsOnlyBlockNeighbours(HtmlNode node)
@@ -3964,7 +3966,7 @@ namespace Aspose.Words.RW.Html.Reader
 
             Debug.Assert(shape != null);
 
-            // WORDSNET-8258 Handle 'alt' attribute.
+            // FIX 8258. Handle 'alt' attribute.
             string altText = element.Attributes.GetAttributeValue("alt", "");
             shape.SetShapeAttrInternal(ShapeAttr.ShapeDescription, altText);
             // WORDSNET-5710 While converting html to doc, image properties not available.
@@ -3986,7 +3988,7 @@ namespace Aspose.Words.RW.Html.Reader
 
             mStyleResolver.ToShape(shape);
 
-            // WORDSNET-10097 Shape becomes shifted down after DOCX-HTMl-DOCX round-trip.
+            // FIX 10097 - Shape becomes shifted down after DOCX-HTMl-DOCX round-trip.
             string wrapTypeValue = mStyleResolver.ElementDeclarations.GetIdentifier(HtmlConstants.ImageWrapType);
             WrapType wrapType;
             if ((wrapTypeValue != string.Empty) && HtmlUtil.ParseWrapType(wrapTypeValue, out wrapType))
@@ -4018,7 +4020,7 @@ namespace Aspose.Words.RW.Html.Reader
                     shape.Left = leftValue;
             }
 
-            // WORDSNET-10651 Floating images are not affected by hyperlink fields. To make floating images hyperlinked
+            // WORDSNET-10651. Floating images are not affected by hyperlink fields. To make floating images hyperlinked
             // we must set the href of the shape. To find the hyperlink address, here we check only the parent element
             // of the image. Although it is enough for WORDSNET-10651, a more general solution would check all ancestors.
             if (!shape.IsInline)
@@ -4512,7 +4514,7 @@ namespace Aspose.Words.RW.Html.Reader
 
         /// <summary>
         /// The last checked node in method IsLastCharacterSpaceOrBR() for current paragraph.
-        /// Used for quick search of last node in paragraph. See WORDSNET-18910.
+        /// Used for quick search of last node in paragraph. See #18910.
         /// In the future we can consider checking last added character when creating a run or adding a break.
         /// </summary>
         private Node mLastNodeInCurParagraph;

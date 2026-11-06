@@ -39,7 +39,7 @@ namespace Aspose.Common
             mStreamInitPos = stream.Position;
             mEncoding = encoding ?? CharsetDetector.Detect(mStream);
 
-            // WORDSNET-24468 Fallback to UTF8, when encoding cannot be properly detected by CharsetDetector.
+            // FIX 24468. Fallback to UTF8, when encoding cannot be properly detected by CharsetDetector.
             if (mEncoding == null)
                 mEncoding = Encoding.UTF8;
 
@@ -146,7 +146,7 @@ namespace Aspose.Common
         {
             ResetState();
 
-            // WORDSNET-23607 Set encoding by BOM.
+            // FIX 23607. Set encoding by BOM.
             int codePage = CodePage.GetByBom(mBom);
             if (codePage != CodePage.Unknown)
                 mEncoding = EncodingUtil.GetEncoding(codePage);
@@ -383,7 +383,7 @@ namespace Aspose.Common
         /// <summary>
         /// Size of the trial buffer that is read at the beginning of the stream. HTML 4.01 states that "meta charset"
         /// declaration "should appear as early as possible", however in HTML 5.0 it is restricted to the first 512 bytes.
-        /// We saw a document containing the "meta charset" declaration truncated by 512-bytes edge (WORDSNET-9285).
+        /// We saw a document containing the "meta charset" declaration truncated by 512-bytes edge (see #9285).
         /// try-catch block was added to absorb the exception.
         /// References:
         /// http://www.w3.org/TR/REC-html40/charset.html#spec-char-encoding

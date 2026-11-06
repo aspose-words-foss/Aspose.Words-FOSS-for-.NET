@@ -47,7 +47,7 @@ namespace Aspose.Words.RW.Vml
                         SetShadowMatrix(shape, value);
                         break;
                     case "obscured":
-                        // WORDSNET-19502 Added handling of invalid values.
+                        // FIX 19502. Added handling of invalid values.
                         SetBoolAttributeForce(shape, ShapeAttr.ShadowObscured, value);
                         break;
                     default:

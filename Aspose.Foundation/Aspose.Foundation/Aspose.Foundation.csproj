@@ -71,8 +71,8 @@
 	</ItemGroup>
 	<ItemGroup Condition="'$(TargetFramework)' == 'net462'">
 		<Reference Include="System" />
-		<Reference Include="System.Data" />
 		<Reference Include="System.Drawing" />
+		<Reference Include="System.IO.Compression" />
 		<Reference Include="System.Security" />
 		<Reference Include="System.Xml" />
 	</ItemGroup>
@@ -125,7 +125,6 @@
 		<Content Include="Ss\0Readme.txt" />
 		<Content Include="Warnings\0Readme.txt" />
 		<Content Include="Xml\0Readme.txt" />
-		<Content Include="Zip\0Readme.txt" />
 	</ItemGroup>
 	<ItemGroup>
 		<EmbeddedResource Include="Resources\Fanwood.ttf" />

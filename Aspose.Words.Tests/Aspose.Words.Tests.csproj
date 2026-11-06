@@ -54,7 +54,6 @@
 	</ItemGroup>
 	<ItemGroup Condition="'$(TargetFramework)' == 'net462'">
 		<Reference Include="System" />
-		<Reference Include="System.Data" />
 		<Reference Include="System.Drawing" />
 		<Reference Include="System.Security" />
 		<Reference Include="System.Web" />
@@ -279,10 +278,8 @@
 		<Compile Include="Fields\TestFieldTypes.cs" />
 		<Compile Include="Fields\TestFunctionParameter.cs" />
 		<Compile Include="Fields\TestIndexAndTables.cs" />
-		<Compile Include="Generators\NBidi\CodeGenerator.cs" />
-		<Compile Include="Generators\NBidi\UnicodeArabicShapingCodeGenerator.cs" />
-		<Compile Include="Generators\NBidi\UnicodeDataCodeGenerator.cs" />
-		<Compile Include="Generators\NBidi\UnicodeMirroringCodeGenerator.cs" />
+		<Compile Include="Generators\OleControls\RadioButtonImagesGenerator.cs" />
+		<Compile Include="Generators\Unicode\UnicodeTablesGenerator.cs" />
 		<Compile Include="Gold\Range\TestGoldRangeToDocument.cs" />
 		<Compile Include="Gold\Txt\TestGoldTxtBase.cs" />
 		<Compile Include="Gold\Txt\TestGoldTxtOther.cs" />
@@ -420,9 +417,8 @@
 		<Compile Include="Unified\UserProvidedDataHandler.cs" />
 	</ItemGroup>
 	<ItemGroup>
-		<Content Include="Generators\NBidi\ArabicShaping.txt" />
-		<Content Include="Generators\NBidi\BidiMirroring.txt" />
-		<Content Include="Generators\NBidi\UnicodeData.txt" />
+		<Content Include="Generators\Unicode\BidiMirroring.txt" />
+		<Content Include="Generators\Unicode\UnicodeData.txt" />
 		<Content Include="Unified\readme.txt" />
 	</ItemGroup>
 </Project>

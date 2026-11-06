@@ -113,7 +113,7 @@ namespace Aspose.Words.RW.Odt.Reader
             switch (mimeType)
             {
                 case OdtContentTypes.OpenDocumentText:
-                // WORDSNET-23560 Added 'OpenDocument Master Document' mime type.
+                // FIX 23560. Added 'OpenDocument Master Document' mime type.
                 case OdtContentTypes.OpenDocumentMasterDocument:
                     return LoadFormat.Odt;
                 case OdtContentTypes.OpenDocumentTextTemplate:

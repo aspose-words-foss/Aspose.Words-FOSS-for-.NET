@@ -19,7 +19,7 @@ namespace Aspose.Words.RW.Ole.Ole2
             if (!storage.ContainsKey(ObjInfoStreamName))
                 return null;
             
-            // WORDSJAVA-2266 The resilience against a zero length stream.
+            // FIX WORDSJAVA-2266. The resilience against a zero length stream.
             MemoryStream memoryStream = storage.GetStreamZeroPositioned(ObjInfoStreamName);
             if (memoryStream.Length == 0)
                 return null;

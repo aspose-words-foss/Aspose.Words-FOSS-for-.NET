@@ -21,7 +21,7 @@ namespace Aspose.Words.Tests.Other
         }
 
         /// <summary>
-        /// WORDSNET-13301 The sectPr elements that are located in the pPr element were not loaded when
+        /// WORDSNET-13301. The sectPr elements that are located in the pPr element were not loaded when
         /// <see cref="LoadOptions.SkipFormatting"/> is 'true'. Headers/footers might be not extrated in this mode.
         /// </summary>
         [Test]

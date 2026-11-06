@@ -49,7 +49,7 @@ namespace Aspose.Words.Lists
         /// Only makes sense when <see cref="IsStartAt"/> is true.
         /// When IsFormatting = false, use this value. But when IsFormatting = true, use StartAt from ListLevel.
         /// </summary>
-        /// <remarks>Default value of 1 is a fix for WORDSNET-18475 Note that StartAt from ListLevel has default of 1 also.</remarks>
+        /// <remarks>Default value of 1 is a fix for WORDSNET-18475. Note that StartAt from ListLevel has default of 1 also.</remarks>
         internal int StartAtRaw = 1;
 
         /// <summary>
@@ -103,7 +103,7 @@ namespace Aspose.Words.Lists
             if (IsFormatting || other.IsFormatting)
                 return true;
 
-            // WORDSNET-18958 Comparison of overrides should take in attention starting value override.
+            // FIX 18958 - Comparison of overrides should take in attention starting value override.
             // Starting value overrides are equal when both overridden with same values or both not overridden.
             return (IsStartAt == other.IsStartAt) && (!IsStartAt || (StartAtRaw == other.StartAtRaw));
         }

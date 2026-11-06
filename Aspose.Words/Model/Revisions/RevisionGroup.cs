@@ -172,7 +172,7 @@ namespace Aspose.Words
                             }
                         }
 
-                        // WORDSNET-16209 Skip SDTs.
+                        // FIX 16209. Skip SDTs.
                         if (node.NodeType != NodeType.StructuredDocumentTag)
                             mVisibleNodes.Add(node);
                     }

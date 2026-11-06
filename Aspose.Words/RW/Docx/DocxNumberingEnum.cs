@@ -70,7 +70,7 @@ namespace Aspose.Words.RW.Docx
 
         internal static ListType DocxToListType(string value)
         {
-            // WORDSNET-26739 An incorrect value in the WML file, we need to default to multi-level list to read such files reliably.
+            // FIX 26739 An incorrect value in the WML file, we need to default to multi-level list to read such files reliably.
             return (ListType)gListTypeMap.GetValue(value, (int)ListType.HybridMultiLevel);
         }
 

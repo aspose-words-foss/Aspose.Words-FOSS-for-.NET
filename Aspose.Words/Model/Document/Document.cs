@@ -779,7 +779,7 @@ namespace Aspose.Words
         internal void SetThemeInternal(Theme theme)
         {
             mTheme = theme;
-            // WORDSNET-15915 Attach document to update colors when theme is changed.
+            // FIX 15915 Attach document to update colors when theme is changed.
             if (mTheme != null)
                 mTheme.Attach(this);
         }
@@ -1253,7 +1253,7 @@ namespace Aspose.Words
         /// <param name="importFormatOptions">Allows to specify options that affect formatting of a result document.</param>
         public void AppendDocument(Document srcDoc, ImportFormatMode importFormatMode, ImportFormatOptions importFormatOptions)
         {
-            // WORDSNET-22103 Reworked to use DocumentInserter instead of pure NodeImporter for appending documents.
+            // FIX 22103. Reworked to use DocumentInserter instead of pure NodeImporter for appending documents.
             DocumentInserter documentInserter = new DocumentInserter(this);
             documentInserter.AppendDocument(srcDoc, importFormatMode, importFormatOptions);
         }
@@ -1626,7 +1626,7 @@ namespace Aspose.Words
         }
 
         /// <summary>
-        /// WORDSNET-5515 When turning on revisions only protection, MS Word also automatically turns on track revisions,
+        /// FIX 5515 When turning on revisions only protection, MS Word also automatically turns on track revisions,
         /// so do we now. Otherwise it was possible to freely edit the document.
         /// </summary>
         private void AutoUpdateTrackRevisions()
@@ -1642,10 +1642,10 @@ namespace Aspose.Words
         /// <remarks>
         /// The method is deprecated and it will be removed in a few releases.
         /// </remarks>
-        [Obsolete("Obsolete, column widths are re-calculated automatically before saving.")] // 2022-03-11 WORDSNET-23539
+        [Obsolete("Obsolete, column widths are re-calculated automatically before saving.")] // 2022-03-11 WORDSNET-23539.
         public void UpdateTableLayout()
         {
-            // WORDSNET-749 Word seems to store incorrect width values if the preferred widths
+            // FIX 749 - Word seems to store incorrect width values if the preferred widths
             // of the cells are percents. In this case, we should recalculate the widths.
             NodeCollection tables = new NodeCollection(this, NodeType.Table, true);
             foreach (Table table in tables)
@@ -1900,7 +1900,7 @@ namespace Aspose.Words
         /// Unique styles from the template are copied to the document. Unique styles in the document remain intact.
         /// </remarks>
         /// <dev>
-        /// AM. This is experimental method for WORDSNET-16783
+        /// AM. This is experimental method for WORDSNET-16783.
         /// Customer trying to copy all styles but we don't fully understand his requirements.
         /// He wants preserve style hierarchy and this is not possible if copy styles one by one as
         /// we resolve style in destination collection and update links to based and linked styles
@@ -2022,7 +2022,7 @@ namespace Aspose.Words
                     loadOptions.LoadFormat = LoadFormat.Auto;
                     stream.Position = savedPos;
 
-                    // WORDSNET-22014 Remove loaded nodes to avoid content duplication.
+                    // FIX 22014 - Remove loaded nodes to avoid content duplication.
                     ResetState();
                 }
             }
@@ -2072,13 +2072,13 @@ namespace Aspose.Words
                         stream = (Stream)fs.Root["WordDocument"];
                     }
 
-                    // WORDSNET-24408 Fallback unknown format to TXT depending on input file extension.
-                    // WORDSNET-24982, 25109. Word does not fallback to TXT for ZIP-archives.
+                    // FIX 24408 Fallback unknown format to TXT depending on input file extension.
+                    // FIX 24982, 25109. Word does not fallback to TXT for ZIP-archives.
                     // WORDSNET-27211 Don't fallback to TXT when load format specified explicitly.
                     if ((fileFormatInfo.LoadFormat == LoadFormat.Unknown) && !ZipUtilPal.IsZipFile(stream) &&
                         (mOriginalLoadFormat == LoadFormat.Auto))
                     {
-                        // WORDSNET-24603, 24609. Fallback unknown format to TXT for all streams, but not only FileStream.
+                        // FIX 24603, 24609. Fallback unknown format to TXT for all streams, but not only FileStream.
                         FileStream fileStream = stream as FileStream;
                         string ext = (fileStream != null)
                             ? Path.GetExtension(fileStream.Name).ToLower()
@@ -2234,7 +2234,7 @@ namespace Aspose.Words
                 blankDocLoadOptions.LoadFormat = LoadFormat.Docx;
                 blankDocLoadOptions.IsLoadingBlankDocument = true;
 
-                // WORDSNET-23836 Notify about progress when blank document is loading.
+                // FIX 23836. Notify about progress when blank document is loading.
                 blankDocLoadOptions.ProgressCallback = (origLoadOptions != null) ? origLoadOptions.ProgressCallback : null;
 
                 Load(stream, blankDocLoadOptions);
@@ -2246,17 +2246,17 @@ namespace Aspose.Words
             BuiltInDocumentProperties.CreatedTime = DateTime.MinValue;
             BuiltInDocumentProperties.LastSavedBy = "";
             BuiltInDocumentProperties.LastSavedTime = DateTime.MinValue;
-            // WORDSNET-969 Platform-specific Creator tag in PDF tests causes separate golds for Java. Use Family instead of Product.
+            // FIX J969. Platform-specific Creator tag in PDF tests causes separate golds for Java. Use Family instead of Product.
             BuiltInDocumentProperties.NameOfApplication = AssemblyConstants.Family;
             BuiltInDocumentProperties.RevisionNumber = 1;
 
             // Blank.docx contains some locale identifiers assigned to the styles that we don't want, remove them.
             Styles.RemoveLocaleIdsFromStyles();
 
-            // WORDSNET-6478 We should set this props to false, because we load Doc file, where this prop is true.
+            // FIX 6478. We should set this props to false, because we load Doc file, where this prop is true.
             DocPr.CompatibilityOptions.UICompat97To2003 = false;
 
-            // WORDSNET-16234 Resource file blank.doc has this property set to true, so reset it to false by design.
+            // FIX 16234. Resource file blank.doc has this property set to true, so reset it to false by design.
             // Note, we should reset it in two places so they are synchronized.
             FontInfos.EmbedSystemFonts = false;
             DocPr.EmbedSystemFonts = false;
@@ -2278,7 +2278,7 @@ namespace Aspose.Words
 
             mSavedFileName = saveInfo.FileName;
 
-            // WORDSNET-19842 Use UTC time to update properties.
+            // FIX 19842. Use UTC time to update properties.
             if (saveOptions.UpdateLastSavedTimeProperty)
                 BuiltInDocumentProperties.LastSavedTime = DateTimeUtil.ToUniversalTime(DateTimeUtil.GetNow());
 
@@ -2290,7 +2290,7 @@ namespace Aspose.Words
 
             if (saveOptions.SetBuiltInThemeIfNull)
             {
-                // WORDSNET-6886 Use built-in theme if theme is null.
+                // FIX 6886. Use built-in theme if theme is null.
                 InitializeThemeIfNeeded();
             }
 
@@ -2558,7 +2558,7 @@ namespace Aspose.Words
             if (FirstSection == null)
                 return null;
 
-            // WORDSNET-24516 Resilience when primary header is missing.
+            // FIX 24516 Resilience when primary header is missing.
             HeaderFooter headerPrimary = FirstSection.HeadersFooters[HeaderFooterType.HeaderPrimary];
             if (headerPrimary == null)
                 return null;

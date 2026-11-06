@@ -50,33 +50,23 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// WORDSNET-5527 Behavior changed! Now this file is considered as not Html. There are too few Html specific features.
+        /// Defect Jira 5527 (fixed) - Behavior changed! Now this file is considered as not Html. There are too few Html specific features.
         /// </summary>
         [Test]
         public void TestJira5527B()
         {
-            // No Bom, no extended code points - Java thinks this is Utf-8.
-            string expectedEncodingName =
-#if JAVA
-                "utf-8";
-#else
-                PlatformUtilPal.IsUnixLike() ? "iso-8859-1" : "Windows-1252";
-#endif
-            // .Net: one tag is _not_ enough for HTML/XML detection.
-            // Java: one tag is enough for XML detection. Moreover, we have here 2 tags.
-            LoadFormat loadFormat =
-#if JAVA
-                LoadFormat.Xml;
-#else
-                LoadFormat.Text;
-#endif
+            // No Bom, no extended code points.
+            string expectedEncodingName = PlatformUtilPal.IsUnixLike() ? "iso-8859-1" : "Windows-1252";
+            // This edition reads neither HTML nor XML, so on both platforms a file like this is plain text.
+            // (The full product detects it as XML in Java, where one tag is enough for that.)
+            LoadFormat loadFormat = LoadFormat.Text;
             CheckDetectFileFormat(@"ImportHtml\DetectFileFormat\TestDetectFileFormat LongFirstTag.html",
                 loadFormat, Encoding.GetEncoding(expectedEncodingName), 0);
         }
 
 
         /// <summary>
-        /// WORDSNET-7954 Content from Text file is not read during loading into DOM. The issue was in incorrect work of MhtmlDetector
+        /// Defect Jira 7954 - Content from Text file is not read during loading into DOM. The issue was in incorrect work of MhtmlDetector
         /// </summary>
         [Test]
         public void TestJira7954()
@@ -87,7 +77,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// WORDSNET-5987 Add utility methods FileFormatUtil.ContentTypeToLoadFormat(string contentType),
+        /// Defect Jira 5987 (fixed) - Add utility methods FileFormatUtil.ContentTypeToLoadFormat(string contentType),
         /// FileFormatUtil.ContentTypeToSaveFormat(string contentType).
         /// </summary>
         [Test]
@@ -194,7 +184,7 @@ namespace Aspose.Words.Tests.Unified
 
 
         /// <summary>
-        /// Relates to WORDSNET-25454
+        /// Relates to WORDSNET-25454.
         /// Checks file format detection in addition to main test <see cref="TestOther.Test25454"/>.
         /// </summary>
         [Test]
@@ -204,7 +194,7 @@ namespace Aspose.Words.Tests.Unified
         }
 
         /// <summary>
-        /// Relates to WORDSNET-25454
+        /// Relates to WORDSNET-25454.
         /// Checks file format detection in addition to main test <see cref="TestOther.Test25454A"/>.
         /// </summary>
         [Test]

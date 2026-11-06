@@ -57,7 +57,7 @@ namespace Aspose.Words.Tests.Model.FillFormat
 
         /// <summary>
         /// WORDSNET-18317 The gradient fill support for WordArt shapes.
-        /// Fixed per related WORDSNET-22003
+        /// Fixed per related WORDSNET-22003.
         /// </summary>
         [Test]
         public void Test18317()
@@ -75,7 +75,7 @@ namespace Aspose.Words.Tests.Model.FillFormat
 
         /// <summary>
         /// WORDSNET-21594 Provide API to Add Remove Gradient Color Fill for Text.
-        /// Fixed per related WORDSNET-22003
+        /// Fixed per related WORDSNET-22003.
         /// </summary>
         [Test]
         public void Test21594()
@@ -103,7 +103,7 @@ namespace Aspose.Words.Tests.Model.FillFormat
 
           /// <summary>
         /// WORDSNET-16733 Add feature to get the gradient fill properties of a shape.
-        /// Fixed per related WORDSNET-7788, WORDSNET-22003, WORDSNET-22808
+        /// Fixed per related WORDSNET-7788, WORDSNET-22003, WORDSNET-22808.
         /// </summary>
         [Test]
         public void Test16733()
@@ -125,7 +125,7 @@ namespace Aspose.Words.Tests.Model.FillFormat
 
         /// <summary>
         /// WORDSNET-18648 Text gradient support.
-        /// Fixed per related WORDSNET-7788, WORDSNET-22003, WORDSNET-22808
+        /// Fixed per related WORDSNET-7788, WORDSNET-22003, WORDSNET-22808.
         /// </summary>
         [Test]
         public void Test18648()
@@ -180,7 +180,7 @@ namespace Aspose.Words.Tests.Model.FillFormat
 
         /// <summary>
         /// WORDSNET-18739 Gather data about gradient fills.
-        /// Fixed per WORDSNET-7788, WORDSNET-22003, WORDSNET-22808
+        /// Fixed per WORDSNET-7788, WORDSNET-22003, WORDSNET-22808.
         /// Also added implementation of <see cref="IDmlCommonShapePrSource"/> to <see cref="DmlLockedCanvas"/>.
         /// </summary>
         [Test]

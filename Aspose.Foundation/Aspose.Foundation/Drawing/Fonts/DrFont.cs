@@ -359,7 +359,7 @@ namespace Aspose.Drawing.Fonts
             if (isSmallCaps)
                 result = result * SmallCapsSizeFactor;
 
-            // WORDSNET-3751 It seems that MS Word performs rounding to half points after applying size factor.
+            // FIX 3751: It seems that MS Word performs rounding to half points after applying size factor.
             return (float)ConvertUtilCore.HalfPointToPoint((int)Math.Round(result, MidpointRounding.AwayFromZero));
         }
 

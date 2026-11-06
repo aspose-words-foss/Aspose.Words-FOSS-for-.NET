@@ -332,7 +332,7 @@ namespace Aspose.Words.Drawing
 
             FillCore.SetImageBytes(ImageData.ImageBytes);
             FillCore.FillType = FillTypeCore.Picture;
-            // WORDSNET-17052 Converted image data is not visible due to attribute "Filled" does not set.
+            // FIX 17052 - Converted image data is not visible due to attribute "Filled" does not set.
             Filled = true;
 
             // Reset ImageBytes.

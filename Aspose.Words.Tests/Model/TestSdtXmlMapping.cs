@@ -239,7 +239,7 @@ namespace Aspose.Words.Tests.Model.Markup
         }
 
         /// <summary>
-        /// WORDSNET-16888 Document.UpdatePageLayout does not stop.
+        /// WORDSNET-16888 (Fixed) - Document.UpdatePageLayout does not stop.
         /// Mapped SDT data contains another SDT which references to itself. This cyclic
         /// reference causes the problem. Word maps data for the topmost SDT and skips
         /// nested mapping at this case. Mimic Word behavior to fix the problem.
@@ -443,7 +443,7 @@ namespace Aspose.Words.Tests.Model.Markup
 
 
         /// <summary>
-        /// Related with WORDSNET-22617
+        /// Related with WORDSNET-22617.
         /// The Word does not update content of nested SDT when ancestor and child SDT mapped to OOXML document.
         /// This case also related with the document in the test <see cref="Import.Docx.TestImportDocx.Test20722" />.
         /// </summary>
@@ -524,7 +524,7 @@ namespace Aspose.Words.Tests.Model.Markup
         }
 
         /// <summary>
-        /// Relates to WORDSNET-23284
+        /// Relates to WORDSNET-23284.
         /// Checks that non-empty paragraph is not removed, but reference node is removed in cell-level SDT.
         /// </summary>
         [Test]
@@ -537,7 +537,7 @@ namespace Aspose.Words.Tests.Model.Markup
         }
 
         /// <summary>
-        /// Relates to WORDSNET-23284
+        /// Relates to WORDSNET-23284.
         /// Checks that non-empty paragraph is not removed and cannot be overriden as it has numbering,
         /// Thus reference node is also not removed in cell-level SDT.
         /// </summary>
@@ -552,7 +552,7 @@ namespace Aspose.Words.Tests.Model.Markup
         }
 
         /// <summary>
-        /// Relates to WORDSNET-23284
+        /// Relates to WORDSNET-23284.
         /// Checks that empty paragraph is not removed and cannot be overriden as it has numbering,
         /// Thus reference node is also not removed in cell-level SDT.
         /// </summary>
@@ -567,7 +567,7 @@ namespace Aspose.Words.Tests.Model.Markup
         }
 
         /// <summary>
-        /// Relates to WORDSNET-23284
+        /// Relates to WORDSNET-23284.
         /// Checks that empty paragraph is removed and thus reference node is not removed in cell-level SDT.
         /// </summary>
         [Test]
@@ -580,7 +580,7 @@ namespace Aspose.Words.Tests.Model.Markup
         }
 
         /// <summary>
-        /// Relates to WORDSNET-23284
+        /// Relates to WORDSNET-23284.
         /// Checks that empty paragraph with non built-in style is removed and
         /// thus reference node is not removed in cell-level SDT.
         /// </summary>
@@ -594,7 +594,7 @@ namespace Aspose.Words.Tests.Model.Markup
         }
 
         /// <summary>
-        /// Relates to WORDSNET-23284
+        /// Relates to WORDSNET-23284.
         /// Checks that empty paragraph with built-in style is not removed and
         /// thus reference node is also not removed in cell-level SDT.
         /// </summary>
@@ -652,7 +652,7 @@ namespace Aspose.Words.Tests.Model.Markup
 
 
         /// <summary>
-        /// Additional test case for WORDSNET-23777
+        /// Additional test case for WORDSNET-23777.
         /// </summary>
         [TestCase(@"Model\Markup\Test23777A1.xml", " ")]
         [TestCase(@"Model\Markup\Test23777A2.xml", "Klikk eller trykk her for å skrive inn tekst.")]
@@ -668,7 +668,7 @@ namespace Aspose.Words.Tests.Model.Markup
 
 
         /// <summary>
-        /// Simplified test for WORDSNET-24190
+        /// Simplified test for WORDSNET-24190.
         /// </summary>
         [Test]
         public void Test24190A()
@@ -678,7 +678,7 @@ namespace Aspose.Words.Tests.Model.Markup
             StructuredDocumentTagCollection tags = doc.Range.StructuredDocumentTags;
             Assert.That(tags.Count, Is.EqualTo(2));
 
-            // WORDSNET-25442 Seems MS has changed mapping behavior when inline SDT is updated from multiline document.
+            // FIX 25442. Seems MS has changed mapping behavior when inline SDT is updated from multiline document.
             // Now parent paragraph is moved into SDT as reference paragraph while all content of this paragraph including
             // SDT is moved out.
             StructuredDocumentTag tag0 = (StructuredDocumentTag)tags[0];
@@ -696,7 +696,7 @@ namespace Aspose.Words.Tests.Model.Markup
         }
 
         /// <summary>
-        /// Simplified case for WORDSNET-22815
+        /// Simplified case for WORDSNET-22815.
         /// </summary>
         [Test]
         public void Test22815A()
@@ -795,7 +795,7 @@ namespace Aspose.Words.Tests.Model.Markup
 
 
         /// <summary>
-        /// Simplified test for WORDSNET-25442
+        /// Simplified test for WORDSNET-25442.
         /// </summary>
         /// <remarks>
         /// Seems that MS constantly changes XML Mapping logic.
@@ -818,7 +818,7 @@ namespace Aspose.Words.Tests.Model.Markup
 
 
         /// <summary>
-        /// Additional test for WORDSNET-25442
+        /// Additional test for WORDSNET-25442.
         /// Tests that adjacent bookmarks are correctly handled.
         /// </summary>
         [Test]
@@ -834,7 +834,7 @@ namespace Aspose.Words.Tests.Model.Markup
         }
 
         /// <summary>
-        /// Additional test for WORDSNET-25442
+        /// Additional test for WORDSNET-25442.
         /// Tests that adjacent bookmarks are correctly handled.
         /// </summary>
         [Test]

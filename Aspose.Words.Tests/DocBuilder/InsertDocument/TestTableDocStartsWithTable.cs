@@ -6,7 +6,7 @@ using NUnit.Framework;
 namespace Aspose.Words.Tests.DocBuilder.InsertDocument
 {
     /// <summary>
-    /// WORDSNET-5251 Consider providing a one line method in the API for InsertDocument.
+    /// WORDSNET-5251. Consider providing a one line method in the API for InsertDocument.
     /// Tests insertion of document started with a table.
     /// </summary>
     [TestFixture]

@@ -25,7 +25,7 @@ namespace Aspose.Words.Fields
 
             Document doc = FetchDocument();
 
-            // WORDSNET-10809 First try to find the property in custom, then in built in document properties.
+            // FIX 10809 First try to find the property in custom, then in built in document properties.
             DocumentProperty property = doc.CustomDocumentProperties[PropertyName];
             bool isCustomProperty = (property != null);
             if (!isCustomProperty)
@@ -58,7 +58,7 @@ namespace Aspose.Words.Fields
         /// <returns>field result without formatting to be applied</returns>
         private string GetUnformattedDateTimeResult(DocumentProperty property, bool isCustomProperty)
         {
-            // WORDSNET-4290 Value of date/time document property is truncated to date during DocumentProperty.ToString call.
+            // Jira 4290 Value of date/time document property is truncated to date during DocumentProperty.ToString call.
             // Also it is not converted to local time value. So we need to handle it separately.
             Debug.Assert(property.Type == PropertyType.DateTime);
 
